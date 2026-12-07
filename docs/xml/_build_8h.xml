@@ -53,7 +53,7 @@
         <references refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <referencedby refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_build_8h_1a589c5799ed7a2127c64ff56aad830c0f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -87,7 +87,7 @@
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structChars_1a375464038832537822fff69be3285e32">Chars::doubleDash</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a2d21a94d01d254bc361fd8d9d1f9b8d7" compoundref="_text_8h" startline="41" endline="41">text::Diagnostics::failFontWrite</references>
+        <references refid="structtext_1_1_diagnostics_1a2d21a94d01d254bc361fd8d9d1f9b8d7" compoundref="_text_8h" startline="39" endline="39">text::Diagnostics::failFontWrite</references>
         <references refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d">juce::ArgumentList::failIfOptionIsMissing</references>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
         <references refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</references>
@@ -96,17 +96,18 @@
         <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
         <references refid="structjuce_1_1ArgumentList_1a38061e24a06a6f5aa0e85e64d8f0d934">juce::ArgumentList::getExistingFileForOption</references>
         <references refid="_extract_8cpp_1acde6673cdf5b0766068ec1340f4f3c2a" compoundref="_extract_8cpp" startline="237" endline="250">getFontEntry</references>
-        <references refid="structjam_1_1OpenTypeDocument_1ac8ace2c3f2a6308c2693c5be2c0ca2a0">jam::OpenTypeDocument::getGlyphCount</references>
+        <references refid="structjam_1_1OpenTypeDocument_1ad00af2cdb0a3479a70bd0ffe2d25fa9d">jam::OpenTypeDocument::getNumGlyphs</references>
         <references refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" compoundref="_build_8cpp" startline="12" endline="20">getSheetText</references>
-        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="164" endline="172">getValidatedManifest</references>
-        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="183" endline="201">getValidatedWeight</references>
+        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="196" endline="199">getValidatedManifest</references>
+        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="210" endline="228">getValidatedWeight</references>
         <references refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453">juce::ArgumentList::getValueForOption</references>
         <references refid="namespaceId_1ac239ed13322d9263cc39b958ec8d0d7c">Id::out</references>
         <references refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1a35a1e4684527426add342c518cf9af54">Id::toType</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="_build_8cpp_1a86dacfa321e7ab8488cf0e2893b330e5" compoundref="_build_8cpp" startline="70" endline="81">validateFont</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <references refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" compoundref="_text_8h" startline="67" endline="67">text::Commands::wroteFile</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</referencedby>
       </memberdef>
     </sectiondef>

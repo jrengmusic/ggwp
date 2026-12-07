@@ -27,9 +27,9 @@ namespace files
 
 /** @brief File names ggwp reads: help and the default manifest. */
 
-extern const juce::String ggwpHelp;    ///< Rendered help text.
-extern const juce::String screenErase; ///< Screen erase sequence.
-extern const juce::String ggwpManifest;///< Default manifest template.
+extern const jam::Identifier ggwpHelp;    ///< Rendered help text.
+extern const jam::Identifier screenErase; ///< Screen erase sequence.
+extern const jam::Identifier ggwpManifest;///< Default manifest template.
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace files

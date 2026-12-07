@@ -20,35 +20,23 @@
         <label>Guides.cpp</label>
         <link refid="_guides_8cpp"/>
       </node>
-      <node id="8">
-        <label>Help.cpp</label>
-        <link refid="_help_8cpp"/>
-      </node>
       <node id="7">
-        <label>Help.h</label>
-        <link refid="_help_8h"/>
-        <childnode refid="8" relation="include">
-        </childnode>
-        <childnode refid="9" relation="include">
-        </childnode>
-      </node>
-      <node id="10">
         <label>Init.cpp</label>
         <link refid="_init_8cpp"/>
       </node>
-      <node id="9">
+      <node id="8">
         <label>Main.cpp</label>
         <link refid="_main_8cpp"/>
       </node>
-      <node id="11">
+      <node id="9">
         <label>Manifest.cpp</label>
         <link refid="_manifest_8cpp"/>
       </node>
-      <node id="12">
+      <node id="10">
         <label>Sheet.cpp</label>
         <link refid="_sheet_8cpp"/>
       </node>
-      <node id="13">
+      <node id="11">
         <label>generated/Generated.cpp</label>
         <link refid="_generated_8cpp"/>
       </node>
@@ -65,13 +53,13 @@
         </childnode>
         <childnode refid="7" relation="include">
         </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
         <childnode refid="10" relation="include">
         </childnode>
         <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
-        </childnode>
-        <childnode refid="13" relation="include">
         </childnode>
       </node>
       <node id="1">

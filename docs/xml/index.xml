@@ -1,10 +1,22 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
 <doxygenindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="index.xsd" version="1.18.0" xml:lang="en-US">
+  <compound refid="structtext_1_1_commands" kind="struct"><name>text::Commands</name>
+    <member refid="structtext_1_1_commands_1a9e5c989461b4dde07737ef20381f3efc" kind="variable"><name>helpShortDescription</name></member>
+    <member refid="structtext_1_1_commands_1a546f029aedded5d4f186119e4aefbcd0" kind="variable"><name>helpLongDescription</name></member>
+    <member refid="structtext_1_1_commands_1ac99540b6b8bf205f97c8570bec0293a4" kind="variable"><name>buildArgumentDescription</name></member>
+    <member refid="structtext_1_1_commands_1a945d53fdfb8260eeaab8c790a00f53a5" kind="variable"><name>buildShortDescription</name></member>
+    <member refid="structtext_1_1_commands_1a49de1c24bd59fca063b796d1bae7c311" kind="variable"><name>buildLongDescription</name></member>
+    <member refid="structtext_1_1_commands_1ad07bf456874f2a31e7de7f71d63c48bb" kind="variable"><name>extractArgumentDescription</name></member>
+    <member refid="structtext_1_1_commands_1a5a096916259347fee23aca4deb3919b8" kind="variable"><name>extractShortDescription</name></member>
+    <member refid="structtext_1_1_commands_1a4f98cf4dfec23d26737225390b5e6a22" kind="variable"><name>extractLongDescription</name></member>
+    <member refid="structtext_1_1_commands_1a08e355b8dc6854f3837bce0cde6ed471" kind="variable"><name>initArgumentDescription</name></member>
+    <member refid="structtext_1_1_commands_1ac6148a905d45f51c874db5d09176a25c" kind="variable"><name>initShortDescription</name></member>
+    <member refid="structtext_1_1_commands_1a348fd7c3a7e26563991265a97a39cbe3" kind="variable"><name>initLongDescription</name></member>
+    <member refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" kind="variable"><name>wroteFile</name></member>
+  </compound>
   <compound refid="structtext_1_1_diagnostics" kind="struct"><name>text::Diagnostics</name>
     <member refid="structtext_1_1_diagnostics_1a348b78937a8882f64beb8e73b30e33fd" kind="variable"><name>failSheetNotFound</name></member>
     <member refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" kind="variable"><name>failRoundTrip</name></member>
-    <member refid="structtext_1_1_diagnostics_1a0ac4bb50d79924aaabb0a4f5f61bcd9f" kind="variable"><name>failFreeTypeInit</name></member>
-    <member refid="structtext_1_1_diagnostics_1a6d6db9c70abdec4d7c3b1d725c21e0ac" kind="variable"><name>failFreeTypeFace</name></member>
     <member refid="structtext_1_1_diagnostics_1a8581f1ed10f9fdaddbadf987fa0dd802" kind="variable"><name>failLoadGlyph</name></member>
     <member refid="structtext_1_1_diagnostics_1a861e983aa0e5bd40fd8bfa81c2db8f7b" kind="variable"><name>failGlyphAdvance</name></member>
     <member refid="structtext_1_1_diagnostics_1a4fa95c581415bdd4b57344971a2dd939" kind="variable"><name>failCharIndex</name></member>
@@ -16,13 +28,20 @@
     <member refid="structtext_1_1_diagnostics_1a128d701b3db32061fe1b43d538eb609d" kind="variable"><name>failSheetsDirectory</name></member>
     <member refid="structtext_1_1_diagnostics_1a86ec55c3b4275b0f4726e648a99c6f17" kind="variable"><name>failSheetWrite</name></member>
     <member refid="structtext_1_1_diagnostics_1a818e8daba3b0ab915ef4c074d4d99ef9" kind="variable"><name>failManifestCell</name></member>
-    <member refid="structtext_1_1_diagnostics_1afec6252d5e3a7dad823dd4da440856ad" kind="variable"><name>failMetricsRow</name></member>
     <member refid="structtext_1_1_diagnostics_1ae09ef73a6992e23f51c57a7ef41399f3" kind="variable"><name>failGlyphRowReserved</name></member>
     <member refid="structtext_1_1_diagnostics_1a1df9b44e152ef06f57e3a8bcacd17be3" kind="variable"><name>failGlyphRowUnsupported</name></member>
     <member refid="structtext_1_1_diagnostics_1ad20f2ff398673948a2701d71068c0360" kind="variable"><name>failGlyphGroupRect</name></member>
     <member refid="structtext_1_1_diagnostics_1a8f8ccf2d82e8710dd086f6c16f83cb6e" kind="variable"><name>failArtworkShift</name></member>
     <member refid="structtext_1_1_diagnostics_1ac1bdc8751df44e39ecf8f861cb1563c7" kind="variable"><name>failSheetXml</name></member>
     <member refid="structtext_1_1_diagnostics_1a4f468f11fa846f31839a1ebb6e4dda1f" kind="variable"><name>failFontFace</name></member>
+    <member refid="structtext_1_1_diagnostics_1a9b834bf75da4edef424299696fc9ff40" kind="variable"><name>failBlankGlyph</name></member>
+    <member refid="structtext_1_1_diagnostics_1af4b0b6eca0b4aab85fd1620af14fe291" kind="variable"><name>failUnmappedSubstitution</name></member>
+  </compound>
+  <compound refid="struct_manifest_document" kind="struct"><name>ManifestDocument</name>
+    <member refid="struct_manifest_document_1a44ae8d3a5ff74e9458c47889c82ab3a1" kind="function"><name>getValidated</name></member>
+  </compound>
+  <compound refid="struct_manifest_validator" kind="struct"><name>ManifestValidator</name>
+    <member refid="struct_manifest_validator_1a8d060d4cfe503c0c2c386249b4d8b909" kind="function"><name>getRules</name></member>
   </compound>
   <compound refid="namespace_project_info" kind="namespace"><name>ProjectInfo</name>
     <member refid="namespace_project_info_1a50f49d766351ea9313f67b3f30aa014d" kind="variable"><name>projectName</name></member>
@@ -111,13 +130,8 @@
     <member refid="_guides_8h_1aa27a70445992e94501d4982e8f5d3a2e" kind="function"><name>getBackgroundRect</name></member>
     <member refid="_guides_8h_1a939a8f393c64e2ed69ca6b96c276e24a" kind="function"><name>getBackgroundRectSvg</name></member>
   </compound>
-  <compound refid="_help_8cpp" kind="file"><name>Help.cpp</name>
-    <member refid="_help_8cpp_1a3f361f138d00c42487776fb13cc5ebe6" kind="function"><name>printHelp</name></member>
-  </compound>
-  <compound refid="_help_8h" kind="file"><name>Help.h</name>
-    <member refid="_help_8h_1a3f361f138d00c42487776fb13cc5ebe6" kind="function"><name>printHelp</name></member>
-  </compound>
   <compound refid="_init_8cpp" kind="file"><name>Init.cpp</name>
+    <member refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" kind="variable"><name>svg</name></member>
     <member refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kind="function"><name>getInitOption</name></member>
     <member refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" kind="function"><name>addMissingGlyphsTable</name></member>
     <member refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" kind="function"><name>addMissingTables</name></member>
@@ -130,7 +144,9 @@
   </compound>
   <compound refid="_main_8cpp" kind="file"><name>Main.cpp</name>
     <member refid="_main_8cpp_1a2c040b6a8eba42513dfa5b2a261f442d" kind="function"><name>printBanner</name></member>
+    <member refid="_main_8cpp_1a27263fdd3f51b4c7b182fdaad5cdc3ac" kind="function"><name>writeFrame</name></member>
     <member refid="_main_8cpp_1a7f683cefdf7f675f09e36661ce8df7cc" kind="function"><name>printBannerAndHelp</name></member>
+    <member refid="_main_8cpp_1a6f06085b02e0ad301adcc85196bbb128" kind="function"><name>isTerminalOutput</name></member>
     <member refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" kind="function"><name>main</name></member>
   </compound>
   <compound refid="_manifest_8cpp" kind="file"><name>Manifest.cpp</name>
@@ -198,7 +214,7 @@
     <member refid="_sheet_8cpp_1a5e42c89cdb6459f5ff30040dc7803c86" kind="function"><name>getCellSvg</name></member>
     <member refid="_sheet_8cpp_1a5468fc5c6b5c683b124ddd97692a4e49" kind="function"><name>getDocumentSvg</name></member>
     <member refid="_sheet_8cpp_1a48e1df05cf05249690e5ce45a8b5d83c" kind="function"><name>getPassthroughSvg</name></member>
-    <member refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" kind="function"><name>getSheetDocument</name></member>
+    <member refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" kind="function"><name>getSheetDocument</name></member>
     <member refid="_sheet_8cpp_1af054f903e6bb0dd67f32e352264aecd1" kind="function"><name>getCellLayout</name></member>
     <member refid="_sheet_8cpp_1a5bc1f751dcd9aa754c9f92c48b5a6d0b" kind="function"><name>getCellsSvg</name></member>
     <member refid="_sheet_8cpp_1a9f21c8e348f6090366366211be794db7" kind="function"><name>getGuidesSvg</name></member>
@@ -211,7 +227,7 @@
     <member refid="_sheet_8h_1a1d14d44cc516edfa90c99676fde31825" kind="variable"><name>svgNamespace</name></member>
     <member refid="_sheet_8h_1a74cdd7985793dc48c3b85ea51569c213" kind="variable"><name>childIndent</name></member>
     <member refid="_sheet_8h_1a7436c0a0ad7fe5df8e351577743aad99" kind="function"><name>getSheetSvg</name></member>
-    <member refid="_sheet_8h_1adc6955a16aaa03fd11a818fd24d0ce21" kind="function"><name>getSheetDocument</name></member>
+    <member refid="_sheet_8h_1ae507a5b0b4bfdc17f988794dcac1c3b5" kind="function"><name>getSheetDocument</name></member>
     <member refid="_sheet_8h_1a424d7d794ea06d41a51d1f2a1915da09" kind="function"><name>getLigatureCellWidth</name></member>
     <member refid="_sheet_8h_1a619385f458cbc0807a01688041946cdf" kind="function"><name>writeSheetFile</name></member>
   </compound>

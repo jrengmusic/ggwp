@@ -27,15 +27,15 @@ namespace Id
 
 /** @brief GGWP command line vocabulary — the option words of ggwp. */
 
-extern const juce::Identifier build;
-extern const juce::Identifier weight;
-extern const juce::Identifier init;
-extern const juce::Identifier extract;
-extern const juce::Identifier regular;
-extern const juce::Identifier guides;
-extern const juce::Identifier xmlns;
-extern const juce::Identifier cell;
-extern const juce::Identifier glyph;
+extern const jam::Identifier build;
+extern const jam::Identifier weight;
+extern const jam::Identifier init;
+extern const jam::Identifier extract;
+extern const jam::Identifier regular;
+extern const jam::Identifier guides;
+extern const jam::Identifier xmlns;
+extern const jam::Identifier cell;
+extern const jam::Identifier glyph;
 
 /**______________________________END OF NAMESPACE______________________________*/
 }// namespace Id

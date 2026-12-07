@@ -47,14 +47,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.h" line="12" column="20" bodyfile="Init.cpp" bodystart="6" bodyend="10" declfile="Init.h" declline="12" declcolumn="20"/>
+        <location file="Init.h" line="12" column="20" bodyfile="Init.cpp" bodystart="8" bodyend="12" declfile="Init.h" declline="12" declcolumn="20"/>
         <references refid="structChars_1a375464038832537822fff69be3285e32">Chars::doubleDash</references>
-        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</references>
+        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</references>
         <references refid="namespaceId_1ab7a5a143054114be1a030cd777e6f99c" compoundref="_generated_8cpp" startline="28" endline="28">Id::init</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
+        <referencedby refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_init_8h_1a0a1d5482f23087d80058fe184475c707" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -85,21 +85,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.h" line="33" column="6" bodyfile="Init.cpp" bodystart="78" bodyend="92" declfile="Init.h" declline="33" declcolumn="6"/>
+        <location file="Init.h" line="33" column="6" bodyfile="Init.cpp" bodystart="76" bodyend="90" declfile="Init.h" declline="33" declcolumn="6"/>
         <references refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" compoundref="_init_8cpp" startline="43" endline="59">addMissingTables</references>
         <references refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d">juce::ArgumentList::failIfOptionIsMissing</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
-        <references refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" compoundref="_manifest_8cpp" startline="98" endline="105">getDefaultManifest</references>
-        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</references>
-        <references refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" compoundref="_manifest_8cpp" startline="11" endline="14">getManifestFileName</references>
-        <references refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" compoundref="_manifest_8cpp" startline="16" endline="19">getPostScriptBase</references>
-        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="164" endline="172">getValidatedManifest</references>
+        <references refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" compoundref="_manifest_8cpp" startline="130" endline="137">getDefaultManifest</references>
+        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</references>
+        <references refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" compoundref="_manifest_8cpp" startline="43" endline="46">getManifestFileName</references>
+        <references refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" compoundref="_manifest_8cpp" startline="48" endline="51">getPostScriptBase</references>
+        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="196" endline="199">getValidatedManifest</references>
         <references refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453">juce::ArgumentList::getValueForOption</references>
-        <references refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</references>
-        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
+        <references refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</references>
+        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>

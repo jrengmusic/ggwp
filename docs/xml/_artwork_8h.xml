@@ -117,7 +117,7 @@
         <location file="Artwork.h" line="28" column="14" bodyfile="Artwork.cpp" bodystart="57" bodyend="73" declfile="Artwork.h" declline="28" declcolumn="14"/>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a8f8ccf2d82e8710dd086f6c16f83cb6e" compoundref="_text_8h" startline="50" endline="50">text::Diagnostics::failArtworkShift</references>
+        <references refid="structtext_1_1_diagnostics_1a8f8ccf2d82e8710dd086f6c16f83cb6e" compoundref="_text_8h" startline="47" endline="47">text::Diagnostics::failArtworkShift</references>
         <references refid="structjam_1_1Document_1_1Element_1ab848f6cde7ac7d2291f664bbb814ad66">jam::Document::Element::get</references>
         <references refid="_artwork_8cpp_1a759bdec551b43254e335540e941c759a" compoundref="_artwork_8cpp" startline="57" endline="73">getArtworkSvg</references>
         <references refid="_artwork_8cpp_1a3cc39eec062fa2845df5af8275c4ecd2" compoundref="_artwork_8cpp" startline="13" endline="55">getShiftedAttributes</references>

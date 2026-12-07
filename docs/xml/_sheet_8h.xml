@@ -62,7 +62,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="47" column="22" bodyfile="Sheet.h" bodystart="47" bodyend="47"/>
+        <location file="Sheet.h" line="49" column="22" bodyfile="Sheet.h" bodystart="49" bodyend="49"/>
       </memberdef>
       <memberdef kind="variable" id="_sheet_8h_1a135bf237c4956fd999dcca0de4ccc568" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -77,7 +77,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="50" column="22" bodyfile="Sheet.h" bodystart="50" bodyend="50"/>
+        <location file="Sheet.h" line="52" column="22" bodyfile="Sheet.h" bodystart="52" bodyend="52"/>
       </memberdef>
       <memberdef kind="variable" id="_sheet_8h_1a154c8687310b8db484fefe3a0fd840b6" prot="public" static="yes" constexpr="yes" mutable="no">
         <type>int</type>
@@ -92,7 +92,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="53" column="22" bodyfile="Sheet.h" bodystart="53" bodyend="53"/>
+        <location file="Sheet.h" line="55" column="22" bodyfile="Sheet.h" bodystart="55" bodyend="55"/>
       </memberdef>
       <memberdef kind="variable" id="_sheet_8h_1a1d14d44cc516edfa90c99676fde31825" prot="public" static="no" extern="yes" mutable="no">
         <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref></type>
@@ -106,7 +106,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="78" column="27" bodyfile="Sheet.cpp" bodystart="20" bodyend="20" declfile="Sheet.h" declline="78" declcolumn="27"/>
+        <location file="Sheet.h" line="80" column="27" bodyfile="Sheet.cpp" bodystart="20" bodyend="20" declfile="Sheet.h" declline="80" declcolumn="27"/>
         <referencedby refid="_sheet_8cpp_1a5468fc5c6b5c683b124ddd97692a4e49" compoundref="_sheet_8cpp" startline="188" endline="213">getDocumentSvg</referencedby>
         <referencedby refid="_extract_8cpp_1a5ddf6d1aaf4f20cc8b7d1cb7d30848f4" compoundref="_extract_8cpp" startline="222" endline="235">getRawSheetText</referencedby>
       </memberdef>
@@ -122,7 +122,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="81" column="27" bodyfile="Sheet.cpp" bodystart="23" bodyend="23" declfile="Sheet.h" declline="81" declcolumn="27"/>
+        <location file="Sheet.h" line="83" column="27" bodyfile="Sheet.cpp" bodystart="23" bodyend="23" declfile="Sheet.h" declline="83" declcolumn="27"/>
         <referencedby refid="_sheet_8cpp_1a5e42c89cdb6459f5ff30040dc7803c86" compoundref="_sheet_8cpp" startline="157" endline="186">getCellSvg</referencedby>
         <referencedby refid="_guides_8cpp_1a93867b823ba84aa70f23ab85e9ce8a94" compoundref="_guides_8cpp" startline="18" endline="32">getLabelSvg</referencedby>
       </memberdef>
@@ -134,7 +134,7 @@
         <argsstring>(const jam::ConfigDocument &amp;manifest, const juce::String &amp;sheetText)</argsstring>
         <name>getSheetSvg</name>
         <param>
-          <type>const <ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>const jam::ConfigDocument &amp;</type>
           <declname>manifest</declname>
         </param>
         <param>
@@ -169,34 +169,34 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="31" column="14" bodyfile="Sheet.cpp" bodystart="301" bodyend="319" declfile="Sheet.h" declline="31" declcolumn="14"/>
-        <references refid="namespaceId_1a09541395e0d6585ad1a2cb56ef6158c8" compoundref="_generated_8cpp" startline="33" endline="33">Id::background</references>
+        <location file="Sheet.h" line="31" column="14" bodyfile="Sheet.cpp" bodystart="302" bodyend="320" declfile="Sheet.h" declline="31" declcolumn="14"/>
+        <references refid="namespaceId_1a09541395e0d6585ad1a2cb56ef6158c8">Id::background</references>
         <references refid="namespaceId_1ac4552e665ad833a65ee7310f03b70615">Id::cellWidth</references>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
         <references refid="_guides_8cpp_1a4beefe56c415eb167aa8080cab740f7f" compoundref="_guides_8cpp" startline="82" endline="89">getBackgroundRect</references>
         <references refid="_sheet_8cpp_1ae90e7748b3cfce91ccc84f7a0dc840cd" compoundref="_sheet_8cpp" startline="60" endline="65">getCanvasHeight</references>
-        <references refid="_sheet_8cpp_1af054f903e6bb0dd67f32e352264aecd1" compoundref="_sheet_8cpp" startline="240" endline="263">getCellLayout</references>
-        <references refid="_sheet_8cpp_1a5bc1f751dcd9aa754c9f92c48b5a6d0b" compoundref="_sheet_8cpp" startline="265" endline="282">getCellsSvg</references>
-        <references refid="_manifest_8cpp_1a631abdef65336973054c081527edc649" compoundref="_manifest_8cpp" startline="153" endline="162">getColourText</references>
+        <references refid="_sheet_8cpp_1af054f903e6bb0dd67f32e352264aecd1" compoundref="_sheet_8cpp" startline="241" endline="264">getCellLayout</references>
+        <references refid="_sheet_8cpp_1a5bc1f751dcd9aa754c9f92c48b5a6d0b" compoundref="_sheet_8cpp" startline="266" endline="283">getCellsSvg</references>
+        <references refid="_manifest_8cpp_1a631abdef65336973054c081527edc649" compoundref="_manifest_8cpp" startline="185" endline="194">getColourText</references>
         <references refid="_sheet_8cpp_1a5468fc5c6b5c683b124ddd97692a4e49" compoundref="_sheet_8cpp" startline="188" endline="213">getDocumentSvg</references>
         <references refid="_sheet_8cpp_1a2221cdea404b1fc1269e25c1ec671e0f" compoundref="_sheet_8cpp" startline="84" endline="112">getGlyphRowCounts</references>
-        <references refid="_sheet_8cpp_1a9f21c8e348f6090366366211be794db7" compoundref="_sheet_8cpp" startline="284" endline="299">getGuidesSvg</references>
+        <references refid="_sheet_8cpp_1a9f21c8e348f6090366366211be794db7" compoundref="_sheet_8cpp" startline="285" endline="300">getGuidesSvg</references>
         <references refid="_sheet_8cpp_1a48e1df05cf05249690e5ce45a8b5d83c" compoundref="_sheet_8cpp" startline="215" endline="228">getPassthroughSvg</references>
-        <references refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" compoundref="_sheet_8cpp" startline="230" endline="238">getSheetDocument</references>
-        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="301" endline="319">getSheetSvg</references>
+        <references refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" compoundref="_sheet_8cpp" startline="230" endline="239">getSheetDocument</references>
+        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="302" endline="320">getSheetSvg</references>
         <references refid="_sheet_8cpp_1adf1a65fd1ef6cd0f70f87ae02b02a595" compoundref="_sheet_8cpp" startline="122" endline="126">getTotalRowCount</references>
         <references refid="namespacejuce_1a50060cafc2432519b7611476410dbe22">juce::jmax</references>
         <references refid="namespaceId_1ab9801ae0c1b9367d7d33c2c93253868a">Id::metrics</references>
         <references refid="_sheet_8cpp_1a803087b2bceb5d9c341aff92e57e4884" compoundref="_sheet_8cpp" startline="11" endline="11">sheetMarginLeft</references>
         <references refid="_sheet_8cpp_1a378bc9f193c750dd78158269248234fc" compoundref="_sheet_8cpp" startline="12" endline="12">sheetMarginRight</references>
-        <references refid="namespaceId_1a35a1e4684527426add342c518cf9af54">Id::toType</references>
-        <referencedby refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="301" endline="319">getSheetSvg</referencedby>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <referencedby refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="302" endline="320">getSheetSvg</referencedby>
         <referencedby refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</referencedby>
-        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</referencedby>
+        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</referencedby>
       </memberdef>
-      <memberdef kind="function" id="_sheet_8h_1adc6955a16aaa03fd11a818fd24d0ce21" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
-        <type><ref refid="structjam_1_1XmlDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::XmlDocument</ref></type>
-        <definition>jam::XmlDocument getSheetDocument</definition>
+      <memberdef kind="function" id="_sheet_8h_1ae507a5b0b4bfdc17f988794dcac1c3b5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>std::unique_ptr&lt; <ref refid="structjam_1_1XmlDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::XmlDocument</ref> &gt;</type>
+        <definition>std::unique_ptr&lt; jam::XmlDocument &gt; getSheetDocument</definition>
         <argsstring>(const juce::String &amp;sheetText, const juce::String &amp;origin)</argsstring>
         <name>getSheetDocument</name>
         <param>
@@ -211,7 +211,7 @@
 <para>Parses a glyph sheet&apos;s Svg text, failing fast on invalid XML. </para>
         </briefdescription>
         <detaileddescription>
-<para>Empty <computeroutput>sheetText</computeroutput> parses to an empty Document (no sheet exists yet) and is not treated as invalid. A non-empty <computeroutput>sheetText</computeroutput> that fails to parse fails the console application, naming <computeroutput>origin</computeroutput> in the message.</para>
+<para>Empty <computeroutput>sheetText</computeroutput> returns a new empty <ref refid="structjam_1_1XmlDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::XmlDocument</ref> (no sheet exists yet) and is not treated as invalid. A non-empty <computeroutput>sheetText</computeroutput> returns the document that <ref refid="structjam_1_1XmlDocument_1a4b27180c26dfcfb4f862ae78b6ba5da7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Xml::parse</ref> gives. Invalid text fails the console application with <ref refid="structtext_1_1_diagnostics_1ac1bdc8751df44e39ecf8f861cb1563c7" kindref="member">text::Diagnostics::failSheetXml</ref>, <computeroutput>origin</computeroutput>, and the <ref refid="structjam_1_1XmlDocument_1a33b643301b4972162b6df46f4b6eb26b" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::XmlDocument::isValid</ref> message, joined by <ref refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::diagnosticSeparator</ref>.</para>
 <para><parameterlist kind="param"><parameteritem>
 <parameternamelist>
 <parametername>sheetText</parametername>
@@ -235,16 +235,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="44" column="18" bodyfile="Sheet.cpp" bodystart="230" bodyend="238" declfile="Sheet.h" declline="44" declcolumn="18"/>
+        <location file="Sheet.h" line="46" column="17" bodyfile="Sheet.cpp" bodystart="230" bodyend="239" declfile="Sheet.h" declline="46" declcolumn="17"/>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1ac1bdc8751df44e39ecf8f861cb1563c7" compoundref="_text_8h" startline="51" endline="51">text::Diagnostics::failSheetXml</references>
-        <references refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" compoundref="_sheet_8cpp" startline="230" endline="238">getSheetDocument</references>
-        <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
+        <references refid="structtext_1_1_diagnostics_1ac1bdc8751df44e39ecf8f861cb1563c7" compoundref="_text_8h" startline="48" endline="48">text::Diagnostics::failSheetXml</references>
+        <references refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" compoundref="_sheet_8cpp" startline="230" endline="239">getSheetDocument</references>
+        <references refid="classjuce_1_1String_1a1f0c785b3834720c20a115ff82f138de">juce::String::isEmpty</references>
+        <references refid="structjam_1_1XmlDocument_1a33b643301b4972162b6df46f4b6eb26b">jam::XmlDocument::isValid</references>
         <references refid="structjam_1_1Document_1a367d65133f164cf9421ff0c3ddf2bbf6">jam::Document::parse</references>
-        <referencedby refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="12" endline="41">addMissingGlyphsTable</referencedby>
-        <referencedby refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" compoundref="_sheet_8cpp" startline="230" endline="238">getSheetDocument</referencedby>
-        <referencedby refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="301" endline="319">getSheetSvg</referencedby>
+        <referencedby refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="14" endline="41">addMissingGlyphsTable</referencedby>
+        <referencedby refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" compoundref="_sheet_8cpp" startline="230" endline="239">getSheetDocument</referencedby>
+        <referencedby refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="302" endline="320">getSheetSvg</referencedby>
         <referencedby refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_sheet_8h_1a424d7d794ea06d41a51d1f2a1915da09" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -288,7 +289,7 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="65" column="8" bodyfile="Sheet.cpp" bodystart="45" bodyend="48" declfile="Sheet.h" declline="65" declcolumn="8"/>
+        <location file="Sheet.h" line="67" column="8" bodyfile="Sheet.cpp" bodystart="45" bodyend="48" declfile="Sheet.h" declline="67" declcolumn="8"/>
         <references refid="_sheet_8cpp_1a424d7d794ea06d41a51d1f2a1915da09" compoundref="_sheet_8cpp" startline="45" endline="48">getLigatureCellWidth</references>
         <references refid="_sheet_8cpp_1a993c6e234be9905efc6fee99101c6b52" compoundref="_sheet_8cpp" startline="14" endline="14">sheetGutter</references>
         <referencedby refid="_sheet_8cpp_1afdfad0f28282c29df01069e7a6e7bc9e" compoundref="_sheet_8cpp" startline="139" endline="145">getCellWidth</referencedby>
@@ -334,12 +335,12 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Sheet.h" line="75" column="6" bodyfile="Sheet.cpp" bodystart="50" bodyend="58" declfile="Sheet.h" declline="75" declcolumn="6"/>
+        <location file="Sheet.h" line="77" column="6" bodyfile="Sheet.cpp" bodystart="50" bodyend="58" declfile="Sheet.h" declline="77" declcolumn="6"/>
         <references refid="classjuce_1_1File_1af540d2875c87e47836e7deef02537ea4">juce::File::createDirectory</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a128d701b3db32061fe1b43d538eb609d" compoundref="_text_8h" startline="43" endline="43">text::Diagnostics::failSheetsDirectory</references>
-        <references refid="structtext_1_1_diagnostics_1a86ec55c3b4275b0f4726e648a99c6f17" compoundref="_text_8h" startline="44" endline="44">text::Diagnostics::failSheetWrite</references>
+        <references refid="structtext_1_1_diagnostics_1a128d701b3db32061fe1b43d538eb609d" compoundref="_text_8h" startline="41" endline="41">text::Diagnostics::failSheetsDirectory</references>
+        <references refid="structtext_1_1_diagnostics_1a86ec55c3b4275b0f4726e648a99c6f17" compoundref="_text_8h" startline="42" endline="42">text::Diagnostics::failSheetWrite</references>
         <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
         <references refid="classjuce_1_1File_1ab6bec65fbcf19ce10e38cf9d1015770d">juce::File::getParentDirectory</references>
         <references refid="classjuce_1_1File_1a01aa22f7ebb9b06840c2118a5e99964a">juce::File::replaceWithText</references>
@@ -347,7 +348,7 @@
         <references refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" compoundref="_sheet_8cpp" startline="50" endline="58">writeSheetFile</references>
         <referencedby refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</referencedby>
         <referencedby refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" compoundref="_sheet_8cpp" startline="50" endline="58">writeSheetFile</referencedby>
-        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</referencedby>
+        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -360,23 +361,23 @@
 <codeline lineno="2"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;JuceHeader.h&gt;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="3"><highlight class="normal"></highlight></codeline>
 <codeline lineno="9"><highlight class="normal"></highlight></codeline>
-<codeline lineno="31"><highlight class="normal"><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" kindref="member">getSheetSvg</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref>&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText);</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" kindref="member">getSheetSvg</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::ConfigDocument&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText);</highlight></codeline>
 <codeline lineno="32"><highlight class="normal"></highlight></codeline>
-<codeline lineno="44"><highlight class="normal"><ref refid="structjam_1_1XmlDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::XmlDocument</ref><sp/><ref refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" kindref="member">getSheetDocument</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>origin);</highlight></codeline>
-<codeline lineno="45"><highlight class="normal"></highlight></codeline>
-<codeline lineno="47" refid="_sheet_8h_1a4bb1d598ad506ff2e0272b06a65dd046" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a4bb1d598ad506ff2e0272b06a65dd046" kindref="member">singleCodepointCount</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
-<codeline lineno="48"><highlight class="normal"></highlight></codeline>
-<codeline lineno="50" refid="_sheet_8h_1a135bf237c4956fd999dcca0de4ccc568" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a135bf237c4956fd999dcca0de4ccc568" kindref="member">doubleCodepointCount</ref><sp/>{<sp/>2<sp/>};</highlight></codeline>
-<codeline lineno="51"><highlight class="normal"></highlight></codeline>
-<codeline lineno="53" refid="_sheet_8h_1a154c8687310b8db484fefe3a0fd840b6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a154c8687310b8db484fefe3a0fd840b6" kindref="member">tripleCodepointCount</ref><sp/>{<sp/>3<sp/>};</highlight></codeline>
-<codeline lineno="54"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="_sheet_8cpp_1a424d7d794ea06d41a51d1f2a1915da09" kindref="member">getLigatureCellWidth</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>codepointCount,<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>cellWidth);</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"></highlight></codeline>
-<codeline lineno="75"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" kindref="member">writeSheetFile</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>sheetFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText);</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"></highlight></codeline>
-<codeline lineno="78"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a1d14d44cc516edfa90c99676fde31825" kindref="member">svgNamespace</ref>;</highlight></codeline>
-<codeline lineno="79"><highlight class="normal"></highlight></codeline>
-<codeline lineno="81"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a74cdd7985793dc48c3b85ea51569c213" kindref="member">childIndent</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">std::unique_ptr&lt;jam::XmlDocument&gt;<sp/><ref refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" kindref="member">getSheetDocument</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>origin);</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49" refid="_sheet_8h_1a4bb1d598ad506ff2e0272b06a65dd046" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a4bb1d598ad506ff2e0272b06a65dd046" kindref="member">singleCodepointCount</ref><sp/>{<sp/>1<sp/>};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52" refid="_sheet_8h_1a135bf237c4956fd999dcca0de4ccc568" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a135bf237c4956fd999dcca0de4ccc568" kindref="member">doubleCodepointCount</ref><sp/>{<sp/>2<sp/>};</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="_sheet_8h_1a154c8687310b8db484fefe3a0fd840b6" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">constexpr</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/><ref refid="_sheet_8h_1a154c8687310b8db484fefe3a0fd840b6" kindref="member">tripleCodepointCount</ref><sp/>{<sp/>3<sp/>};</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/><ref refid="_sheet_8cpp_1a424d7d794ea06d41a51d1f2a1915da09" kindref="member">getLigatureCellWidth</ref><sp/>(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>codepointCount,<sp/></highlight><highlight class="keywordtype">double</highlight><highlight class="normal"><sp/>cellWidth);</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" kindref="member">writeSheetFile</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>sheetFile,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/>sheetText);</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a1d14d44cc516edfa90c99676fde31825" kindref="member">svgNamespace</ref>;</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/><ref refid="_sheet_8cpp_1a74cdd7985793dc48c3b85ea51569c213" kindref="member">childIndent</ref>;</highlight></codeline>
     </programlisting>
     <location file="Sheet.h"/>
   </compounddef>

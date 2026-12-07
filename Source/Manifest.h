@@ -25,7 +25,7 @@ juce::File getWeightSheetFile (const juce::File& manifestFile, const juce::Value
  * @param familyName The font family name.
  * @return The family name, lowercased with spaces replaced by hyphens, and a ".md" extension.
  */
-juce::String getManifestFileName (const juce::String& familyName);
+jam::String getManifestFileName (std::string_view familyName);
 
 /**
  * @brief Derives the PostScript name base from a font family name.
@@ -33,12 +33,12 @@ juce::String getManifestFileName (const juce::String& familyName);
  * @param familyName The font family name.
  * @return The family name with all spaces removed.
  */
-juce::String getPostScriptBase (const juce::String& familyName);
+jam::String getPostScriptBase (std::string_view familyName);
 
 /**
  * @brief Builds the manifest of a new font family from the embedded default manifest.
  *
- * jam::Format::replaceholder writes @p familyName and @p postScriptBase into
+ * jam::Format::replacePlaceholder writes @p familyName and @p postScriptBase into
  * files::ggwpManifest. Validation runs jam::ConfigValidator rules without the
  * metrics rule. The command fails on a validation error. Failure reports the
  * validation message and the file name.
@@ -47,7 +47,7 @@ juce::String getPostScriptBase (const juce::String& familyName);
  * @param postScriptBase The PostScript name base written into the default manifest.
  * @return The parsed, valid manifest document.
  */
-jam::ConfigDocument getDefaultManifest (const juce::String& familyName, const juce::String& postScriptBase);
+jam::ConfigDocument getDefaultManifest (std::string_view familyName, std::string_view postScriptBase);
 
 /**
  * @brief Adds a table, with its heading, to the manifest from the default manifest.
@@ -58,7 +58,7 @@ jam::ConfigDocument getDefaultManifest (const juce::String& familyName, const ju
  * @param manifest The manifest document that gains the table.
  * @param tableId  The identifier of the table to copy from the default manifest.
  */
-void addDefaultTable (jam::ConfigDocument& manifest, const juce::Identifier& tableId);
+void addDefaultTable (jam::ConfigDocument& manifest, const jam::Identifier& tableId);
 
 /**
  * @brief Adds the glyphs heading and table to the manifest document.
@@ -85,7 +85,7 @@ void addGlyphs (jam::ConfigDocument& document, const jam::Document::Element* she
  * @param columnId The identifier of the column to read.
  * @return The cell's raw text.
  */
-juce::String getCellText (const jam::ConfigDocument& document, const jam::Document::Element& row, const juce::Identifier& columnId);
+jam::String getCellText (const jam::ConfigDocument& document, const jam::Document::Element& row, const jam::Identifier& columnId);
 
 /**
  * @brief Reads a glyphs-table row's codepoints, stripped of their backtick
@@ -98,7 +98,7 @@ juce::String getCellText (const jam::ConfigDocument& document, const jam::Docume
  * @param row      The glyphs-table row to read.
  * @return The row's glyph text, without its enclosing backticks.
  */
-juce::String getGlyphText (const jam::ConfigDocument& document, const jam::Document::Element& row);
+jam::String getGlyphText (const jam::ConfigDocument& document, const jam::Document::Element& row);
 
 /**
  * @brief Reads one colour from the manifest's colour table.
@@ -109,7 +109,7 @@ juce::String getGlyphText (const jam::ConfigDocument& document, const jam::Docum
  * @param key      The colour row's key.
  * @return The row's colour text.
  */
-juce::String getColourText (const jam::ConfigDocument& manifest, const juce::Identifier& key);
+jam::String getColourText (const jam::ConfigDocument& manifest, const jam::Identifier& key);
 
 /**
  * @brief Parses a manifest file and validates it.
@@ -144,4 +144,4 @@ void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocumen
  * @param manifestFile The manifest file; named in the failure message.
  * @return The identifier of the selected weight.
  */
-juce::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile);
+jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile);

@@ -60,7 +60,7 @@
         <references refid="_extract_8cpp_1a72f558d7877d72418b230b354b1c0008" compoundref="_extract_8cpp" startline="7" endline="11">getExtractOption</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <referencedby refid="_extract_8cpp_1a72f558d7877d72418b230b354b1c0008" compoundref="_extract_8cpp" startline="7" endline="11">getExtractOption</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_extract_8h_1a57ba081ed23e1c8de93c4b3f65308876" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -91,31 +91,31 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Extract.h" line="27" column="6" bodyfile="Extract.cpp" bodystart="252" bodyend="281" declfile="Extract.h" declline="27" declcolumn="6"/>
-        <references refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" compoundref="_manifest_8cpp" startline="92" endline="96">addGlyphs</references>
+        <references refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" compoundref="_manifest_8cpp" startline="124" endline="128">addGlyphs</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structChars_1a375464038832537822fff69be3285e32">Chars::doubleDash</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a4f468f11fa846f31839a1ebb6e4dda1f" compoundref="_text_8h" startline="52" endline="52">text::Diagnostics::failFontFace</references>
+        <references refid="structtext_1_1_diagnostics_1a4f468f11fa846f31839a1ebb6e4dda1f" compoundref="_text_8h" startline="49" endline="49">text::Diagnostics::failFontFace</references>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
         <references refid="structjuce_1_1ArgumentList_1a38061e24a06a6f5aa0e85e64d8f0d934">juce::ArgumentList::getExistingFileForOption</references>
         <references refid="_extract_8cpp_1a72f558d7877d72418b230b354b1c0008" compoundref="_extract_8cpp" startline="7" endline="11">getExtractOption</references>
         <references refid="_extract_8cpp_1acde6673cdf5b0766068ec1340f4f3c2a" compoundref="_extract_8cpp" startline="237" endline="250">getFontEntry</references>
         <references refid="_extract_8cpp_1a5ddf6d1aaf4f20cc8b7d1cb7d30848f4" compoundref="_extract_8cpp" startline="222" endline="235">getRawSheetText</references>
-        <references refid="structjam_1_1Document_1afa15c06a56937a7195814a2aa2c7521d">jam::Document::getRoot</references>
-        <references refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" compoundref="_sheet_8cpp" startline="230" endline="238">getSheetDocument</references>
-        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="301" endline="319">getSheetSvg</references>
-        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="164" endline="172">getValidatedManifest</references>
-        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="183" endline="201">getValidatedWeight</references>
-        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="203" endline="208">getWeightSheetFile</references>
+        <references refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" compoundref="_sheet_8cpp" startline="230" endline="239">getSheetDocument</references>
+        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="302" endline="320">getSheetSvg</references>
+        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="196" endline="199">getValidatedManifest</references>
+        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="210" endline="228">getValidatedWeight</references>
+        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="230" endline="235">getWeightSheetFile</references>
         <references refid="namespaceId_1adb105f6cc8ed800559bf5d4eaf5279e5">Id::glyphs</references>
         <references refid="namespaceId_1a14ad76a66641361dbfbfc9424e6a2f3f">Id::manifest</references>
         <references refid="namespaceId_1ab9801ae0c1b9367d7d33c2c93253868a">Id::metrics</references>
         <references refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1a35a1e4684527426add342c518cf9af54">Id::toType</references>
-        <references refid="_manifest_8cpp_1a49ccf86dec60d0b29b377b5c8f95954f" compoundref="_manifest_8cpp" startline="174" endline="181">writeManifestFile</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
+        <references refid="_manifest_8cpp_1a49ccf86dec60d0b29b377b5c8f95954f" compoundref="_manifest_8cpp" startline="201" endline="208">writeManifestFile</references>
         <references refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" compoundref="_sheet_8cpp" startline="50" endline="58">writeSheetFile</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <references refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" compoundref="_text_8h" startline="67" endline="67">text::Commands::wroteFile</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_extract_8cpp_1a57ba081ed23e1c8de93c4b3f65308876" compoundref="_extract_8cpp" startline="252" endline="281">runExtractCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_extract_8h_1acde6673cdf5b0766068ec1340f4f3c2a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -175,7 +175,7 @@
         <references refid="classjuce_1_1Typeface_1a24b3cafbfaca34528b6c366dce5e7ba7">juce::Typeface::createSystemTypefaceFor</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a4f468f11fa846f31839a1ebb6e4dda1f" compoundref="_text_8h" startline="52" endline="52">text::Diagnostics::failFontFace</references>
+        <references refid="structtext_1_1_diagnostics_1a4f468f11fa846f31839a1ebb6e4dda1f" compoundref="_text_8h" startline="49" endline="49">text::Diagnostics::failFontFace</references>
         <references refid="classjuce_1_1MemoryBlock_1a692f4e81b72cc79aaa98b6629d4a4dcd">juce::MemoryBlock::getData</references>
         <references refid="_extract_8cpp_1acde6673cdf5b0766068ec1340f4f3c2a" compoundref="_extract_8cpp" startline="237" endline="250">getFontEntry</references>
         <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>

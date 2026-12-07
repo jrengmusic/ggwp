@@ -28,7 +28,7 @@
  * @param sheetText The existing sheet's text, or empty when none exists.
  * @return The complete text of the reconciled glyph sheet.
  */
-juce::String getSheetSvg (const jam::ConfigDocument& manifest, const juce::String& sheetText);
+jam::String getSheetSvg (const jam::ConfigDocument& manifest, std::string_view sheetText);
 
 /**
  * @brief Parses a glyph sheet's Svg text, failing fast on invalid XML.
@@ -43,7 +43,7 @@ juce::String getSheetSvg (const jam::ConfigDocument& manifest, const juce::Strin
  * @param origin    Identifies the sheet's source (e.g. file path) in the failure message.
  * @return The parsed Document.
  */
-std::unique_ptr<jam::XmlDocument> getSheetDocument (const juce::String& sheetText, const juce::String& origin);
+std::unique_ptr<jam::XmlDocument> getSheetDocument (std::string_view sheetText, std::string_view origin);
 
 /** @brief The codepoint count of a single glyph's cell. */
 static constexpr int singleCodepointCount { 1 };
@@ -74,10 +74,10 @@ double getLigatureCellWidth (int codepointCount, double cellWidth);
  * @param sheetFile The file that receives the sheet text.
  * @param sheetText The complete sheet text.
  */
-void writeSheetFile (const juce::File& sheetFile, const juce::String& sheetText);
+void writeSheetFile (const juce::File& sheetFile, std::string_view sheetText);
 
 /** @brief The Svg namespace written onto every generated sheet root. */
-extern const juce::String svgNamespace;
+extern const jam::String svgNamespace;
 
 /** @brief The indent of an element nested two levels deep in a generated sheet, shared by cell and guide markup. */
-extern const juce::String childIndent;
+extern const jam::String childIndent;

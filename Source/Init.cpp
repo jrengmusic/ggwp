@@ -3,11 +3,11 @@
 #include "Manifest.h"
 #include "Sheet.h"
 
-static const auto svg { jam::Format::toType (juce::Identifier { Extensions::svg }) };
+static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }).toJuceIdentifier() };
 
 const juce::String& getInitOption()
 {
-    static const juce::String initOption { juce::String (Chars::doubleDash) + Id::init.toString() };
+    static const juce::String initOption { juce::String (Chars::doubleDash) + Id::init.toString().toJuceString() };
     return initOption;
 }
 
@@ -31,7 +31,7 @@ static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const juce::Fi
 
         if (weightSheetFile.existsAsFile())
         {
-            const auto sheet { getSheetDocument (weightSheetFile.loadFileAsString(), weightSheetFile.getFullPathName()) };
+            const auto sheet { getSheetDocument (jam::String { weightSheetFile.loadFileAsString() }, jam::String { weightSheetFile.getFullPathName() }) };
 
             addGlyphs (manifest, sheet->getRoot());
         }
@@ -42,7 +42,7 @@ static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const juce::Fi
 
 static void addMissingTables (jam::ConfigDocument& manifest, const juce::File& manifestFile)
 {
-    static const std::vector<juce::Identifier> defaultTables { Id::guides, Id::colour };
+    static const std::vector<jam::Identifier> defaultTables { Id::guides, Id::colour };
     const auto tableCount { manifest.getTables().size() };
 
     addMissingGlyphsTable (manifest, manifestFile);
@@ -65,7 +65,7 @@ static void writeWeightSheets (const jam::ConfigDocument& manifest, const juce::
         if (weight.getProperty (svg).toString().isNotEmpty())
         {
             const auto weightSheetFile { getWeightSheetFile (manifestFile, weight) };
-            const auto sheetText { weightSheetFile.loadFileAsString() };
+            const jam::String sheetText { weightSheetFile.loadFileAsString() };
 
             writeSheetFile (weightSheetFile, getSheetSvg (manifest, sheetText));
             std::cout << text::Commands::wroteFile << weightSheetFile.getFullPathName() << std::endl;
@@ -79,10 +79,10 @@ void runInitCommand (const juce::ArgumentList& args)
 
     const auto familyName { args.getValueForOption (getInitOption()) };
     const auto manifestFile { juce::File::getCurrentWorkingDirectory().getChildFile (
-        getManifestFileName (familyName)) };
+        getManifestFileName (jam::Strings::getView (familyName)).toJuceString()) };
 
     auto manifest { manifestFile.existsAsFile() ? getValidatedManifest (manifestFile)
-                                                : getDefaultManifest (familyName, getPostScriptBase (familyName)) };
+                                                : getDefaultManifest (jam::Strings::getView (familyName), getPostScriptBase (jam::Strings::getView (familyName))) };
 
     addMissingTables (manifest, manifestFile);
 

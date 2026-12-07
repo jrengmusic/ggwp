@@ -75,6 +75,25 @@
         <label>JuceHeader.h</label>
       </node>
     </incdepgraph>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" prot="public" static="yes" mutable="no">
+        <type>const auto</type>
+        <definition>const auto svg</definition>
+        <argsstring></argsstring>
+        <name>svg</name>
+        <initializer>{ <ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref> (<ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref> { <ref refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Extensions::svg</ref> }) }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Init.cpp" line="6" column="19" bodyfile="Init.cpp" bodystart="6" bodyend="6"/>
+        <referencedby refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="14" endline="41">addMissingGlyphsTable</referencedby>
+        <referencedby refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="230" endline="235">getWeightSheetFile</referencedby>
+        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</referencedby>
+      </memberdef>
+    </sectiondef>
     <sectiondef kind="func">
       <memberdef kind="function" id="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>const <ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref> &amp;</type>
@@ -88,14 +107,14 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.cpp" line="6" column="20" bodyfile="Init.cpp" bodystart="6" bodyend="10"/>
+        <location file="Init.cpp" line="8" column="20" bodyfile="Init.cpp" bodystart="8" bodyend="12"/>
         <references refid="structChars_1a375464038832537822fff69be3285e32">Chars::doubleDash</references>
-        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</references>
+        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</references>
         <references refid="namespaceId_1ab7a5a143054114be1a030cd777e6f99c" compoundref="_generated_8cpp" startline="28" endline="28">Id::init</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
+        <referencedby refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -103,7 +122,7 @@
         <argsstring>(jam::ConfigDocument &amp;manifest, const juce::File &amp;manifestFile)</argsstring>
         <name>addMissingGlyphsTable</name>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>manifest</declname>
         </param>
         <param>
@@ -116,17 +135,17 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.cpp" line="12" column="13" bodyfile="Init.cpp" bodystart="12" bodyend="41"/>
-        <references refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" compoundref="_manifest_8cpp" startline="92" endline="96">addGlyphs</references>
-        <references refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="12" endline="41">addMissingGlyphsTable</references>
+        <location file="Init.cpp" line="14" column="13" bodyfile="Init.cpp" bodystart="14" bodyend="41"/>
+        <references refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" compoundref="_manifest_8cpp" startline="124" endline="128">addGlyphs</references>
+        <references refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="14" endline="41">addMissingGlyphsTable</references>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
-        <references refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" compoundref="_sheet_8cpp" startline="230" endline="238">getSheetDocument</references>
-        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="203" endline="208">getWeightSheetFile</references>
+        <references refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" compoundref="_sheet_8cpp" startline="230" endline="239">getSheetDocument</references>
+        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="230" endline="235">getWeightSheetFile</references>
         <references refid="namespaceId_1adb105f6cc8ed800559bf5d4eaf5279e5">Id::glyphs</references>
         <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
-        <references refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1">Extensions::svg</references>
+        <references refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" compoundref="_init_8cpp" startline="6" endline="6">svg</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <referencedby refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="12" endline="41">addMissingGlyphsTable</referencedby>
+        <referencedby refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="14" endline="41">addMissingGlyphsTable</referencedby>
         <referencedby refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" compoundref="_init_8cpp" startline="43" endline="59">addMissingTables</referencedby>
       </memberdef>
       <memberdef kind="function" id="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -135,7 +154,7 @@
         <argsstring>(jam::ConfigDocument &amp;manifest, const juce::File &amp;manifestFile)</argsstring>
         <name>addMissingTables</name>
         <param>
-          <type><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>jam::ConfigDocument &amp;</type>
           <declname>manifest</declname>
         </param>
         <param>
@@ -149,15 +168,15 @@
         <inbodydescription>
         </inbodydescription>
         <location file="Init.cpp" line="43" column="13" bodyfile="Init.cpp" bodystart="43" bodyend="59"/>
-        <references refid="_manifest_8cpp_1a391242974c86e4a86bbfd3f58f513071" compoundref="_manifest_8cpp" startline="107" endline="136">addDefaultTable</references>
-        <references refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="12" endline="41">addMissingGlyphsTable</references>
+        <references refid="_manifest_8cpp_1a391242974c86e4a86bbfd3f58f513071" compoundref="_manifest_8cpp" startline="139" endline="168">addDefaultTable</references>
+        <references refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" compoundref="_init_8cpp" startline="14" endline="41">addMissingGlyphsTable</references>
         <references refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" compoundref="_init_8cpp" startline="43" endline="59">addMissingTables</references>
         <references refid="namespaceId_1a4bd0df4be8afa67aa63bb534607d2f38">Id::colour</references>
-        <references refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1">juce::File::getFullPathName</references>
         <references refid="namespaceId_1aa76b563a7eec7eb2e0a51946a5b915b4" compoundref="_generated_8cpp" startline="31" endline="31">Id::guides</references>
-        <references refid="_manifest_8cpp_1a49ccf86dec60d0b29b377b5c8f95954f" compoundref="_manifest_8cpp" startline="174" endline="181">writeManifestFile</references>
+        <references refid="_manifest_8cpp_1a49ccf86dec60d0b29b377b5c8f95954f" compoundref="_manifest_8cpp" startline="201" endline="208">writeManifestFile</references>
+        <references refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" compoundref="_text_8h" startline="67" endline="67">text::Commands::wroteFile</references>
         <referencedby refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" compoundref="_init_8cpp" startline="43" endline="59">addMissingTables</referencedby>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -165,7 +184,7 @@
         <argsstring>(const jam::ConfigDocument &amp;manifest, const juce::File &amp;manifestFile)</argsstring>
         <name>writeWeightSheets</name>
         <param>
-          <type>const <ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref> &amp;</type>
+          <type>const jam::ConfigDocument &amp;</type>
           <declname>manifest</declname>
         </param>
         <param>
@@ -178,17 +197,18 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.cpp" line="61" column="13" bodyfile="Init.cpp" bodystart="61" bodyend="76"/>
+        <location file="Init.cpp" line="61" column="13" bodyfile="Init.cpp" bodystart="61" bodyend="74"/>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
-        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="301" endline="319">getSheetSvg</references>
-        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="203" endline="208">getWeightSheetFile</references>
+        <references refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" compoundref="_sheet_8cpp" startline="302" endline="320">getSheetSvg</references>
+        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="230" endline="235">getWeightSheetFile</references>
         <references refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a">juce::String::isNotEmpty</references>
-        <references refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1">Extensions::svg</references>
+        <references refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" compoundref="_init_8cpp" startline="6" endline="6">svg</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <references refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" compoundref="_sheet_8cpp" startline="50" endline="58">writeSheetFile</references>
-        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</references>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
-        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</referencedby>
+        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</references>
+        <references refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" compoundref="_text_8h" startline="67" endline="67">text::Commands::wroteFile</references>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
+        <referencedby refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</referencedby>
       </memberdef>
       <memberdef kind="function" id="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
         <type>void</type>
@@ -219,21 +239,21 @@
         </detaileddescription>
         <inbodydescription>
         </inbodydescription>
-        <location file="Init.cpp" line="78" column="6" bodyfile="Init.cpp" bodystart="78" bodyend="92"/>
+        <location file="Init.cpp" line="76" column="6" bodyfile="Init.cpp" bodystart="76" bodyend="90"/>
         <references refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" compoundref="_init_8cpp" startline="43" endline="59">addMissingTables</references>
         <references refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d">juce::ArgumentList::failIfOptionIsMissing</references>
         <references refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31">juce::File::getChildFile</references>
         <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
-        <references refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" compoundref="_manifest_8cpp" startline="98" endline="105">getDefaultManifest</references>
-        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="6" endline="10">getInitOption</references>
-        <references refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" compoundref="_manifest_8cpp" startline="11" endline="14">getManifestFileName</references>
-        <references refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" compoundref="_manifest_8cpp" startline="16" endline="19">getPostScriptBase</references>
-        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="164" endline="172">getValidatedManifest</references>
+        <references refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" compoundref="_manifest_8cpp" startline="130" endline="137">getDefaultManifest</references>
+        <references refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" compoundref="_init_8cpp" startline="8" endline="12">getInitOption</references>
+        <references refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" compoundref="_manifest_8cpp" startline="43" endline="46">getManifestFileName</references>
+        <references refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" compoundref="_manifest_8cpp" startline="48" endline="51">getPostScriptBase</references>
+        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="196" endline="199">getValidatedManifest</references>
         <references refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453">juce::ArgumentList::getValueForOption</references>
-        <references refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</references>
-        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="76">writeWeightSheets</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
-        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="78" endline="92">runInitCommand</referencedby>
+        <references refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</references>
+        <references refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" compoundref="_init_8cpp" startline="61" endline="74">writeWeightSheets</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
+        <referencedby refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" compoundref="_init_8cpp" startline="76" endline="90">runInitCommand</referencedby>
       </memberdef>
     </sectiondef>
     <briefdescription>
@@ -246,22 +266,22 @@
 <codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_manifest_8h" kindref="compound">Manifest.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_sheet_8h" kindref="compound">Sheet.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="5"><highlight class="normal"></highlight></codeline>
-<codeline lineno="6" refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/><ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>()</highlight></codeline>
-<codeline lineno="7"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/>initOption<sp/>{<sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/>(<ref refid="structChars_1a375464038832537822fff69be3285e32" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Chars::doubleDash</ref>)<sp/>+<sp/><ref refid="namespaceId_1ab7a5a143054114be1a030cd777e6f99c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::init</ref>.<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>()<sp/>};</highlight></codeline>
-<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>initOption;</highlight></codeline>
-<codeline lineno="10"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="11"><highlight class="normal"></highlight></codeline>
-<codeline lineno="12" refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" kindref="member">addMissingGlyphsTable</ref><sp/>(<ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref>&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
-<codeline lineno="13"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/>svg<sp/>{<sp/><ref refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Extensions::svg</ref><sp/>};</highlight></codeline>
-<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6" refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" kindref="member">svg</ref><sp/>{<sp/><ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(<ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/>{<sp/><ref refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Extensions::svg</ref><sp/>})<sp/>};</highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8" refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref>&amp;<sp/><ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>()</highlight></codeline>
+<codeline lineno="9"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/>initOption<sp/>{<sp/><ref refid="classjuce_1_1String" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::String</ref><sp/>(<ref refid="structChars_1a375464038832537822fff69be3285e32" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Chars::doubleDash</ref>)<sp/>+<sp/><ref refid="namespaceId_1ab7a5a143054114be1a030cd777e6f99c" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::init</ref>.<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>initOption;</highlight></codeline>
+<codeline lineno="12"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14" refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a47120cd41dbe79dc687df4d82c17247e" kindref="member">addMissingGlyphsTable</ref><sp/>(jam::ConfigDocument&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
+<codeline lineno="15"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(manifest.getTables<sp/>(<ref refid="namespaceId_1adb105f6cc8ed800559bf5d4eaf5279e5" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::glyphs</ref>).isEmpty())</highlight></codeline>
 <codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weightSheetFile<sp/>{<sp/>[&amp;manifest,<sp/>&amp;manifestFile]<sp/>()<sp/>-&gt;<sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weight<sp/>:<sp/>manifest.getValueTree<sp/>(<ref refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::font</ref>))</highlight></codeline>
-<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(weight.getProperty<sp/>(svg).<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>().<ref refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">isNotEmpty</ref>())</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(weight.getProperty<sp/>(<ref refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" kindref="member">svg</ref>).<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>().<ref refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">isNotEmpty</ref>())</highlight></codeline>
 <codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>candidateSheetFile<sp/>{<sp/><ref refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" kindref="member">getWeightSheetFile</ref><sp/>(manifestFile,<sp/>weight)<sp/>};</highlight></codeline>
 <codeline lineno="24"><highlight class="normal"></highlight></codeline>
@@ -274,16 +294,16 @@
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
 <codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(weightSheetFile.existsAsFile())</highlight></codeline>
 <codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheet<sp/>{<sp/><ref refid="_sheet_8cpp_1adc6955a16aaa03fd11a818fd24d0ce21" kindref="member">getSheetDocument</ref><sp/>(weightSheetFile.loadFileAsString(),<sp/>weightSheetFile.getFullPathName())<sp/>};</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheet<sp/>{<sp/><ref refid="_sheet_8cpp_1ae507a5b0b4bfdc17f988794dcac1c3b5" kindref="member">getSheetDocument</ref><sp/>(weightSheetFile.loadFileAsString(),<sp/>weightSheetFile.getFullPathName())<sp/>};</highlight></codeline>
 <codeline lineno="35"><highlight class="normal"></highlight></codeline>
-<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" kindref="member">addGlyphs</ref><sp/>(manifest,<sp/>sheet.getRoot());</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" kindref="member">addGlyphs</ref><sp/>(manifest,<sp/>sheet-&gt;getRoot());</highlight></codeline>
 <codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"></highlight></codeline>
 <codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a287ecdeefd789ae3574477289a568b92" kindref="member">addGlyphs</ref><sp/>(manifest,<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">);</highlight></codeline>
 <codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="41"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="42"><highlight class="normal"></highlight></codeline>
-<codeline lineno="43" refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" kindref="member">addMissingTables</ref><sp/>(<ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref>&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
+<codeline lineno="43" refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" kindref="member">addMissingTables</ref><sp/>(jam::ConfigDocument&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
 <codeline lineno="44"><highlight class="normal">{</highlight></codeline>
 <codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::vector&lt;juce::Identifier&gt;<sp/>defaultTables<sp/>{<sp/><ref refid="namespaceId_1aa76b563a7eec7eb2e0a51946a5b915b4" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::guides</ref>,<sp/><ref refid="namespaceId_1a4bd0df4be8afa67aa63bb534607d2f38" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::colour</ref><sp/>};</highlight></codeline>
 <codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>tableCount<sp/>{<sp/>manifest.getTables().size()<sp/>};</highlight></codeline>
@@ -297,42 +317,40 @@
 <codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(manifest.getTables().size()<sp/>!=<sp/>tableCount)</highlight></codeline>
 <codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
 <codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a49ccf86dec60d0b29b377b5c8f95954f" kindref="member">writeManifestFile</ref><sp/>(manifestFile,<sp/>manifest);</highlight></codeline>
-<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/>text::Commands::wroteFile<sp/>&lt;&lt;<sp/>manifestFile.<ref refid="classjuce_1_1File_1a515fa016b189068f365cc875e241e2a1" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getFullPathName</ref>()<sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/><ref refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" kindref="member">text::Commands::wroteFile</ref><sp/>&lt;&lt;<sp/>manifestFile.getFullPathName()<sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
 <codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
 <codeline lineno="59"><highlight class="normal">}</highlight></codeline>
 <codeline lineno="60"><highlight class="normal"></highlight></codeline>
-<codeline lineno="61" refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" kindref="member">writeWeightSheets</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1ConfigDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::ConfigDocument</ref>&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
+<codeline lineno="61" refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" refkind="member"><highlight class="normal"></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" kindref="member">writeWeightSheets</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>jam::ConfigDocument&amp;<sp/>manifest,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1File" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File</ref>&amp;<sp/>manifestFile)</highlight></codeline>
 <codeline lineno="62"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classjuce_1_1Identifier" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::Identifier</ref><sp/>svg<sp/>{<sp/><ref refid="structExtensions_1a50b7c136649b2c84b8bae73ac5f2e0f1" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Extensions::svg</ref><sp/>};</highlight></codeline>
-<codeline lineno="64"><highlight class="normal"></highlight></codeline>
-<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weight<sp/>:<sp/>manifest.getValueTree<sp/>(<ref refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::font</ref>))</highlight></codeline>
-<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(weight.getProperty<sp/>(svg).<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>().<ref refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">isNotEmpty</ref>())</highlight></codeline>
-<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
-<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weightSheetFile<sp/>{<sp/><ref refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" kindref="member">getWeightSheetFile</ref><sp/>(manifestFile,<sp/>weight)<sp/>};</highlight></codeline>
-<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheetText<sp/>{<sp/>weightSheetFile.loadFileAsString()<sp/>};</highlight></codeline>
-<codeline lineno="71"><highlight class="normal"></highlight></codeline>
-<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" kindref="member">writeSheetFile</ref><sp/>(weightSheetFile,<sp/><ref refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" kindref="member">getSheetSvg</ref><sp/>(manifest,<sp/>sheetText));</highlight></codeline>
-<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/>text::Commands::wroteFile<sp/>&lt;&lt;<sp/>weightSheetFile.getFullPathName()<sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
-<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
-<codeline lineno="76"><highlight class="normal">}</highlight></codeline>
-<codeline lineno="77"><highlight class="normal"></highlight></codeline>
-<codeline lineno="78" refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" kindref="member">runInitCommand</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjuce_1_1ArgumentList" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ArgumentList</ref>&amp;<sp/>args)</highlight></codeline>
-<codeline lineno="79"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>args.<ref refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">failIfOptionIsMissing</ref><sp/>(<ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>());</highlight></codeline>
-<codeline lineno="81"><highlight class="normal"></highlight></codeline>
-<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>familyName<sp/>{<sp/>args.<ref refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getValueForOption</ref><sp/>(<ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>())<sp/>};</highlight></codeline>
-<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>manifestFile<sp/>{<sp/><ref refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::getCurrentWorkingDirectory</ref>().<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(</highlight></codeline>
-<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" kindref="member">getManifestFileName</ref><sp/>(familyName))<sp/>};</highlight></codeline>
-<codeline lineno="85"><highlight class="normal"></highlight></codeline>
-<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>manifest<sp/>{<sp/>manifestFile.existsAsFile()<sp/>?<sp/><ref refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" kindref="member">getValidatedManifest</ref><sp/>(manifestFile)</highlight></codeline>
-<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" kindref="member">getDefaultManifest</ref><sp/>(familyName,<sp/><ref refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" kindref="member">getPostScriptBase</ref><sp/>(familyName))<sp/>};</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(</highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weight<sp/>:<sp/>manifest.getValueTree<sp/>(<ref refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::font</ref>))</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(weight.getProperty<sp/>(<ref refid="_init_8cpp_1aff539b0e33d42827d9db1f2fd4c5dd32" kindref="member">svg</ref>).<ref refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">toString</ref>().<ref refid="classjuce_1_1String_1af5084463343819f82187154ccb62ea3a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">isNotEmpty</ref>())</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weightSheetFile<sp/>{<sp/><ref refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" kindref="member">getWeightSheetFile</ref><sp/>(manifestFile,<sp/>weight)<sp/>};</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheetText<sp/>{<sp/>weightSheetFile.loadFileAsString()<sp/>};</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_sheet_8cpp_1a619385f458cbc0807a01688041946cdf" kindref="member">writeSheetFile</ref><sp/>(weightSheetFile,<sp/><ref refid="_sheet_8cpp_1a7436c0a0ad7fe5df8e351577743aad99" kindref="member">getSheetSvg</ref><sp/>(manifest,<sp/>sheetText));</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/><ref refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" kindref="member">text::Commands::wroteFile</ref><sp/>&lt;&lt;<sp/>weightSheetFile.getFullPathName()<sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="74"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76" refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" refkind="member"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="_init_8cpp_1a0a1d5482f23087d80058fe184475c707" kindref="member">runInitCommand</ref><sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjuce_1_1ArgumentList" kindref="compound" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ArgumentList</ref>&amp;<sp/>args)</highlight></codeline>
+<codeline lineno="77"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>args.<ref refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">failIfOptionIsMissing</ref><sp/>(<ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>());</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>familyName<sp/>{<sp/>args.<ref refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getValueForOption</ref><sp/>(<ref refid="_init_8cpp_1a114945d1877cc78e075060664c6c8ded" kindref="member">getInitOption</ref>())<sp/>};</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>manifestFile<sp/>{<sp/><ref refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::getCurrentWorkingDirectory</ref>().<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_manifest_8cpp_1a76d1ede32463551ada15df143f283daa" kindref="member">getManifestFileName</ref><sp/>(familyName))<sp/>};</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>manifest<sp/>{<sp/>manifestFile.existsAsFile()<sp/>?<sp/><ref refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" kindref="member">getValidatedManifest</ref><sp/>(manifestFile)</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="_manifest_8cpp_1a00336e6c9f80478df7c6a93cc4352b44" kindref="member">getDefaultManifest</ref><sp/>(familyName,<sp/><ref refid="_manifest_8cpp_1aadf003f9b6711a6148f571de386b4e52" kindref="member">getPostScriptBase</ref><sp/>(familyName))<sp/>};</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" kindref="member">addMissingTables</ref><sp/>(manifest,<sp/>manifestFile);</highlight></codeline>
 <codeline lineno="88"><highlight class="normal"></highlight></codeline>
-<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_init_8cpp_1af0987a53cf91e55c3becb5bc0edd74fd" kindref="member">addMissingTables</ref><sp/>(manifest,<sp/>manifestFile);</highlight></codeline>
-<codeline lineno="90"><highlight class="normal"></highlight></codeline>
-<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" kindref="member">writeWeightSheets</ref><sp/>(manifest,<sp/>manifestFile);</highlight></codeline>
-<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_init_8cpp_1a5624b08c3efb331b77bd70645f80fcdb" kindref="member">writeWeightSheets</ref><sp/>(manifest,<sp/>manifestFile);</highlight></codeline>
+<codeline lineno="90"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="Init.cpp"/>
   </compounddef>

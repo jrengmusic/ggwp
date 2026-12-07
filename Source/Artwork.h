@@ -25,7 +25,7 @@
  *                @p artwork's tag is absent from the table.
  * @return The artwork element's Svg markup, coordinates shifted by the delta.
  */
-juce::String getArtworkSvg (const jam::Document::Element& artwork, float deltaX, float deltaY, const juce::String& groupId);
+jam::String getArtworkSvg (const jam::Document::Element& artwork, float deltaX, float deltaY, std::string_view groupId);
 
 /**
  * @brief Formats a sheet coordinate as the shortest text that holds three decimal places.
@@ -36,4 +36,4 @@ juce::String getArtworkSvg (const jam::Document::Element& artwork, float deltaX,
  * @param coordinate The coordinate, in glyph-sheet units.
  * @return The coordinate text.
  */
-juce::String getCoordinateText (float coordinate);
+jam::String getCoordinateText (float coordinate);

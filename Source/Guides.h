@@ -28,8 +28,8 @@ static constexpr float hairlineStrokeWidth { 0.5f };
  * @param advanceColour  The colour of the vertical unit-cell edge and advance lines.
  * @return The cell's label and guide-line Svg markup.
  */
-juce::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const juce::ValueTree& metrics, const juce::String& glyphText,
-                               juce::Rectangle<float> cellBounds, const juce::String& labelColour, const juce::Colour& advanceColour);
+jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const juce::ValueTree& metrics, const jam::String& glyphText,
+                              juce::Rectangle<float> cellBounds, std::string_view labelColour, const juce::Colour& advanceColour);
 
 /**
  * @brief Finds the sheet's background rect among @p root's direct children.
@@ -50,5 +50,5 @@ const jam::Document::Element* getBackgroundRect (const jam::Document::Element& r
  * @param backgroundColour The fill colour to write onto the rect.
  * @return The background rect's Svg markup, width, height and fill overridden.
  */
-juce::String getBackgroundRectSvg (const jam::Document::Element& backgroundRect, float canvasWidth, float canvasHeight,
-                                   const juce::String& backgroundColour);
+jam::String getBackgroundRectSvg (const jam::Document::Element& backgroundRect, float canvasWidth, float canvasHeight,
+                                  std::string_view backgroundColour);

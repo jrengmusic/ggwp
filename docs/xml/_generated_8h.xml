@@ -11,8 +11,8 @@
     <includedby refid="_build_8cpp" local="yes">Build.cpp</includedby>
     <includedby refid="_extract_8cpp" local="yes">Extract.cpp</includedby>
     <includedby refid="_guides_8cpp" local="yes">Guides.cpp</includedby>
-    <includedby refid="_help_8h" local="yes">Help.h</includedby>
     <includedby refid="_init_8cpp" local="yes">Init.cpp</includedby>
+    <includedby refid="_main_8cpp" local="yes">Main.cpp</includedby>
     <includedby refid="_manifest_8cpp" local="yes">Manifest.cpp</includedby>
     <includedby refid="_sheet_8cpp" local="yes">Sheet.cpp</includedby>
     <includedby refid="_generated_8cpp" local="yes">generated/Generated.cpp</includedby>
@@ -69,35 +69,23 @@
         <label>Guides.cpp</label>
         <link refid="_guides_8cpp"/>
       </node>
-      <node id="7">
-        <label>Help.cpp</label>
-        <link refid="_help_8cpp"/>
-      </node>
       <node id="6">
-        <label>Help.h</label>
-        <link refid="_help_8h"/>
-        <childnode refid="7" relation="include">
-        </childnode>
-        <childnode refid="8" relation="include">
-        </childnode>
-      </node>
-      <node id="9">
         <label>Init.cpp</label>
         <link refid="_init_8cpp"/>
       </node>
-      <node id="8">
+      <node id="7">
         <label>Main.cpp</label>
         <link refid="_main_8cpp"/>
       </node>
-      <node id="10">
+      <node id="8">
         <label>Manifest.cpp</label>
         <link refid="_manifest_8cpp"/>
       </node>
-      <node id="11">
+      <node id="9">
         <label>Sheet.cpp</label>
         <link refid="_sheet_8cpp"/>
       </node>
-      <node id="12">
+      <node id="10">
         <label>generated/Generated.cpp</label>
         <link refid="_generated_8cpp"/>
       </node>
@@ -114,13 +102,13 @@
         </childnode>
         <childnode refid="6" relation="include">
         </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
         <childnode refid="9" relation="include">
         </childnode>
         <childnode refid="10" relation="include">
-        </childnode>
-        <childnode refid="11" relation="include">
-        </childnode>
-        <childnode refid="12" relation="include">
         </childnode>
       </node>
     </invincdepgraph>

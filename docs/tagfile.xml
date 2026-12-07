@@ -328,6 +328,7 @@
     <path>generated/</path>
     <filename>_text_8h.html</filename>
     <class kind="struct">text::Diagnostics</class>
+    <class kind="struct">text::Commands</class>
   </compound>
   <compound kind="file">
     <name>Guides.cpp</name>
@@ -422,32 +423,6 @@
     </member>
   </compound>
   <compound kind="file">
-    <name>Help.cpp</name>
-    <path></path>
-    <filename>_help_8cpp.html</filename>
-    <includes id="_help_8h" name="Help.h" local="yes" import="no" module="no" objc="no">Help.h</includes>
-    <member kind="function">
-      <type>void</type>
-      <name>printHelp</name>
-      <anchorfile>_help_8cpp.html</anchorfile>
-      <anchor>a3f361f138d00c42487776fb13cc5ebe6</anchor>
-      <arglist>(const juce::String &amp;helpText)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
-    <name>Help.h</name>
-    <path></path>
-    <filename>_help_8h.html</filename>
-    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
-    <member kind="function">
-      <type>void</type>
-      <name>printHelp</name>
-      <anchorfile>_help_8h.html</anchorfile>
-      <anchor>a3f361f138d00c42487776fb13cc5ebe6</anchor>
-      <arglist>(const juce::String &amp;helpText)</arglist>
-    </member>
-  </compound>
-  <compound kind="file">
     <name>Init.cpp</name>
     <path></path>
     <filename>_init_8cpp.html</filename>
@@ -490,6 +465,13 @@
       <anchor>a0a1d5482f23087d80058fe184475c707</anchor>
       <arglist>(const juce::ArgumentList &amp;args)</arglist>
     </member>
+    <member kind="variable" static="yes">
+      <type>static const auto</type>
+      <name>svg</name>
+      <anchorfile>_init_8cpp.html</anchorfile>
+      <anchor>aff539b0e33d42827d9db1f2fd4c5dd32</anchor>
+      <arglist></arglist>
+    </member>
   </compound>
   <compound kind="file">
     <name>Init.h</name>
@@ -514,7 +496,7 @@
     <name>Main.cpp</name>
     <path></path>
     <filename>_main_8cpp.html</filename>
-    <includes id="_help_8h" name="Help.h" local="yes" import="no" module="no" objc="no">Help.h</includes>
+    <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
     <includes id="_build_8h" name="Build.h" local="yes" import="no" module="no" objc="no">Build.h</includes>
     <includes id="_extract_8h" name="Extract.h" local="yes" import="no" module="no" objc="no">Extract.h</includes>
     <includes id="_init_8h" name="Init.h" local="yes" import="no" module="no" objc="no">Init.h</includes>
@@ -527,10 +509,24 @@
     </member>
     <member kind="function" static="yes">
       <type>static void</type>
+      <name>writeFrame</name>
+      <anchorfile>_main_8cpp.html</anchorfile>
+      <anchor>a27263fdd3f51b4c7b182fdaad5cdc3ac</anchor>
+      <arglist>(const juce::String &amp;resourceName)</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static void</type>
       <name>printBannerAndHelp</name>
       <anchorfile>_main_8cpp.html</anchorfile>
       <anchor>a7f683cefdf7f675f09e36661ce8df7cc</anchor>
       <arglist>()</arglist>
+    </member>
+    <member kind="function" static="yes">
+      <type>static bool</type>
+      <name>isTerminalOutput</name>
+      <anchorfile>_main_8cpp.html</anchorfile>
+      <anchor>a6f06085b02e0ad301adcc85196bbb128</anchor>
+      <arglist>() noexcept</arglist>
     </member>
     <member kind="function">
       <type>int</type>
@@ -546,6 +542,8 @@
     <filename>_manifest_8cpp.html</filename>
     <includes id="_manifest_8h" name="Manifest.h" local="yes" import="no" module="no" objc="no">Manifest.h</includes>
     <includes id="_generated_8h" name="Generated.h" local="yes" import="no" module="no" objc="no">generated/Generated.h</includes>
+    <class kind="struct">ManifestValidator</class>
+    <class kind="struct">ManifestDocument</class>
     <member kind="function" static="yes">
       <type>static bool</type>
       <name>isBacktickCell</name>
@@ -891,10 +889,10 @@
       <arglist>(const Element &amp;root, const Element *backgroundRect)</arglist>
     </member>
     <member kind="function">
-      <type>jam::XmlDocument</type>
+      <type>std::unique_ptr&lt; jam::XmlDocument &gt;</type>
       <name>getSheetDocument</name>
       <anchorfile>_sheet_8cpp.html</anchorfile>
-      <anchor>adc6955a16aaa03fd11a818fd24d0ce21</anchor>
+      <anchor>ae507a5b0b4bfdc17f988794dcac1c3b5</anchor>
       <arglist>(const juce::String &amp;sheetText, const juce::String &amp;origin)</arglist>
     </member>
     <member kind="function" static="yes">
@@ -1029,10 +1027,10 @@
       <arglist>(const jam::ConfigDocument &amp;manifest, const juce::String &amp;sheetText)</arglist>
     </member>
     <member kind="function">
-      <type>jam::XmlDocument</type>
+      <type>std::unique_ptr&lt; jam::XmlDocument &gt;</type>
       <name>getSheetDocument</name>
       <anchorfile>_sheet_8h.html</anchorfile>
-      <anchor>adc6955a16aaa03fd11a818fd24d0ce21</anchor>
+      <anchor>ae507a5b0b4bfdc17f988794dcac1c3b5</anchor>
       <arglist>(const juce::String &amp;sheetText, const juce::String &amp;origin)</arglist>
     </member>
     <member kind="function">
@@ -1086,6 +1084,94 @@
     </member>
   </compound>
   <compound kind="struct">
+    <name>text::Commands</name>
+    <filename>structtext_1_1_commands.html</filename>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>helpShortDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a9e5c989461b4dde07737ef20381f3efc</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>helpLongDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a546f029aedded5d4f186119e4aefbcd0</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>buildArgumentDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>ac99540b6b8bf205f97c8570bec0293a4</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>buildShortDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a945d53fdfb8260eeaab8c790a00f53a5</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>buildLongDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a49de1c24bd59fca063b796d1bae7c311</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>extractArgumentDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>ad07bf456874f2a31e7de7f71d63c48bb</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>extractShortDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a5a096916259347fee23aca4deb3919b8</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>extractLongDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a4f98cf4dfec23d26737225390b5e6a22</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>initArgumentDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a08e355b8dc6854f3837bce0cde6ed471</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>initShortDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>ac6148a905d45f51c874db5d09176a25c</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>initLongDescription</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a348fd7c3a7e26563991265a97a39cbe3</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>wroteFile</name>
+      <anchorfile>structtext_1_1_commands.html</anchorfile>
+      <anchor>a017b5e109fd83ef4d3e1424babebcd83</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
     <name>text::Diagnostics</name>
     <filename>structtext_1_1_diagnostics.html</filename>
     <member kind="variable" static="yes">
@@ -1100,20 +1186,6 @@
       <name>failRoundTrip</name>
       <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
       <anchor>aab1f67c5fa5ce48326606a02b1b22e4f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>failFreeTypeInit</name>
-      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
-      <anchor>a0ac4bb50d79924aaabb0a4f5f61bcd9f</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
-      <name>failFreeTypeFace</name>
-      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
-      <anchor>a6d6db9c70abdec4d7c3b1d725c21e0ac</anchor>
       <arglist></arglist>
     </member>
     <member kind="variable" static="yes">
@@ -1195,13 +1267,6 @@
     </member>
     <member kind="variable" static="yes">
       <type>static constexpr const char *const</type>
-      <name>failMetricsRow</name>
-      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
-      <anchor>afec6252d5e3a7dad823dd4da440856ad</anchor>
-      <arglist></arglist>
-    </member>
-    <member kind="variable" static="yes">
-      <type>static constexpr const char *const</type>
       <name>failGlyphRowReserved</name>
       <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
       <anchor>ae09ef73a6992e23f51c57a7ef41399f3</anchor>
@@ -1241,6 +1306,42 @@
       <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
       <anchor>a4f468f11fa846f31839a1ebb6e4dda1f</anchor>
       <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>failBlankGlyph</name>
+      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
+      <anchor>a9b834bf75da4edef424299696fc9ff40</anchor>
+      <arglist></arglist>
+    </member>
+    <member kind="variable" static="yes">
+      <type>static constexpr const char *const</type>
+      <name>failUnmappedSubstitution</name>
+      <anchorfile>structtext_1_1_diagnostics.html</anchorfile>
+      <anchor>af4b0b6eca0b4aab85fd1620af14fe291</anchor>
+      <arglist></arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ManifestDocument</name>
+    <filename>struct_manifest_document.html</filename>
+    <member kind="function" static="yes">
+      <type>static jam::ConfigDocument</type>
+      <name>getValidated</name>
+      <anchorfile>struct_manifest_document.html</anchorfile>
+      <anchor>a44ae8d3a5ff74e9458c47889c82ab3a1</anchor>
+      <arglist>(const juce::String &amp;manifestText, const juce::String &amp;origin)</arglist>
+    </member>
+  </compound>
+  <compound kind="struct">
+    <name>ManifestValidator</name>
+    <filename>struct_manifest_validator.html</filename>
+    <member kind="function">
+      <type>const Rules &amp;</type>
+      <name>getRules</name>
+      <anchorfile>struct_manifest_validator.html</anchorfile>
+      <anchor>a8d060d4cfe503c0c2c386249b4d8b909</anchor>
+      <arglist>() const override</arglist>
     </member>
   </compound>
   <compound kind="namespace">

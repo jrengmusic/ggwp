@@ -12,7 +12,7 @@ struct ManifestValidator : jam::ConfigValidator
             {
                 Rules rules;
                 jam::ConfigValidator::addRules (rules);
-                rules.erase (Id::metrics.toString());
+                rules.erase (jam::String { Id::metrics.toString() });
                 return rules;
             }()
         );
@@ -23,7 +23,7 @@ struct ManifestValidator : jam::ConfigValidator
 
 struct ManifestDocument : jam::ConfigDocument
 {
-    static jam::ConfigDocument getValidated (const juce::String& manifestText, const juce::String& origin)
+    static jam::ConfigDocument getValidated (const jam::String& manifestText, const jam::String& origin)
     {
         auto document { getDocument (manifestText, origin) };
         const auto result { ManifestValidator {}.isValid (*document) };
@@ -31,35 +31,35 @@ struct ManifestDocument : jam::ConfigDocument
         if (result.wasOk())
             return std::move (*document);
 
-        juce::ConsoleApplication::fail (result.getErrorMessage() + Id::diagnosticSeparator + origin);
+        juce::ConsoleApplication::fail ((jam::String { result.getErrorMessage() } + Id::diagnosticSeparator + origin).toJuceString());
     }
 };
 
-static bool isBacktickCell (const juce::String& text)
+static bool isBacktickCell (std::string_view text)
 {
-    return text.compare (juce::String::charToString (Chars::backtick)) == 0;
+    return text.compare (jam::String::charToString (Chars::backtick)) == 0;
 }
 
-juce::String getManifestFileName (const juce::String& familyName)
+jam::String getManifestFileName (std::string_view familyName)
 {
-    return familyName.toLowerCase().replaceCharacter (' ', '-') + ".md";
+    return jam::String { familyName }.toLowerCase().replace (' ', '-') + ".md";
 }
 
-juce::String getPostScriptBase (const juce::String& familyName)
+jam::String getPostScriptBase (std::string_view familyName)
 {
-    return familyName.removeCharacters (" ");
+    return jam::String { familyName }.replace (" ", "");
 }
 
-static void addHeading (jam::ConfigDocument& document, int level, const juce::String& text)
+static void addHeading (jam::ConfigDocument& document, int level, std::string_view text)
 {
     auto* heading { document.addChild (*document.getRoot(), map::HeadingTag::getInstance()->get (level)) };
     heading->add<int> (Id::type, map::BlockType::heading);
     heading->add<int> (Id::level, level);
-    heading->add<juce::String> (Id::id, text);
+    heading->add<jam::String> (Id::id, jam::String { text });
     heading->add<jam::Document::Identifiers> (Id::classes);
 
     auto* headingText { document.addChild (*heading, Id::text) };
-    headingText->add<juce::String> (Id::text, text);
+    headingText->add<jam::String> (Id::text, jam::String { text });
 }
 
 static void addTableBorder (jam::ConfigDocument& document, Element& table)
@@ -68,7 +68,7 @@ static void addTableBorder (jam::ConfigDocument& document, Element& table)
     border->add<int> (Id::type, map::BlockType::tableBorder);
 }
 
-static Element& addTable (jam::ConfigDocument& document, const juce::Identifier& tableId)
+static Element& addTable (jam::ConfigDocument& document, const jam::Identifier& tableId)
 {
     auto* table { document.addChild (*document.getRoot(), tableId) };
     table->add<int> (Id::type, map::BlockType::table);
@@ -78,14 +78,14 @@ static Element& addTable (jam::ConfigDocument& document, const juce::Identifier&
 
 static const jam::Strings& getGlyphColumns()
 {
-    static const jam::Strings columns { Id::codepoints.toString() };
+    static const jam::Strings columns { jam::Strings::getView (Id::codepoints.toString()) };
     return columns;
 }
 
-static void addGlyphRow (jam::ConfigDocument& document, Element& table, const juce::String& glyphText)
+static void addGlyphRow (jam::ConfigDocument& document, Element& table, const jam::String& glyphText)
 {
     const auto cellText { isBacktickCell (glyphText) ? glyphText
-                                                      : jam::Format::withEnclosure (glyphText, Chars::backtick) };
+                                                      : jam::String::withEnclosure (glyphText, Chars::backtick) };
     const jam::Strings texts { cellText };
 
     document.addRow (table, cellText, getGlyphColumns(), texts);
@@ -98,16 +98,16 @@ static void addGlyphsTable (jam::ConfigDocument& document, const Element* sheetR
 
     auto& table { addTable (document, Id::glyphs) };
 
-    document.addRow (table, Id::headerRow.toString(), getGlyphColumns(), getGlyphColumns());
+    document.addRow (table, jam::String { Id::headerRow.toString() }, getGlyphColumns(), getGlyphColumns());
 
     if (sheetRoot != nullptr)
     {
         for (auto* group : jam::OpenTypeDocument::getGlyphGroups (*sheetRoot))
         {
-            juce::String glyphText;
+            jam::String glyphText;
 
-            for (auto codepoint : jam::OpenTypeDocument::getCodepoints (*group->get<juce::String> (Id::id)))
-                glyphText << juce::String::charToString (static_cast<juce::juce_wchar> (codepoint));
+            for (auto codepoint : jam::OpenTypeDocument::getCodepoints (*group->get<jam::String> (Id::id)))
+                jam::Codec::Utf8::appendEncoded (glyphText, static_cast<juce::juce_wchar> (codepoint));
 
             addGlyphRow (document, table, glyphText);
         }
@@ -115,7 +115,7 @@ static void addGlyphsTable (jam::ConfigDocument& document, const Element* sheetR
     else
     {
         for (int codepoint { firstGlyphCodepoint }; codepoint <= lastGlyphCodepoint; ++codepoint)
-            addGlyphRow (document, table, juce::String::charToString (static_cast<juce::juce_wchar> (codepoint)));
+            addGlyphRow (document, table, jam::String::charToString (static_cast<juce::juce_wchar> (codepoint)));
     }
 
     addTableBorder (document, table);
@@ -123,24 +123,24 @@ static void addGlyphsTable (jam::ConfigDocument& document, const Element* sheetR
 
 void addGlyphs (jam::ConfigDocument& document, const Element* sheetRoot)
 {
-    addHeading (document, map::HeadingLevel::level2, Id::glyphs.toString());
+    addHeading (document, map::HeadingLevel::level2, jam::Strings::getView (Id::glyphs.toString()));
     addGlyphsTable (document, sheetRoot);
 }
 
-jam::ConfigDocument getDefaultManifest (const juce::String& familyName, const juce::String& postScriptBase)
+jam::ConfigDocument getDefaultManifest (std::string_view familyName, std::string_view postScriptBase)
 {
-    const auto manifestText { jam::Format::replaceholder (
-        jam::Format::replaceholder (BinaryData::getString (files::ggwpManifest), "family", familyName, "@"),
+    const auto manifestText { jam::String::replacePlaceholder (
+        jam::String::replacePlaceholder (BinaryData::getString (files::ggwpManifest), "family", familyName, "@"),
         "postScriptBase", postScriptBase, "@") };
 
-    return ManifestDocument::getValidated (manifestText, files::ggwpManifest);
+    return ManifestDocument::getValidated (manifestText, files::ggwpManifest.toString());
 }
 
-void addDefaultTable (jam::ConfigDocument& manifest, const juce::Identifier& tableId)
+void addDefaultTable (jam::ConfigDocument& manifest, const jam::Identifier& tableId)
 {
     const auto defaults { getDefaultManifest ({}, {}) };
 
-    addHeading (manifest, map::HeadingLevel::level2, tableId.toString());
+    addHeading (manifest, map::HeadingLevel::level2, jam::Strings::getView (tableId.toString()));
 
     for (const auto* defaultTable : defaults.getTables (tableId))
     {
@@ -149,9 +149,9 @@ void addDefaultTable (jam::ConfigDocument& manifest, const juce::Identifier& tab
         jam::Strings columns;
 
         for (const auto& header : headers)
-            columns.add (header.toString());
+            columns.add (jam::Strings::getView (header.toString()));
 
-        manifest.addRow (table, Id::headerRow.toString(), columns, columns);
+        manifest.addRow (table, jam::String { Id::headerRow.toString() }, columns, columns);
 
         for (const auto* defaultRow : defaults.getTableRows (*defaultTable))
         {
@@ -160,42 +160,42 @@ void addDefaultTable (jam::ConfigDocument& manifest, const juce::Identifier& tab
             for (const auto& header : headers)
                 texts.add (getCellText (defaults, *defaultRow, header));
 
-            manifest.addRow (table, defaultRow->id.toString(), columns, texts);
+            manifest.addRow (table, jam::String { defaultRow->id.toString() }, columns, texts);
         }
 
         addTableBorder (manifest, table);
     }
 }
 
-juce::String getCellText (const jam::ConfigDocument& document, const Element& row, const juce::Identifier& columnId)
+jam::String getCellText (const jam::ConfigDocument& document, const Element& row, const jam::Identifier& columnId)
 {
     const auto* cell { document.getTableCell (row, columnId) };
 
     if (cell == nullptr)
     {
-        const auto tableId { (row.parent != nullptr ? row.parent->id : row.id).toString() };
+        const auto tableId { row.parent != nullptr ? row.parent->id : row.id };
 
-        juce::ConsoleApplication::fail (text::Diagnostics::failManifestCell + Id::diagnosticSeparator + tableId
-                                        + Id::diagnosticSeparator + columnId.toString());
+        juce::ConsoleApplication::fail ((text::Diagnostics::failManifestCell + Id::diagnosticSeparator + jam::Strings::getView (tableId.toString())
+                                         + Id::diagnosticSeparator + jam::Strings::getView (columnId.toString())).toJuceString());
     }
 
     return jam::MarkdownDocument::getRawText (*cell, document.getSource());
 }
 
-juce::String getColourText (const jam::ConfigDocument& manifest, const juce::Identifier& key)
+jam::String getColourText (const jam::ConfigDocument& manifest, const jam::Identifier& key)
 {
     const auto* row { manifest.getTableRow (Id::colour, key) };
 
     if (row != nullptr)
         return getCellText (manifest, *row, Id::colour);
 
-    juce::ConsoleApplication::fail (text::Diagnostics::failManifestCell + Id::diagnosticSeparator + Id::colour.toString()
-                                    + Id::diagnosticSeparator + key.toString());
+    juce::ConsoleApplication::fail ((text::Diagnostics::failManifestCell + Id::diagnosticSeparator + jam::Strings::getView (Id::colour.toString())
+                                     + Id::diagnosticSeparator + jam::Strings::getView (key.toString())).toJuceString());
 }
 
 jam::ConfigDocument getValidatedManifest (const juce::File& manifestFile)
 {
-    return ManifestDocument::getValidated (manifestFile.loadFileAsString(), manifestFile.getFullPathName());
+    return ManifestDocument::getValidated (jam::String { manifestFile.loadFileAsString() }, jam::String { manifestFile.getFullPathName() });
 }
 
 void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocument& document)
@@ -203,13 +203,13 @@ void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocumen
     const jam::MarkdownWriter writer;
     const auto manifestText { writer.getText (document) };
 
-    if (not manifestFile.replaceWithText (manifestText))
-        juce::ConsoleApplication::fail (text::Diagnostics::failManifestWrite + Id::diagnosticSeparator + manifestFile.getFullPathName());
+    if (not manifestFile.replaceWithText (manifestText.toJuceString()))
+        juce::ConsoleApplication::fail ((text::Diagnostics::failManifestWrite + Id::diagnosticSeparator + jam::String { manifestFile.getFullPathName() }).toJuceString());
 }
 
-juce::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile)
+jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile)
 {
-    static const juce::String weightOption { juce::String (Chars::doubleDash) + Id::weight.toString() };
+    static const juce::String weightOption { juce::String (Chars::doubleDash) + Id::weight.toString().toJuceString() };
 
     args.failIfOptionIsMissing (weightOption);
 
@@ -217,34 +217,34 @@ juce::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce:
 
     if (weightValue.isNotEmpty())
     {
-        const juce::Identifier weightId { weightValue };
+        const jam::Identifier weightId { jam::String { weightValue } };
 
-        if (values.getChildWithName (jam::Format::toType (weightId)).isValid())
+        if (values.getChildWithName (jam::Identifier::toType (weightId).toJuceIdentifier()).isValid())
             return weightId;
     }
 
-    juce::ConsoleApplication::fail (text::Diagnostics::failWeightUnknown + Id::diagnosticSeparator + weightValue
-        + Id::diagnosticSeparator + manifestFile.getFullPathName());
+    juce::ConsoleApplication::fail ((text::Diagnostics::failWeightUnknown + Id::diagnosticSeparator.toString() + jam::Strings::getView (weightValue)
+        + Id::diagnosticSeparator.toString() + jam::String { manifestFile.getFullPathName() }).toJuceString());
 }
 
 juce::File getWeightSheetFile (const juce::File& manifestFile, const juce::ValueTree& weight)
 {
-    static const auto svg { jam::Format::toType (juce::Identifier { Extensions::svg }) };
+    static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }).toJuceIdentifier() };
 
     return manifestFile.getParentDirectory().getChildFile (weight.getProperty (svg).toString());
 }
 
-juce::String getGlyphText (const jam::ConfigDocument& document, const Element& row)
+jam::String getGlyphText (const jam::ConfigDocument& document, const Element& row)
 {
     static constexpr int minimumEnclosedLength { 2 };
 
     auto cellText { getCellText (document, row, Id::codepoints) };
     const auto isEnclosed { cellText.length() >= minimumEnclosedLength
-                            and cellText.startsWithChar (Chars::backtick)
-                            and cellText.endsWithChar (Chars::backtick) };
+                            and cellText.startsWith (Chars::backtick)
+                            and cellText.endsWith (Chars::backtick) };
 
     if (isEnclosed)
-        cellText = jam::Format::withoutEnclosure (cellText, Chars::backtick);
+        cellText = jam::String::withoutEnclosure (cellText, Chars::backtick);
 
     return cellText;
 }

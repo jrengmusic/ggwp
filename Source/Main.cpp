@@ -13,23 +13,23 @@
 static void printBanner()
 {
     for (const auto& [name, text] : map::banner)
-        printf ("%s\n", text.toRawUTF8());
+        printf ("%s\n", text.c_str());
 }
 
-static void writeFrame (const juce::String& resourceName)
+static void writeFrame (const jam::String& resourceName)
 {
-    const auto [data, size] { BinaryData::fetcher (resourceName.toRawUTF8()) };
+    const auto [data, size] { BinaryData::fetcher (resourceName.c_str()) };
     assert (data != nullptr);
     fwrite (data, sizeof (char), static_cast<size_t> (size), stdout);
 }
 
 static void printBannerAndHelp()
 {
-    static const auto newlineText { juce::String::charToString (Chars::newline) };
+    static const auto newlineText { jam::String::charToString (Chars::newline) };
 
     printBanner();
-    printf ("%s", newlineText.toRawUTF8());
-    writeFrame (files::ggwpHelp);
+    printf ("%s", newlineText.c_str());
+    writeFrame (files::ggwpHelp.toString());
 }
 
 static bool isTerminalOutput() noexcept
@@ -49,7 +49,7 @@ int main (int argc, char* argv[])
 
     if (isTerminalOutput())
     {
-        writeFrame (files::screenErase);
+        writeFrame (files::screenErase.toString());
         fflush (stdout);
     }
 

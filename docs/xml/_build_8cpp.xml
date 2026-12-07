@@ -94,7 +94,7 @@
         <references refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
         <referencedby refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</referencedby>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</referencedby>
       </memberdef>
       <memberdef kind="function" id="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
@@ -121,7 +121,7 @@
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
         <references refid="structtext_1_1_diagnostics_1a348b78937a8882f64beb8e73b30e33fd" compoundref="_text_8h" startline="31" endline="31">text::Diagnostics::failSheetNotFound</references>
         <references refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" compoundref="_build_8cpp" startline="12" endline="20">getSheetText</references>
-        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="203" endline="208">getWeightSheetFile</references>
+        <references refid="_manifest_8cpp_1aa546a3f17d973f42fff00d18056c1763" compoundref="_manifest_8cpp" startline="230" endline="235">getWeightSheetFile</references>
         <referencedby refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" compoundref="_build_8cpp" startline="12" endline="20">getSheetText</referencedby>
         <referencedby refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</referencedby>
       </memberdef>
@@ -152,7 +152,7 @@
         <references refid="namespaceId_1a89bf2c048302d93090d801ce56eb5c18">Id::advance</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a861e983aa0e5bd40fd8bfa81c2db8f7b" compoundref="_text_8h" startline="36" endline="36">text::Diagnostics::failGlyphAdvance</references>
+        <references refid="structtext_1_1_diagnostics_1a861e983aa0e5bd40fd8bfa81c2db8f7b" compoundref="_text_8h" startline="34" endline="34">text::Diagnostics::failGlyphAdvance</references>
         <references refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failRoundTrip</references>
         <references refid="_build_8cpp_1aa4179572f00cd5248cb160bef36c70de" compoundref="_build_8cpp" startline="22" endline="31">validateGlyphAdvance</references>
         <referencedby refid="_build_8cpp_1a5f79f6776f2a944dcc48fb058c91cd62" compoundref="_build_8cpp" startline="59" endline="68">validateGlyph</referencedby>
@@ -185,7 +185,7 @@
         <references refid="namespaceId_1a2122219423ed0cbdee95653349e176ca">Id::codepoints</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a4fa95c581415bdd4b57344971a2dd939" compoundref="_text_8h" startline="37" endline="37">text::Diagnostics::failCharIndex</references>
+        <references refid="structtext_1_1_diagnostics_1a4fa95c581415bdd4b57344971a2dd939" compoundref="_text_8h" startline="35" endline="35">text::Diagnostics::failCharIndex</references>
         <references refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failRoundTrip</references>
         <references refid="_build_8cpp_1a8df53085917e251b3ebd0faed96c7137" compoundref="_build_8cpp" startline="33" endline="47">validateGlyphCodepoint</references>
         <referencedby refid="_build_8cpp_1a5f79f6776f2a944dcc48fb058c91cd62" compoundref="_build_8cpp" startline="59" endline="68">validateGlyph</referencedby>
@@ -218,7 +218,7 @@
         <references refid="namespaceId_1a4ce4852267298b475acd37dea56573a2">Id::contourEnds</references>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a76b529378f57344b468f1f63a5319540" compoundref="_text_8h" startline="38" endline="38">text::Diagnostics::failGlyphOutline</references>
+        <references refid="structtext_1_1_diagnostics_1a76b529378f57344b468f1f63a5319540" compoundref="_text_8h" startline="36" endline="36">text::Diagnostics::failGlyphOutline</references>
         <references refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failRoundTrip</references>
         <references refid="classjam_1_1Array_1a4bfdd699e0fa66a471c234797aac5fe1">jam::Array&lt; typename ElementType, typename TypeOfCriticalSectionToUse &gt;::isEmpty</references>
         <references refid="_build_8cpp_1aa9c266ca3cd99c1b8e250838f977a5fe" compoundref="_build_8cpp" startline="49" endline="57">validateGlyphOutline</references>
@@ -251,7 +251,7 @@
         <location file="Build.cpp" line="59" column="13" bodyfile="Build.cpp" bodystart="59" bodyend="68"/>
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a8581f1ed10f9fdaddbadf987fa0dd802" compoundref="_text_8h" startline="35" endline="35">text::Diagnostics::failLoadGlyph</references>
+        <references refid="structtext_1_1_diagnostics_1a8581f1ed10f9fdaddbadf987fa0dd802" compoundref="_text_8h" startline="33" endline="33">text::Diagnostics::failLoadGlyph</references>
         <references refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failRoundTrip</references>
         <references refid="_build_8cpp_1a5f79f6776f2a944dcc48fb058c91cd62" compoundref="_build_8cpp" startline="59" endline="68">validateGlyph</references>
         <references refid="_build_8cpp_1aa4179572f00cd5248cb160bef36c70de" compoundref="_build_8cpp" startline="22" endline="31">validateGlyphAdvance</references>
@@ -283,9 +283,9 @@
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structjam_1_1Typeface_1_1Entry_1a05d6c626f941fc158542ebcfe5eb36de">jam::Typeface::Entry::face</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a0163809f6cbe7a8fcd676f290340e1aa" compoundref="_text_8h" startline="39" endline="39">text::Diagnostics::failGlyphCount</references>
+        <references refid="structtext_1_1_diagnostics_1a0163809f6cbe7a8fcd676f290340e1aa" compoundref="_text_8h" startline="37" endline="37">text::Diagnostics::failGlyphCount</references>
         <references refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" compoundref="_text_8h" startline="32" endline="32">text::Diagnostics::failRoundTrip</references>
-        <references refid="structjam_1_1OpenTypeDocument_1ac8ace2c3f2a6308c2693c5be2c0ca2a0">jam::OpenTypeDocument::getGlyphCount</references>
+        <references refid="structjam_1_1OpenTypeDocument_1ad00af2cdb0a3479a70bd0ffe2d25fa9d">jam::OpenTypeDocument::getNumGlyphs</references>
         <references refid="structjam_1_1OpenTypeDocument_1a6f6d561f2ef002064daad801f965ae27">jam::OpenTypeDocument::getTable</references>
         <references refid="namespaceId_1add052189c916640f88c292fa17bfdebd">Id::glyf</references>
         <references refid="namespaceId_1ac8743bd67ed6907f9729a660fd931339">Id::index</references>
@@ -325,7 +325,7 @@
         <references refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a">Id::diagnosticSeparator</references>
         <references refid="structChars_1a375464038832537822fff69be3285e32">Chars::doubleDash</references>
         <references refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a">juce::ConsoleApplication::fail</references>
-        <references refid="structtext_1_1_diagnostics_1a2d21a94d01d254bc361fd8d9d1f9b8d7" compoundref="_text_8h" startline="41" endline="41">text::Diagnostics::failFontWrite</references>
+        <references refid="structtext_1_1_diagnostics_1a2d21a94d01d254bc361fd8d9d1f9b8d7" compoundref="_text_8h" startline="39" endline="39">text::Diagnostics::failFontWrite</references>
         <references refid="structjuce_1_1ArgumentList_1a610bfaf27eb8a70d7f581ac759d41d7d">juce::ArgumentList::failIfOptionIsMissing</references>
         <references refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e">Id::font</references>
         <references refid="_build_8cpp_1a3b4f7b941c97dc9ad94731510188d0de" compoundref="_build_8cpp" startline="6" endline="10">getBuildOption</references>
@@ -334,17 +334,18 @@
         <references refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279">juce::File::getCurrentWorkingDirectory</references>
         <references refid="structjuce_1_1ArgumentList_1a38061e24a06a6f5aa0e85e64d8f0d934">juce::ArgumentList::getExistingFileForOption</references>
         <references refid="_extract_8cpp_1acde6673cdf5b0766068ec1340f4f3c2a" compoundref="_extract_8cpp" startline="237" endline="250">getFontEntry</references>
-        <references refid="structjam_1_1OpenTypeDocument_1ac8ace2c3f2a6308c2693c5be2c0ca2a0">jam::OpenTypeDocument::getGlyphCount</references>
+        <references refid="structjam_1_1OpenTypeDocument_1ad00af2cdb0a3479a70bd0ffe2d25fa9d">jam::OpenTypeDocument::getNumGlyphs</references>
         <references refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" compoundref="_build_8cpp" startline="12" endline="20">getSheetText</references>
-        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="164" endline="172">getValidatedManifest</references>
-        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="183" endline="201">getValidatedWeight</references>
+        <references refid="_manifest_8cpp_1a312cf251fe1fc91cb59061b4f80c3477" compoundref="_manifest_8cpp" startline="196" endline="199">getValidatedManifest</references>
+        <references refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" compoundref="_manifest_8cpp" startline="210" endline="228">getValidatedWeight</references>
         <references refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453">juce::ArgumentList::getValueForOption</references>
         <references refid="namespaceId_1ac239ed13322d9263cc39b958ec8d0d7c">Id::out</references>
         <references refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</references>
         <references refid="classjuce_1_1Identifier_1ab6f0db1de2c36cacd1a9d7280f73aeeb">juce::Identifier::toString</references>
-        <references refid="namespaceId_1a35a1e4684527426add342c518cf9af54">Id::toType</references>
+        <references refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7">jam::Format::toType</references>
         <references refid="_build_8cpp_1a86dacfa321e7ab8488cf0e2893b330e5" compoundref="_build_8cpp" startline="70" endline="81">validateFont</references>
-        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="25" endline="48">main</referencedby>
+        <references refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" compoundref="_text_8h" startline="67" endline="67">text::Commands::wroteFile</references>
+        <referencedby refid="_main_8cpp_1a0ddf1224851353fc92bfbff6f499fa97" compoundref="_main_8cpp" startline="44" endline="73">main</referencedby>
         <referencedby refid="_build_8cpp_1a589c5799ed7a2127c64ff56aad830c0f" compoundref="_build_8cpp" startline="83" endline="110">runBuildCommand</referencedby>
       </memberdef>
     </sectiondef>
@@ -428,7 +429,7 @@
 <codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_build_8cpp_1a5f79f6776f2a944dcc48fb058c91cd62" kindref="member">validateGlyph</ref><sp/>(entry.<ref refid="structjam_1_1Typeface_1_1Entry_1a05d6c626f941fc158542ebcfe5eb36de" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">face</ref>.get(),<sp/>*glyph,<sp/>*glyph-&gt;get&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="normal">&gt;<sp/>(<ref refid="namespaceId_1ac8743bd67ed6907f9729a660fd931339" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::index</ref>));</highlight></codeline>
 <codeline lineno="74"><highlight class="normal"></highlight></codeline>
 <codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>actualGlyphCount<sp/>{<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="keywordtype">int</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal"><sp/>(entry.<ref refid="structjam_1_1Typeface_1_1Entry_1a05d6c626f941fc158542ebcfe5eb36de" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">face</ref>-&gt;num_glyphs)<sp/>};</highlight></codeline>
-<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>modelGlyphCount<sp/>{<sp/>document.<ref refid="structjam_1_1OpenTypeDocument_1ac8ace2c3f2a6308c2693c5be2c0ca2a0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getGlyphCount</ref>()<sp/>};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>modelGlyphCount<sp/>{<sp/>document.<ref refid="structjam_1_1OpenTypeDocument_1ad00af2cdb0a3479a70bd0ffe2d25fa9d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getNumGlyphs</ref>()<sp/>};</highlight></codeline>
 <codeline lineno="77"><highlight class="normal"></highlight></codeline>
 <codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(modelGlyphCount<sp/>!=<sp/>actualGlyphCount)</highlight></codeline>
 <codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="structjuce_1_1ConsoleApplication_1a089bfa9bc33dbff08ace46915d92136a" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::ConsoleApplication::fail</ref><sp/>(<ref refid="structtext_1_1_diagnostics_1aab1f67c5fa5ce48326606a02b1b22e4f" kindref="member">text::Diagnostics::failRoundTrip</ref><sp/>+<sp/><ref refid="namespaceId_1a5e729b9864fd096462b3f08ef1eb4b1a" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::diagnosticSeparator</ref><sp/>+<sp/><ref refid="structtext_1_1_diagnostics_1a0163809f6cbe7a8fcd676f290340e1aa" kindref="member">text::Diagnostics::failGlyphCount</ref></highlight></codeline>
@@ -448,7 +449,7 @@
 <codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>values<sp/>{<sp/>manifest.getValueTree<sp/>(<ref refid="namespaceId_1ae30c118a3a1d298f88a2795e798eea0e" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::font</ref>)<sp/>};</highlight></codeline>
 <codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>weightId<sp/>{<sp/><ref refid="_manifest_8cpp_1a5da0b1d6be333382107d572803571374" kindref="member">getValidatedWeight</ref><sp/>(args,<sp/>values,<sp/>manifestFile)<sp/>};</highlight></codeline>
 <codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>outputFile<sp/>{<sp/><ref refid="classjuce_1_1File_1af57a7a6e83fbd4a6b048e7d0010d7279" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">juce::File::getCurrentWorkingDirectory</ref>().<ref refid="classjuce_1_1File_1a57b992aacb19e09ee5905cd0f0e9bb31" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getChildFile</ref><sp/>(args.<ref refid="structjuce_1_1ArgumentList_1a7df72edf638fcdc58d8e85f19ab20453" kindref="member" external="/Users/jreng/Documents/Poems/JUCE/docs/tagfile.xml">getValueForOption</ref><sp/>(outOption))<sp/>};</highlight></codeline>
-<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheetText<sp/>{<sp/><ref refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" kindref="member">getSheetText</ref><sp/>(manifestFile,<sp/>values.getChildWithName<sp/>(<ref refid="namespaceId_1a35a1e4684527426add342c518cf9af54" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">Id::toType</ref><sp/>(weightId)))<sp/>};</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>sheetText<sp/>{<sp/><ref refid="_build_8cpp_1a601ba82e85ad8218cba9a32b7bc28068" kindref="member">getSheetText</ref><sp/>(manifestFile,<sp/>values.getChildWithName<sp/>(<ref refid="structjam_1_1Format_1ab2a4d1f99713c10e63ece15ecf38b4a7" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Format::toType</ref><sp/>(weightId)))<sp/>};</highlight></codeline>
 <codeline lineno="97"><highlight class="normal"></highlight></codeline>
 <codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1OpenTypeDocument" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::OpenTypeDocument</ref><sp/>document<sp/>{<sp/>manifest,<sp/>weightId,<sp/>sheetText<sp/>};</highlight></codeline>
 <codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structjam_1_1OpenTypeWriter" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::OpenTypeWriter</ref><sp/>writer;</highlight></codeline>
@@ -460,8 +461,8 @@
 <codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structjam_1_1Typeface" kindref="compound" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">jam::Typeface</ref><sp/>typeface;</highlight></codeline>
 <codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="_build_8cpp_1a86dacfa321e7ab8488cf0e2893b330e5" kindref="member">validateFont</ref><sp/>(document,<sp/>typeface.get<sp/>(<ref refid="_extract_8cpp_1acde6673cdf5b0766068ec1340f4f3c2a" kindref="member">getFontEntry</ref><sp/>(typeface,<sp/>fontBytes,<sp/>outputFile)));</highlight></codeline>
 <codeline lineno="107"><highlight class="normal"></highlight></codeline>
-<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/>text::Commands::wroteFile<sp/>&lt;&lt;<sp/>outputFile.getFullPathName()<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
-<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&lt;&lt;<sp/>document.<ref refid="structjam_1_1OpenTypeDocument_1ac8ace2c3f2a6308c2693c5be2c0ca2a0" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getGlyphCount</ref>()<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;<sp/>glyphs)&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>std::cout<sp/>&lt;&lt;<sp/><ref refid="structtext_1_1_commands_1a017b5e109fd83ef4d3e1424babebcd83" kindref="member">text::Commands::wroteFile</ref><sp/>&lt;&lt;<sp/>outputFile.getFullPathName()<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;<sp/>(&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&lt;&lt;<sp/>document.<ref refid="structjam_1_1OpenTypeDocument_1ad00af2cdb0a3479a70bd0ffe2d25fa9d" kindref="member" external="/Users/jreng/Documents/Poems/dev/jam/docs/tagfile.xml">getNumGlyphs</ref>()<sp/>&lt;&lt;<sp/></highlight><highlight class="stringliteral">&quot;<sp/>glyphs)&quot;</highlight><highlight class="normal"><sp/>&lt;&lt;<sp/>std::endl;</highlight></codeline>
 <codeline lineno="110"><highlight class="normal">}</highlight></codeline>
     </programlisting>
     <location file="Build.cpp"/>
