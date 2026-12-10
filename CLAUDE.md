@@ -4,17 +4,16 @@
 
 - **Name:** ggwp — GlyphSheet Generation Workflow Protocol
 - **Type:** C++17 console app (`juce_add_console_app`), product name `ggwp`
-- **Version:** 1.0 (`project(ggwp VERSION "1.0")`, `CMakeLists.txt:32-36`)
-- **Stack:** C++17, JUCE 8.0.14 (exact match required, `CMakeLists.txt:79`), CMake ≥ 3.25
-- **Modules:** `jam_core`, `jam_freetype`, `jam_graphics`, `jam_markdown`, `jam_opentype` (`CMakeLists.txt:95-99`)
+- **Version:** 0.0.1 (`CMakeLists.txt:48-52`)
+- **Stack:** C++17, JUCE 8.0.17 (exact match required, `CMakeLists.txt:118`), CMake ≥ 3.25
+- **Modules:** the `## user module` rows of `project-info.md` (13), and `jam_opentype`
 - **Root:** `/Users/jreng/Documents/Poems/dev/ggwp`
 - **Sibling paths:** JUCE at `../../JUCE`; JAM at `../jam`
 
 ## Current State
 
-- **Last sprint:** Sprint 7 — Release lane (macOS pkg, Windows NSIS). Date 2026-10-05. Source: `carol/SPRINT-LOG.md`.
-- **Open state from Sprint 7:** Debug build fails to compile. Missing symbols: `Id::guides`, `Id::heading`, `Id::regular`, `Id::xmlns`, `jam::Format::escape`. Affected files: `Init.cpp`, `Manifest.cpp`, `Sheet.cpp`, `Guides.cpp`.
-- **Active plan:** `PLAN-const-only-readers.md` (root). Delete it after ARCHITECT confirms green builds.
+- **Last sprint:** Sprint 10 — Manifest Validation and Upper-Snake ValueTree Keys. Source: `carol/SPRINT-LOG.md`.
+- **Active plan:** none.
 - **Active ODE:** none.
 - **Active debt:** none. `DEBT.md` does not exist in this project.
 
@@ -42,7 +41,6 @@ Include graph, verified from `Source/*.cpp` includes. Lower layers do not includ
 | `project-info.md` | Project manifest. Source for the generated `CMakeLists.txt` |
 | `cast/cmake.cast`, `cast/spell.md`, `cast/signing.md`, `cast/installer.cast` | CAST template and spell specs |
 | `RELEASE.md` | Generated release notes |
-| `PLAN-const-only-readers.md` | Active plan (see Current State) |
 | `carol/SPRINT-LOG.md` | Sprint history. Written by primaries on `log sprint` only |
 | `SPEC.md`, `ARCHITECTURE.md` | Absent in this project |
 
@@ -62,7 +60,7 @@ Project and active libraries only.
 ## Build
 
 - `CMakeLists.txt` is generated. Its header reads "DO NOT EDIT". Edit `cast/*.cast` and `project-info.md`, then regenerate with the `cast` tool. The regeneration command is not recorded in this repo.
-- Configure: `cmake -S . -B <build-dir>` from the project root. CMake fails if JUCE is not 8.0.14.
+- Configure: `cmake -S . -B <build-dir>` from the project root. CMake fails if JUCE is not 8.0.17.
 - Apple builds use universal binaries (`x86_64;arm64`) and deployment target 11.0.
 - Release on Apple runs the sign, pkg, notarize, and staple chain (`CAST_SIGN`, default ON). It needs the Developer ID certificates and the `notary` keychain profile. Output goes to `~/Documents/Poems/dev/___builds___/`.
 - Every build copies the binary to `~/.local/bin/ggwp` (`CMakeLists.txt:260-265`).

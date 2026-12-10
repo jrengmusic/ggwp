@@ -328,7 +328,7 @@ jam::String getSheetSvg (const jam::ConfigDocument& manifest, std::string_view s
     auto canvasWidth { static_cast<float> (sheetMarginLeft) };
 
     for (const auto& cellBounds : layout)
-        canvasWidth = juce::jmax (canvasWidth, cellBounds.getRight());
+        canvasWidth = jam::Math::max (canvasWidth, cellBounds.getRight());
 
     canvasWidth += static_cast<float> (sheetMarginRight);
     const auto canvasHeight { static_cast<float> (getCanvasHeight (getTotalRowCount (getGlyphRowCounts (manifest)))) };
