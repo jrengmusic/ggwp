@@ -17,7 +17,7 @@
  *                     jam::Format::toType (juce::Identifier { Extensions::svg }).
  * @return The manifest's parent directory joined with the weight's svg path.
  */
-juce::File getWeightSheetFile (const juce::File& manifestFile, const juce::ValueTree& weight);
+juce::File getWeightSheetFile (const juce::File& manifestFile, const jam::Model& weight);
 
 /**
  * @brief Derives the manifest file name from a font family name.
@@ -144,4 +144,4 @@ void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocumen
  * @param manifestFile The manifest file; named in the failure message.
  * @return The identifier of the selected weight.
  */
-jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile);
+jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const jam::Model& values, const juce::File& manifestFile);

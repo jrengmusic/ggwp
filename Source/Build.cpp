@@ -9,7 +9,7 @@ const juce::String& getBuildOption()
     return buildOption;
 }
 
-static jam::String getSheetText (const juce::File& manifestFile, const juce::ValueTree& weight)
+static jam::String getSheetText (const juce::File& manifestFile, const jam::Model& weight)
 {
     const auto sheetFile { getWeightSheetFile (manifestFile, weight) };
 
@@ -93,7 +93,7 @@ void runBuildCommand (const juce::ArgumentList& args)
     const auto values { manifest.getValueTree (Id::font) };
     const auto weightId { getValidatedWeight (args, values, manifestFile) };
     const auto outputFile { juce::File::getCurrentWorkingDirectory().getChildFile (args.getValueForOption (outOption)) };
-    const auto sheetText { getSheetText (manifestFile, values.getChildWithName (jam::Identifier::toType (weightId).toJuceIdentifier())) };
+    const auto sheetText { getSheetText (manifestFile, values.getChildWithName (jam::Identifier::toType (weightId))) };
 
     const jam::OpenTypeDocument document { manifest, weightId, sheetText };
     const jam::OpenTypeWriter writer;

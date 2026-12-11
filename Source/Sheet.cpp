@@ -302,7 +302,7 @@ static jam::String getCellsSvg (const jam::ConfigDocument& manifest, const Eleme
     return cellsSvg;
 }
 
-static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const juce::ValueTree& metrics,
+static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const jam::Model& metrics,
                                  const jam::Array<juce::Rectangle<float>>& layout)
 {
     const auto labelColour { getColourText (manifest, Id::label) };
@@ -322,8 +322,8 @@ static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const juce
 jam::String getSheetSvg (const jam::ConfigDocument& manifest, std::string_view sheetText)
 {
     const auto sheet { getSheetDocument (sheetText, {}) };
-    const auto metrics { manifest.getValueTree (Id::font).getChildWithName (jam::Identifier::toType (Id::metrics).toJuceIdentifier()) };
-    const double cellWidth { metrics.getProperty (jam::Identifier::toType (Id::cellWidth).toJuceIdentifier()) };
+    const auto metrics { manifest.getValueTree (Id::font).getChildWithName (jam::Identifier::toType (Id::metrics)) };
+    const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto layout { getCellLayout (manifest, *sheet->getRoot(), cellWidth) };
     auto canvasWidth { static_cast<float> (sheetMarginLeft) };
 

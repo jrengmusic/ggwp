@@ -28,7 +28,7 @@ static constexpr float hairlineStrokeWidth { 0.5f };
  * @param advanceColour  The colour of the vertical unit-cell edge and advance lines.
  * @return The cell's label and guide-line Svg markup.
  */
-jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const juce::ValueTree& metrics, const jam::String& glyphText,
+jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const jam::Model& metrics, const jam::String& glyphText,
                               juce::Rectangle<float> cellBounds, std::string_view labelColour, const juce::Colour& advanceColour);
 
 /**

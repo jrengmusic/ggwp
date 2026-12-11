@@ -3,7 +3,7 @@
 #include "Manifest.h"
 #include "Sheet.h"
 
-static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }).toJuceIdentifier() };
+static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }) };
 
 const juce::String& getInitOption()
 {
@@ -18,7 +18,7 @@ static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const juce::Fi
         const auto weightSheetFile { [&manifest, &manifestFile] () -> juce::File
         {
             for (auto weight : manifest.getValueTree (Id::font))
-                if (weight.getProperty (svg).toString().isNotEmpty())
+                if (jam::PropertyConvert::toString (weight.getProperty (svg)).isNotEmpty())
                 {
                     const auto candidateSheetFile { getWeightSheetFile (manifestFile, weight) };
 
@@ -62,7 +62,7 @@ static void writeWeightSheets (const jam::ConfigDocument& manifest, const juce::
 {
     for (auto weight : manifest.getValueTree (Id::font))
     {
-        if (weight.getProperty (svg).toString().isNotEmpty())
+        if (jam::PropertyConvert::toString (weight.getProperty (svg)).isNotEmpty())
         {
             const auto weightSheetFile { getWeightSheetFile (manifestFile, weight) };
             const jam::String sheetText { weightSheetFile.loadFileAsString() };

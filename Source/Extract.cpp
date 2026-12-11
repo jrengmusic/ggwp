@@ -175,9 +175,9 @@ static double getNormalisation (const jam::Typeface::Entry& entry)
     return jam::OpenTypeDocument::unitsPerEm / static_cast<double> (entry.upem);
 }
 
-static juce::AffineTransform getUnitsToSheet (double normalisation, const juce::ValueTree& metrics)
+static juce::AffineTransform getUnitsToSheet (double normalisation, const jam::Model& metrics)
 {
-    const double baseline { metrics.getProperty (jam::Identifier::toType (Id::baseline).toJuceIdentifier()) };
+    const double baseline { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::baseline))) };
     const auto glyphToSheet { jam::OpenTypeDocument::getGlyphTransform (jam::OpenTypeDocument::getSheetScale (metrics), baseline, 0.0, 0.0).inverted() };
 
     return juce::AffineTransform::scale (static_cast<float> (normalisation)).followedBy (glyphToSheet);
@@ -221,9 +221,9 @@ static jam::String getCharacterGroupsText (const jam::Typeface::Entry& entry, co
     return groupsText;
 }
 
-static jam::String getRawSheetText (const jam::Typeface::Entry& entry, const juce::ValueTree& metrics)
+static jam::String getRawSheetText (const jam::Typeface::Entry& entry, const jam::Model& metrics)
 {
-    const double cellWidth { metrics.getProperty (jam::Identifier::toType (Id::cellWidth).toJuceIdentifier()) };
+    const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto plainAdvance { jam::OpenTypeDocument::getPlainAdvance (metrics) };
     const auto normalisation { getNormalisation (entry) };
     const auto unitsToSheet { getUnitsToSheet (normalisation, metrics) };
@@ -272,8 +272,8 @@ void runExtractCommand (const juce::ArgumentList& args)
         juce::ConsoleApplication::fail ((text::Diagnostics::failFontFace + Id::diagnosticSeparator + jam::String { fontFile.getFullPathName() }).toJuceString());
 
     jam::Typeface typeface;
-    const auto rawSheetText { getRawSheetText (typeface.get (getFontEntry (typeface, fontBytes, fontFile)), values.getChildWithName (jam::Identifier::toType (Id::metrics).toJuceIdentifier())) };
-    const auto sheetFile { getWeightSheetFile (manifestFile, values.getChildWithName (jam::Identifier::toType (weightId).toJuceIdentifier())) };
+    const auto rawSheetText { getRawSheetText (typeface.get (getFontEntry (typeface, fontBytes, fontFile)), values.getChildWithName (jam::Identifier::toType (Id::metrics))) };
+    const auto sheetFile { getWeightSheetFile (manifestFile, values.getChildWithName (jam::Identifier::toType (weightId))) };
 
     writeSheetFile (sheetFile, getSheetSvg (manifest, rawSheetText));
     std::cout << text::Commands::wroteFile << sheetFile.getFullPathName() << std::endl;

@@ -207,7 +207,7 @@ void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocumen
         juce::ConsoleApplication::fail ((text::Diagnostics::failManifestWrite + Id::diagnosticSeparator + jam::String { manifestFile.getFullPathName() }).toJuceString());
 }
 
-jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::ValueTree& values, const juce::File& manifestFile)
+jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const jam::Model& values, const juce::File& manifestFile)
 {
     static const juce::String weightOption { juce::String (Chars::doubleDash) + Id::weight.toString().toJuceString() };
 
@@ -219,7 +219,7 @@ jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::
     {
         const jam::Identifier weightId { jam::String { weightValue } };
 
-        if (values.getChildWithName (jam::Identifier::toType (weightId).toJuceIdentifier()).isValid())
+        if (values.getChildWithName (jam::Identifier::toType (weightId)).isValid())
             return weightId;
     }
 
@@ -227,11 +227,11 @@ jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const juce::
         + Id::diagnosticSeparator.toString() + jam::String { manifestFile.getFullPathName() }).toJuceString());
 }
 
-juce::File getWeightSheetFile (const juce::File& manifestFile, const juce::ValueTree& weight)
+juce::File getWeightSheetFile (const juce::File& manifestFile, const jam::Model& weight)
 {
-    static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }).toJuceIdentifier() };
+    static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }) };
 
-    return manifestFile.getParentDirectory().getChildFile (weight.getProperty (svg).toString());
+    return manifestFile.getParentDirectory().getChildFile (jam::PropertyConvert::toString (weight.getProperty (svg)).toJuceString());
 }
 
 jam::String getGlyphText (const jam::ConfigDocument& document, const Element& row)

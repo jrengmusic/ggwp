@@ -46,10 +46,10 @@ static jam::String getGuideLinesSvg (const jam::ConfigDocument& manifest, juce::
     return guideLinesSvg;
 }
 
-static jam::String getAdvanceLinesSvg (const juce::ValueTree& metrics, const jam::String& glyphText,
+static jam::String getAdvanceLinesSvg (const jam::Model& metrics, const jam::String& glyphText,
                                        juce::Rectangle<float> cellBounds, const juce::Colour& colour)
 {
-    const double cellWidth { metrics.getProperty (jam::Identifier::toType (Id::cellWidth).toJuceIdentifier()) };
+    const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto plainAdvance { jam::OpenTypeDocument::getPlainAdvance (metrics) };
     const auto sheetScale { jam::OpenTypeDocument::getSheetScale (metrics) };
     const auto codepointCount { glyphText.length() };
@@ -71,7 +71,7 @@ static jam::String getAdvanceLinesSvg (const juce::ValueTree& metrics, const jam
     return advanceLinesSvg;
 }
 
-jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const juce::ValueTree& metrics, const jam::String& glyphText,
+jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const jam::Model& metrics, const jam::String& glyphText,
                               juce::Rectangle<float> cellBounds, std::string_view labelColour, const juce::Colour& advanceColour)
 {
     return getLabelSvg (labelColour, glyphText, cellBounds)

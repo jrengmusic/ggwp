@@ -112,6 +112,40 @@
 
 ## SPRINT HISTORY
 
+## Sprint 11: Migrate `ggwp` From `juce::ValueTree` to `jam::Model` ✅
+
+**Date:** 2026-12-11
+**Duration:** 00:30 (`jam/carol/SPRINT-LOG.md` Sprint 202 is the primary record)
+
+### Agents Participated
+- CONDUCTOR: identified Sprint 201 `ValueTree` → `jam::Model` drift during `jam_core` canary verification, caught missing `jam::PropertyConvert::` qualification under Design by Contract Filter, verified Release build and byte-identical font output (`fonts/display/DisplayBook.ttf`) via Instrumentalist, and logged the sprint.
+- Engineer (`claude` headless worker): migrated 8 source/header files from `juce::ValueTree` to `jam::Model` and `jam::PropertyConvert`.
+- Instrumentalist (`caroline`): ran Release verification build (`cast cast/spell.md --no-sign`) and `ggwp` font build verification via `scout`.
+
+### Files Modified (8 total)
+- `Source/Build.cpp:12`, `Source/Extract.cpp:178-226`, `Source/Guides.h:31`, `Source/Guides.cpp:49-74`, `Source/Init.cpp:21,65`, `Source/Manifest.h:20,147`, `Source/Manifest.cpp:210-234`, `Source/Sheet.cpp:305-326` — replaced `const juce::ValueTree&` parameters and property reads with `const jam::Model&` and `jam::PropertyConvert`, removing `.toJuceIdentifier()` calls.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Fixed `ggwp` compilation against clean-room `jam::Model` (`ConfigDocument::getValueTree` returning `jam::Model`).
+- Verified Release build (`cast cast/spell.md --no-sign`) exited 0 with 0 compiler errors/warnings.
+- Verified `ggwp --build=fonts/display/display.md --weight=book` produced 100% byte-identical output to pre-migration `DisplayBook.ttf` (`SHA-256 270e6b54e8f50abea783a62b5751d5f8b368ec4cdb3a647f3abb4fc99b545363`, 114 glyphs, `0.01s` wall time).
+
+### State for Continuation
+- `ggwp` is ready to serve as Stage-1 CLI canary alongside `stamp`.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
+
 ## Sprint 10: Manifest Validation and Upper-Snake ValueTree Keys ✅
 
 **Date:** 2026-11-25
