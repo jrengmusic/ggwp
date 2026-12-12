@@ -112,6 +112,40 @@
 
 ## SPRINT HISTORY
 
+## Sprint 12: Replace `juce_add_binary_data` With `cast --binary` and Wire `jam_events` ✅
+
+**Date:** 2026-12-12
+**Duration:** 00:15 (`jam/carol/SPRINT-LOG.md` Sprint 210 is the primary record)
+
+### Agents Participated
+- CONDUCTOR: planned and validated `cast/cmake.cast` cutover from `juce_add_binary_data` to `cast --binary` and `jam_events` wiring, validated `@Auditor` Slice 3 findings, verified post-audit Release build via Instrumentalist, and logged Sprint 12.
+- Engineer (`claude` headless worker, `haiku`): updated `cast/cmake.cast:205-216,271-281` for `HelpDocuments` and `BinaryData` via `cast --binary` and added `jam_events` to `project-info.md`.
+- Auditor (`claude` headless worker, `opus`): audited `cast/cmake.cast` cutover (Slice 3).
+- Instrumentalist (`caroline`): ran post-audit Release verification build (`cast cast/spell.md --no-sign`, 78.1s, 0 errors, 0 warnings).
+
+### Files Modified (2 total)
+- `cast/cmake.cast:205-216,271-281` — replaced both `juce_add_binary_data` calls (`HelpDocuments`, `BinaryData`) with `cast --binary`.
+- `project-info.md:120,146` — added `jam_events` to `## user module` and `## program module`.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+
+### Problems Solved
+- Removed `ggwp`'s `juce_add_binary_data` (`juceaide`) dependency and wired `jam_events` for detached `jam_data_structures`; verified clean Release build with 0 errors and 0 warnings.
+
+### State for Continuation
+- None — sprint fully closed, nothing open.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
+
 ## Sprint 11: Migrate `ggwp` From `juce::ValueTree` to `jam::Model` ✅
 
 **Date:** 2026-12-11

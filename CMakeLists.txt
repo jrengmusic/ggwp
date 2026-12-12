@@ -221,6 +221,7 @@ endif()
 message(STATUS "CAST: JUCE ${CAST_FOUND_JUCE_VERSION} patched at ${CAST_JUCE_PATH}")
 
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_core")             # JAM Core
+juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_events")           # Clean-room MessageManager, Timer, MessageUpdater, ChangeBroadcaster, and IPC
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_document")         # Universal line break and reflow (UAX #14)
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_markdown")         # Clean-room native CommonMark + GFM markdown parsing and rendering
 juce_add_module("${CMAKE_CURRENT_SOURCE_DIR}/../jam/jam_freetype")         # Vendored FreeType font rasterization library
@@ -314,6 +315,7 @@ juce_graphics
 juce_gui_basics
 juce_audio_processors
 jam_core
+jam_events
 jam_document
 jam_markdown
 jam_freetype
@@ -336,6 +338,7 @@ juce_events
 juce_graphics
 juce_gui_basics
 jam_core
+jam_events
 jam_document
 jam_freetype
 jam_graphics
@@ -374,11 +377,18 @@ Source/HELP.md
 ../jam/jam_tui/page/style.css
 )
 
-juce_add_binary_data(${PROJECT_NAME}_HelpDocuments
-    NAMESPACE "BinaryData"
-    SOURCES
-        ${CAST_HELP_FILES}
+find_program(CAST_EXECUTABLE cast REQUIRED)
+set(CAST_HELP_DATA_DIR "${CMAKE_CURRENT_BINARY_DIR}/jam_binarydata_${PROJECT_NAME}_HelpDocuments")
+add_custom_command(
+    OUTPUT "${CAST_HELP_DATA_DIR}/BinaryData.h" "${CAST_HELP_DATA_DIR}/BinaryData.cpp"
+    COMMAND "${CAST_EXECUTABLE}" --binary "${CAST_HELP_DATA_DIR}" --namespace=BinaryData ${CAST_HELP_FILES}
+    DEPENDS ${CAST_HELP_FILES}
+    COMMENT "CAST: binary data (HelpDocuments)"
+    VERBATIM
 )
+add_library(${PROJECT_NAME}_HelpDocuments STATIC "${CAST_HELP_DATA_DIR}/BinaryData.cpp" "${CAST_HELP_DATA_DIR}/BinaryData.h")
+target_include_directories(${PROJECT_NAME}_HelpDocuments PUBLIC "${CAST_HELP_DATA_DIR}")
+target_compile_definitions(${PROJECT_NAME}_HelpDocuments INTERFACE JUCE_TARGET_HAS_BINARY_DATA=1)
 
 juce_add_console_app(${PROJECT_NAME}_HelpFrames
     PRODUCT_NAME "${PROJECT_NAME}_HelpFrames"
@@ -433,12 +443,17 @@ file(GLOB CAST_BINARY_FILES CONFIGURE_DEPENDS
 Source/manifest.md
 )
 
-juce_add_binary_data(${PROJECT_NAME}_BinaryData
-    NAMESPACE "BinaryData"
-    SOURCES
-        ${CAST_FRAME_FILES}
-        ${CAST_BINARY_FILES}
+set(CAST_BINARY_DATA_DIR "${CMAKE_CURRENT_BINARY_DIR}/jam_binarydata_${PROJECT_NAME}_BinaryData")
+add_custom_command(
+    OUTPUT "${CAST_BINARY_DATA_DIR}/BinaryData.h" "${CAST_BINARY_DATA_DIR}/BinaryData.cpp"
+    COMMAND "${CAST_EXECUTABLE}" --binary "${CAST_BINARY_DATA_DIR}" --namespace=BinaryData ${CAST_FRAME_FILES} ${CAST_BINARY_FILES}
+    DEPENDS ${CAST_FRAME_FILES} ${CAST_BINARY_FILES}
+    COMMENT "CAST: binary data (BinaryData)"
+    VERBATIM
 )
+add_library(${PROJECT_NAME}_BinaryData STATIC "${CAST_BINARY_DATA_DIR}/BinaryData.cpp" "${CAST_BINARY_DATA_DIR}/BinaryData.h")
+target_include_directories(${PROJECT_NAME}_BinaryData PUBLIC "${CAST_BINARY_DATA_DIR}")
+target_compile_definitions(${PROJECT_NAME}_BinaryData INTERFACE JUCE_TARGET_HAS_BINARY_DATA=1)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE ${PROJECT_NAME}_BinaryData)
 

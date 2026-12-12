@@ -117,6 +117,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | root         | name                  | description                                                                                      |
 +==============+=======================+==================================================================================================+
 | @user-module | jam_core              | JAM Core                                                                                         |
+| @user-module | jam_events            | Clean-room MessageManager, Timer, MessageUpdater, ChangeBroadcaster, and IPC                     |
 | @user-module | jam_document          | Universal line break and reflow (UAX #14)                                                        |
 | @user-module | jam_markdown          | Clean-room native CommonMark + GFM markdown parsing and rendering                                |
 | @user-module | jam_freetype          | Vendored FreeType font rasterization library                                                     |
@@ -142,6 +143,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 | graphics          | juce_graphics        |
 | guiBasics         | juce_gui_basics      |
 | jamCore           | jam_core             |
+| jamEvents         | jam_events           |
 | jamDocument       | jam_document         |
 | jamFreetype       | jam_freetype         |
 | jamGraphics       | jam_graphics         |
