@@ -7,10 +7,18 @@
 +==============+==============================================+
 | @char        | const char* const                            |
 | @juce-path   | ${CMAKE_CURRENT_SOURCE_DIR}/../../JUCE       |
-| @user-module | ${CMAKE_CURRENT_SOURCE_DIR}/../jam           |
+| @module-path | ${CMAKE_CURRENT_SOURCE_DIR}/../jam           |
 | @source      | ${CMAKE_CURRENT_SOURCE_DIR}/Source           |
 | @generated   | ${CMAKE_CURRENT_SOURCE_DIR}/Source/generated |
 +--------------+----------------------------------------------+
+
+## root
+
++------+--------------+--------------------+
+| name | value        | description        |
++======+==============+====================+
+| jam  | @module-path | JAM framework root |
++------+--------------+--------------------+
 
 ## project info
 
@@ -39,8 +47,6 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +=============================+===============================================+===========================================+
 | projectDescription          | GlyphSheet Generation Workflow Protocol       | Project description, single line          |
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
-| banner                      | ggwp                                          | Banner artwork, printed at configure time |
-+-----------------------------+-----------------------------------------------+-------------------------------------------+
 | minimumVersion              | 3.25                                          | CMake minimum version                     |
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
 | juceTargetFunction          | juce_add_console_app                          | JUCE target-creation function             |
@@ -57,7 +63,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
 | jucePath                    | @juce-path                                    | JUCE root                                 |
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
-| userModulePath              | @user-module                                  | User module root                          |
+| modulePath                  | @module-path                                  | User module root                          |
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
 | installDirectory            | $ENV{HOME}/.local/bin                         | Installed binary directory                |
 +-----------------------------+-----------------------------------------------+-------------------------------------------+
@@ -114,19 +120,19 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +--------------+-----------------------+--------------------------------------------------------------------------------------------------+
 | root         | name                  | description                                                                                      |
 +==============+=======================+==================================================================================================+
-| @user-module | jam_core              | JAM Core                                                                                         |
-| @user-module | jam_events            | Clean-room MessageManager, Timer, MessageUpdater, ChangeBroadcaster, and IPC                     |
-| @user-module | jam_document          | Universal line break and reflow (UAX #14)                                                        |
-| @user-module | jam_markdown          | Clean-room native CommonMark + GFM markdown parsing and rendering                                |
-| @user-module | jam_graphics          | Graphics utilities, blur, shadows, colours, fonts, mesh                                          |
-| @user-module | jam_data_structures   | ValueTree management and data model utilities — model, parameters                                |
-| @user-module | jam_web               | HTML authored-subset and CSS Syntax Level 3 subset tokenizers and parsers                        |
-| @user-module | jam_style             | JAM Style — colour, font, icon and metric ids                                                    |
-| @user-module | jam_gui               | GUI foundation — Component, Window, widgets and style                                            |
-| @user-module | jam_mermaid_diagram   | Clean-room native mermaid diagram parsing over jam::Document producing the semantic Element tree |
-| @user-module | jam_markdown_graphics | Markdown and mermaid materialisation, layout and view component                                  |
-| @user-module | jam_terminal          | VT read-side engine, TTY, protocol vocabulary, keyboard encoding                                 |
-| @user-module | jam_tui               | Terminal user interface components, painted through the terminal graphics context                |
+| @module-path | jam_core              | JAM Core                                                                                         |
+| @module-path | jam_events            | Clean-room MessageManager, Timer, MessageUpdater, ChangeBroadcaster, and IPC                     |
+| @module-path | jam_document          | Universal line break and reflow (UAX #14)                                                        |
+| @module-path | jam_markdown          | Clean-room native CommonMark + GFM markdown parsing and rendering                                |
+| @module-path | jam_graphics          | Graphics utilities, blur, shadows, colours, fonts, mesh                                          |
+| @module-path | jam_data_structures   | ValueTree management and data model utilities — model, parameters                                |
+| @module-path | jam_web               | HTML authored-subset and CSS Syntax Level 3 subset tokenizers and parsers                        |
+| @module-path | jam_style             | JAM Style — colour, font, icon and metric ids                                                    |
+| @module-path | jam_gui               | GUI foundation — Component, Window, widgets and style                                            |
+| @module-path | jam_mermaid_diagram   | Clean-room native mermaid diagram parsing over jam::Document producing the semantic Element tree |
+| @module-path | jam_markdown_graphics | Markdown and mermaid materialisation, layout and view component                                  |
+| @module-path | jam_terminal          | VT read-side engine, TTY, protocol vocabulary, keyboard encoding                                 |
+| @module-path | jam_tui               | Terminal user interface components, painted through the terminal graphics context                |
 +--------------+-----------------------+--------------------------------------------------------------------------------------------------+
 
 ## program module
@@ -154,7 +160,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +--------------+--------------+---------------------------------------------------------------------------------------+
 | root         | name         | description                                                                           |
 +==============+==============+=======================================================================================+
-| @user-module | jam_opentype | Clean-room OpenType binary table serialization and cubic-to-quadratic curve reduction |
+| @module-path | jam_opentype | Clean-room OpenType binary table serialization and cubic-to-quadratic curve reduction |
 +--------------+--------------+---------------------------------------------------------------------------------------+
 
 ## source glob
@@ -191,7 +197,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +------------+----------------------------------------------------------+-------------------------------------------+
 | name       | value                                                    | description                               |
 +============+==========================================================+===========================================+
-| userModule | @user-module                                             | User module root, for #include resolution |
+| modulePath | @module-path                                             | User module root, for #include resolution |
 | generated  | @generated                                               | Generated headers                         |
 +------------+----------------------------------------------------------+-------------------------------------------+
 
