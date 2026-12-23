@@ -2,7 +2,7 @@
 
 **Version 0.0.1**
 
-You see this guide because you ran `ggwp --help`.
+You see this guide because you ran `ggwp --help`, or because the command line has no known option.
 
 GGWP reads your metrics and names (a manifest), and your drawings (a glyph sheet), and writes an OpenType font with TrueType outlines. It knows nothing about type design. It reads tables, transforms artwork into font units, and writes tables — nothing else.
 
@@ -15,12 +15,12 @@ Arguments select what runs. They never carry font rules.
 - `ggwp --build=<manifest.md> --weight=<table> --out=<font.ttf>` — read the manifest, read the weight's glyph sheet, write the font, then validate it
 - `ggwp --init=<font-name>` — create whatever is missing, then reconcile the glyph sheets against the manifest's glyph table
 - `ggwp --extract=<font.ttf> --manifest=<manifest.md> --weight=<table>` — read an existing font, then write that weight's glyph sheet
-- `ggwp --version` — the version number
-- `ggwp --help` — this guide
+- `ggwp --version` or `ggwp -v` — the product name and the version number
+- `ggwp --help` or `ggwp -h` — this guide
 
 Each long option takes its value after an equals sign. A space does not work.
 
-`--weight` names a table in the manifest, not a number. `--weight` matches a table when the value and the table name give the same tag form. The tag form splits a name at each space and at each change from a lower-case letter to an upper-case letter, makes each word upper case, and joins the words with underscores. `regular`, `Regular` and `REGULAR` all give `REGULAR`. `semiBold` and `SemiBold` give `SEMI_BOLD`, and `semibold` gives `SEMIBOLD`, so it does not match them. `--out` is relative to the current directory. The glyph sheet is relative to the manifest's own directory.
+`--weight` names a table in the manifest, not a number. `--weight` matches a table when the value and the table name give the same tag form. The tag form splits a name into words at each space, hyphen and underscore. It also splits before an upper-case letter that follows a lower-case letter or a digit. It makes each word upper case and joins the words with underscores. `regular`, `Regular` and `REGULAR` all give `REGULAR`. `semiBold` and `SemiBold` give `SEMI_BOLD`, and `semibold` gives `SEMIBOLD`, so it does not match them. `--out` is relative to the current directory. The glyph sheet is relative to the manifest's own directory.
 
 ---
 
@@ -29,11 +29,11 @@ Each long option takes its value after an equals sign. A space does not work.
 The `## glyphs` table is the single source of truth for which glyphs exist. `--init` creates whatever is missing, then reconciles whatever exists against that table.
 
 - When neither the manifest nor the regular weight's glyph sheet exists, `--init` writes both.
-- When the manifest exists without a `## glyphs` table, and a glyph sheet exists, `--init` builds the table from that sheet.
-- When the manifest exists without a `## glyphs` table, and no sheet exists, `--init` writes the default table. The sheet stays empty.
+- When the manifest is absent or has no `## glyphs` table, and a glyph sheet exists, `--init` builds the table from that sheet.
+- When the manifest exists without a `## glyphs` table, and no sheet exists, `--init` writes the default table. Each new sheet gets one empty cell for each row.
 - When the manifest exists without a `## guides` table, `--init` adds the table with the four default rows.
 - When the manifest exists without a `## colour` table, `--init` adds the table with the default rows.
-- When both the manifest and a glyph sheet exist, the `## glyphs` table drives the sheet: a row with no matching cell gains one, a cell with no matching row is removed along with its artwork, and the remaining cells repack and the canvas resizes.
+- When both the manifest and a glyph sheet exist, the `## glyphs` table drives the sheet. A row with no matching cell gains one. A cell with no matching row is removed, and its artwork also. The remaining cells repack, and the canvas resizes.
 - `--init` rewrites the sheet's markup on every run. Artwork in a cell that does not move keeps its geometry relative to that cell. GGWP's writer always sets the surrounding markup — indentation, attribute order, and self-closing form. `--init` shifts `path`, `rect`, `ellipse`, `circle`, and `line` tags to follow a moved cell. `--init` fails when a moved cell holds any other tag.
 - `--init` runs the reconciliation over every weight the manifest declares, in one pass.
 - Running `--init` twice over the same inputs produces the same files.
@@ -73,7 +73,7 @@ One manifest declares every weight. One glyph sheet holds one weight.
 
 ## The Manifest
 
-The manifest is a markdown file of grid tables. Table names are headings. The `metrics`, `font`, and weight tables each have a `key`, a `type`, and a `value` column. The `glyphs`, `guides` and `colour` tables have their own column sets.
+The manifest is a markdown file of grid tables. Table names are headings. The `metrics`, `font`, and weight tables each have a `key`, a `type`, and a `value` column. The `type` is `int`, `float`, `em`, `bool`, `string`, `colour`, `alias` or `numbers`. An `int` row must hold a whole number. The `glyphs`, `guides` and `colour` tables have their own column sets.
 
 ### metrics
 
@@ -95,7 +95,7 @@ The units per em is 1024 for every font GGWP writes. It is a contract constant, 
 
 One value is derived and never authored. The sheet scale is `capHeight` divided by `baseline` minus `capline`.
 
-`capHeight` and `baseline` also appear in the `## guides` table, as `key` values. The two copies serve different purposes. The `## metrics` pair sets the font's scale. The `## guides` pair places the drawn reference line on the sheet.
+The four keys of the default `## guides` table are also keys of `## metrics`. The two copies have different purposes. The `## metrics` values set the font. The `## guides` values place the reference lines on the sheet.
 
 ### font
 
@@ -103,13 +103,13 @@ One table named `## font`, shared by every weight.
 
 | Key | What it sets |
 | --- | --- |
-| `copyright` | the copyright notice |
+| `copyright` | the copyright notice and the license description |
 | `family` | the family name |
 | `trademark` | the trademark notice |
 | `manufacturer` | the manufacturer name |
 | `designer` | the designer name |
 | `description` | the description |
-| `url` | the vendor and designer address |
+| `url` | the vendor, designer and license address |
 | `version` | the version number |
 
 ### glyphs
@@ -120,7 +120,7 @@ One table named `## glyphs`, shared by every weight. It is the single source of 
 | --- | --- |
 | `codepoints` | the glyph itself, enclosed in backticks |
 
-One row is one glyph. A cell holding more than one character is a ligature. The default table spans the printable ASCII range, U+0021 through U+007E — 94 rows.
+One row is one glyph. A cell with two or three characters is a ligature. `--init` and `--extract` reject a cell with more than three characters. The default table spans the printable ASCII range, U+0021 through U+007E — 94 rows.
 
 ### guides
 
@@ -177,7 +177,7 @@ A weight table may carry its own `ascender`, `descender` and `lineGap` rows. The
 
 A style of `Bold` sets the bold bit in `head` and in `OS/2`. Every other style is regular.
 
-GGWP writes two platforms into the `name` table, and they diverge for a style outside `Regular`, `Bold`, `Italic`, and `Bold Italic`. The Macintosh records always carry the true family name and the true style name. The Windows records fold a non-RIBBI style into the family name — `"{family} {style}"` — and set the Windows style name to `Regular`.
+GGWP writes two platforms into the `name` table, and they diverge for a style outside `Regular`, `Bold`, `Italic`, and `Bold Italic`. The Macintosh records always carry the true family name and the true style name. For each other style, the Windows family name is `"{family} {style}"` and the Windows style name is `Regular`.
 
 ---
 
@@ -189,13 +189,13 @@ The cell guides are vertical lines. One line marks each unit-cell edge inside th
 
 Each glyph group carries the glyph fill. Every artwork element in the group inherits it.
 
-Your own top-level elements survive `--init`. GGWP carries through every top-level element that is neither a glyph group nor the guides layer. `<defs>` and `<title>` are the usual cases. A top-level `<rect>` is the background, and GGWP resizes it to the new canvas instead of replacing it. GGWP writes a background rectangle only when the sheet has none.
+Your own top-level elements survive `--init`. GGWP carries through every top-level element that is neither a glyph group nor the guides layer. `<defs>` and `<title>` are the usual cases. The first top-level `<rect>` with a `fill` attribute is the background. GGWP resizes it to the new canvas and gives it the `background` colour. Each other top-level `<rect>` passes through. GGWP writes a background rectangle only when the sheet has none.
 
-A `<g>` element is a glyph cell only when its id starts with an underscore, followed by one or more four-digit hexadecimal codepoints. An id that only looks like hex, without the leading underscore, passes through like any other element.
+A `<g>` element is a glyph cell only when its id is one or more codepoints. Each codepoint is an underscore and then hexadecimal digits. GGWP writes four digits, or more for a codepoint above U+FFFF. An id that only looks like hex, without the leading underscore, passes through like any other element.
 
 Each glyph is a `<g>` element with an `id`. The group holds one `<rect>`, which is the glyph's cell, and the artwork that follows it.
 
-An id is an underscore and then one hexadecimal codepoint of four digits:
+An id is an underscore and then one hexadecimal codepoint of four digits or more:
 
 ```
 _0041    the letter A
@@ -209,7 +209,7 @@ More than one codepoint in one id makes a ligature:
 _0066_0069    the f-i ligature
 ```
 
-Two ids are reserved. `_0000` is the notdef glyph and `_0020` is the space. GGWP writes both into the font. `--init` rejects a `## glyphs` row that holds either character.
+Two ids are reserved. `_0000` is the notdef glyph and `_0020` is the space. GGWP writes both into the font. `--init` and `--extract` reject a `## glyphs` row that holds either character.
 
 The cell rectangle does two things. Its position places the artwork. Its width sets a single glyph's advance width. Cell rectangles carry fractional coordinates, written to three decimal places.
 
@@ -247,7 +247,7 @@ GGWP writes an sfnt file with TrueType outlines. It writes these tables:
 
 GGWP derives the `post` fixed pitch flag and the PANOSE proportion from the glyphs. A font is fixed pitch when every single glyph's advance is a whole multiple of the plain advance. A glyph that fills two cells keeps the font fixed pitch.
 
-Cubic curves become quadratic curves, to a maximum error of one font unit. Each contour is reversed, so the outer contours wind clockwise. A contour never repeats its first point.
+Cubic curves become quadratic curves, to a maximum error of one font unit. GGWP reverses each contour. It does not check the direction of a contour. A contour never repeats its first point.
 
 ---
 
@@ -260,7 +260,7 @@ GGWP loads the font it just wrote back through FreeType, and checks it against t
 - every glyph's advance width
 - every glyph with drawn contours, that FreeType still reports an outline
 
-A failed check is fatal, and it names the glyph and the two values.
+A failed check is fatal. An advance failure names the glyph index and the two advances. A character map failure names the codepoint and the two glyph indexes. An outline failure names the glyph index. A glyph count failure names the two counts. The font file stays on disk.
 
 ---
 
@@ -270,4 +270,4 @@ Your manifest, your glyph sheet, and the binary determine the output bytes. No t
 
 A second run over the same inputs produces the same file.
 
-Every failure is fatal and exits non-zero.
+A command that fails is fatal and exits non-zero. A command line with no known option is not a failure. GGWP prints this guide and exits with zero.

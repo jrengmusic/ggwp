@@ -24,7 +24,7 @@
 ```
 @brief Project metadata — the ProjectInfo namespace, generated.
 
-Every field is a complete literal; nothing downstream derives, concatenates, or restates a value.
+Every field is a complete literal.
 ```
 
 +------------------+-------+--------------------------------------------------+-----------+-----------------------------------------+
@@ -64,7 +64,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +-----------------------------+----------------------------------------------------------------------+-------------------------------------+
 | productName                 | ggwp                                                                 | Product name                        |
 +-----------------------------+----------------------------------------------------------------------+-------------------------------------+
-| buildVersion                | 1.0                                                                  | Build version string                |
+| buildVersion                | 0.0.1                                                                | Build version string                |
 +-----------------------------+----------------------------------------------------------------------+-------------------------------------+
 | interproceduralOptimization | ON                                                                   | CMAKE_INTERPROCEDURAL_OPTIMIZATION  |
 +-----------------------------+----------------------------------------------------------------------+-------------------------------------+
@@ -228,7 +228,7 @@ Every field is a complete literal; nothing downstream derives, concatenates, or 
 +-------------------------------------------------------------------------------------------------------------------+
 | Cell widths are fractional, written to three decimal places.                                                      |
 +-------------------------------------------------------------------------------------------------------------------+
-| The colour table holds every colour of the sheet, and the guides table places the cell guides.                    |
+| The colour table holds every colour of the sheet, and the guides table places the reference lines.                |
 +-------------------------------------------------------------------------------------------------------------------+
 | The help is rendered with jam::TerminalPage.                                                                      |
 +-------------------------------------------------------------------------------------------------------------------+

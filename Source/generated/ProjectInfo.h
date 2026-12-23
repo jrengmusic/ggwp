@@ -28,7 +28,7 @@ namespace ProjectInfo
 /**
  * @brief Project metadata — the ProjectInfo namespace, generated.
  *
- * Every field is a complete literal; nothing downstream derives, concatenates, or restates a value.
+ * Every field is a complete literal.
  */
 
     static constexpr const char* const projectName      { "ggwp"                                             };///< GlyphSheet Generation Workflow Protocol

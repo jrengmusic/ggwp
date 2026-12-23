@@ -157,7 +157,7 @@ SectionEnd
 
 ## Installation
 
-macOS: open the .pkg. It installs `:::targetName:::` on your PATH.
+macOS: open the .pkg. It installs `:::targetName:::` in `/opt/:::targetName:::` and makes a link at `~/.local/bin/:::targetName:::`. Your PATH must include `~/.local/bin`.
 
 Windows: run the installer. It installs `:::targetName:::.exe` and adds its folder to your user PATH.
 ```

@@ -12,7 +12,7 @@
 
 ## Current State
 
-- **Last sprint:** Sprint 13 — ggwp Free from JUCE. Source: `carol/SPRINT-LOG.md`.
+- **Last sprint:** Sprint 14 — Audit and Contract Sweep After the JUCE Cutover. Source: `carol/SPRINT-LOG.md`.
 - **Active plan:** none.
 - **Active ODE:** none.
 - **Active debt:** none. `DEBT.md` does not exist in this project.
@@ -25,13 +25,14 @@ Include graph, verified from `Source/*.cpp` includes. Lower layers do not includ
 |---|---|---|
 | 0 (leaves) | `Manifest.{h,cpp}`, `Artwork.{h,cpp}` | Manifest document unit; artwork |
 | 1 | `Sheet.{h,cpp}`, `Guides.{h,cpp}` | One-pass reconcile and SVG output; guide lines. Sheet uses Guides. Both use Manifest and Artwork |
-| 2 | `Init.{h,cpp}`, `Extract.{h,cpp}` | `--init` four-state dispatch; `--extract` font to sheet. Both use Manifest and Sheet. Extract also uses Artwork |
+| 2 | `Init.{h,cpp}`, `Extract.{h,cpp}` | `--init` creates the missing files and tables, then makes each sheet again; `--extract` font to sheet. Both use Manifest and Sheet. Extract also uses Artwork |
 | 3 | `Build.{h,cpp}` | `--build` sheet to font, and the check of the written font; uses Manifest, Extract |
 | 4 (entry) | `Main.cpp` | Option parsing; uses Build, Extract, Init |
 
 - `Source/generated/` — generated. Do not edit.
 - `Source/HELP.md` — help source text. The help program `help/HelpFrames.cpp` renders it at build time. `ggwp` embeds the frames.
-- `test/` — the Bun suite: `lanes.ts`, `cases.ts`, `run.test.ts`, `fixture/`. It compares the files, the streams and the exit code of two binaries. `GGWP_BINARY` is the candidate. `GGWP_REFERENCE_BINARY` is the reference.
+- `Source/manifest.md` — the default manifest. `ggwp` embeds it.
+- `test/` — the Bun suite: `lanes.ts`, `cases.ts`, `run.test.ts`, `fixture/`. It compares the files, the streams and the exit code of two binaries. `GGWP_BINARY` is the candidate. `GGWP_REFERENCE_BINARY` is the reference. The help cases compare the text of the guide with `Source/HELP.md`.
 
 ## Key Docs
 
@@ -39,7 +40,7 @@ Include graph, verified from `Source/*.cpp` includes. Lower layers do not includ
 |---|---|
 | `README.md` | User guide: the build chain |
 | `project-info.md` | Project manifest. Source for the generated `CMakeLists.txt` |
-| `cast/cmake.cast`, `cast/spell.md`, `cast/signing.md`, `cast/installer.cast` | CAST template and spell specs |
+| `cast/cmake.cast`, `cast/installer.cast`, `cast/source.cast`, `cast/spell.md`, `cast/signing.md`, `cast/identifiers.md`, `cast/text.md`, `cast/files.md`, `cast/banner.md` | CAST templates, the spell, and the data tables |
 | `RELEASE.md` | Generated release notes |
 | `carol/SPRINT-LOG.md` | Sprint history. Written by primaries on `log sprint` only |
 | `SPEC.md`, `ARCHITECTURE.md` | Absent in this project |

@@ -36,8 +36,8 @@ Init. Design with whatever software you please. Export with one simple command.
 | `ggwp --init=<font-name>` | creates whatever is missing, then reconciles the glyph sheets against the manifest's glyph table |
 | `ggwp --build=<manifest.md> --weight=<table> --out=<font.ttf>` | reads the manifest and the weight's glyph sheet, writes the font, then validates it |
 | `ggwp --extract=<font.ttf> --manifest=<manifest.md> --weight=<table>` | reads an existing font, then writes that weight's glyph sheet |
-| `ggwp --version` | prints the version number |
-| `ggwp --help` | prints the full guide |
+| `ggwp --version`, `ggwp -v` | prints the product name and the version number |
+| `ggwp --help`, `ggwp -h` | prints the full guide |
 
 Each long option takes its value after an equals sign. `--weight` names a weight table in the manifest.
 
@@ -63,11 +63,11 @@ The units per em is 1024 for every font. It is a contract constant, not a manife
 
 ### Init
 
-`--init` derives the manifest name from the family name: `My Font` gives `my-font.md`. With no manifest and no sheet, it writes both. With a manifest and a sheet, the `## glyphs` table drives the sheet: a new row gains a cell, a removed row loses its cell and its artwork, and the remaining cells repack. Your artwork moves with its cell. Your own top-level elements survive. One pass covers every weight. A second run over the same inputs gives the same files.
+`--init` derives the manifest name from the family name: `My Font` gives `my-font.md`. With no manifest and no sheet, it writes both. With a manifest and a sheet, the `## glyphs` table drives the sheet. A new row gains a cell. A removed row loses its cell and its artwork. The remaining cells repack. Your artwork moves with its cell. Your own top-level elements survive. One pass covers every weight. A second run over the same inputs gives the same files.
 
 ### Glyph Sheet
 
-One SVG per weight. Each glyph is a group with an id of an underscore and a four-digit hexadecimal codepoint. More codepoints in one id make a ligature.
+One SVG per weight. Each glyph is a group. Its id is an underscore and a hexadecimal codepoint of four digits or more. More codepoints in one id make a ligature.
 
 ```
 _0041         the letter A
@@ -75,15 +75,15 @@ _2122         the trade mark sign
 _0066_0069    the f-i ligature
 ```
 
-The group's first rectangle is the cell. Its position places the artwork. Its width sets the advance width. A guides layer draws the label, the reference lines, and the cell guides of each cell. GGWP ignores that layer when it reads the sheet back.
+The group's first rectangle is the cell. Its position places the artwork. Its width sets the advance width of a single glyph. A ligature ignores the width. A guides layer draws the label, the reference lines, and the cell guides of each cell. GGWP ignores that layer when it reads the sheet back.
 
 ### Build
 
-`--build` writes an sfnt file with TrueType outlines: `head`, `hhea`, `maxp`, `hmtx`, `post`, `cmap` (format 4, plus format 12 above U+FFFF), `name` (Macintosh and Windows records), `OS/2`, `glyf`, `loca`, and `GSUB` when the sheet holds a ligature.
+`--build` writes an sfnt file with TrueType outlines. It always writes `head`, `hhea`, `maxp`, `hmtx`, `post`, `cmap`, `name`, `OS/2`, `glyf` and `loca`. It writes `GSUB` when the sheet holds a ligature. The `cmap` table uses format 4, plus format 12 above U+FFFF. The `name` table holds Macintosh and Windows records.
 
 Cubic curves become quadratic curves within one font unit. The fixed-pitch flag derives from the glyph advances.
 
-GGWP then loads the font back through FreeType and checks the glyph count, the character map, every advance width, and every outline against the manifest. A failed check is fatal. Every failure exits non-zero.
+GGWP then loads the font back through FreeType. It checks the glyph count, the character map and every advance width. It also checks that each drawn glyph has an outline. A failed check is fatal. Every command that fails exits non-zero.
 
 ### Extract
 
@@ -116,7 +116,7 @@ Platform notes:
 - **macOS** — universal binary (`x86_64` and `arm64`), deployment target 11.0. A Release build with `CAST_SIGN=ON` signs, packages, notarizes, and staples a `.pkg`. It needs the Developer ID certificates and the `notary` keychain profile.
 - **Windows** — a Release build with `CAST_SIGN=ON` builds a signed installer with NSIS and `signtool`.
 
-The signed macOS `.pkg` is on [Releases](https://github.com/jrengmusic/ggwp/releases). It installs `ggwp` on your PATH.
+The signed macOS `.pkg` is on [Releases](https://github.com/jrengmusic/ggwp/releases). It installs `ggwp` in `/opt/ggwp` and makes a link at `~/.local/bin/ggwp`. Your PATH must include `~/.local/bin`.
 
 ---
 

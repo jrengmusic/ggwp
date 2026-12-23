@@ -16,6 +16,11 @@ const projectDir = join(testDir, "..");
 const fixtureDir = join(testDir, "fixture");
 const defaultGgwpBinary = join(projectDir, "Builds", "Release", "ggwp");
 const defaultReferenceBinary = join(projectDir, "..", "jam", "cli-backup", "ggwp");
+const guideFile = join(projectDir, "Source", "HELP.md");
+const guideTitle = "GGWP: GlyphSheet";
+const escapePattern = /\x1b\[[0-9;?]*[A-Za-z]/g;
+const drawingPattern = /[\u2500-\u257f\u2022\s]/g;
+const markupPattern = /^(---|```|\|( --- \|)+)\r?$|^(#+|-) |\*\*|[`|\s]/gm;
 const temporaryPrefix = "ggwp-suite-";
 const ansiBannerPattern = /^(\^D\x08\x08)?\x1b\[[0-9;]*m[\s\S]*? v0\.0\.1\r?\n/;
 const processTimeoutMs = 120000;
@@ -79,4 +84,31 @@ export async function runCli(args: string[], cwd: string, binary: string): Promi
         throw new Error(`${binary} ${args.join(" ")} ended by ${proc.signalCode}: ${stderrText}`);
 
     return { code, stdout: stripDebugBanner(stdoutText), stderr: stripDebugBanner(stderrText) };
+}
+
+function getGuideStart(output: string): number
+{
+    const start = output.indexOf(guideTitle);
+
+    if (start < 0)
+        throw new Error(`the output does not hold ${guideTitle}`);
+
+    return start;
+}
+
+export function getGuideLead(output: string): string
+{
+    return output.slice(0, getGuideStart(output));
+}
+
+export function getGuideText(output: string): string
+{
+    const guide = Buffer.from(output.slice(getGuideStart(output)), "latin1").toString("utf8");
+
+    return guide.replace(escapePattern, "").replace(drawingPattern, "");
+}
+
+export function getGuideSource(): string
+{
+    return readFileSync(guideFile, "utf8").replace(markupPattern, "");
 }

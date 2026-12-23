@@ -14,6 +14,7 @@ export interface CliCase
     requiredFile?: string;
     isVersionMasked?: boolean;
     isTerminal?: boolean;
+    isGuide?: boolean;
 }
 
 export const successExitCode = 0;
@@ -229,6 +230,11 @@ function createArgumentCase(name: string, args: string[], isVersionMasked: boole
         prepare: createFolder,
         isVersionMasked,
     };
+}
+
+function createGuideCase(name: string, args: string[]): CliCase
+{
+    return { ...createArgumentCase(name, args, false), isGuide: true };
 }
 
 const initCases: CliCase[] = [
@@ -487,10 +493,10 @@ const extractCases: CliCase[] = [
 ];
 
 const argumentCases: CliCase[] = [
-    createArgumentCase("no argument", [], false),
-    createArgumentCase("help long option", ["--help"], false),
-    createArgumentCase("help short option", ["-h"], false),
-    createArgumentCase("unknown option", ["--unknown"], false),
+    createGuideCase("no argument", []),
+    createGuideCase("help long option", ["--help"]),
+    createGuideCase("help short option", ["-h"]),
+    createGuideCase("unknown option", ["--unknown"]),
     createArgumentCase("version long option", ["--version"], true),
     createArgumentCase("version short option", ["-v"], true),
     {
@@ -500,6 +506,7 @@ const argumentCases: CliCase[] = [
         expectedCode: successExitCode,
         prepare: createFolder,
         isTerminal: true,
+        isGuide: true,
         requiredFile: terminalBinary,
     },
 ];

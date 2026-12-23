@@ -112,6 +112,57 @@
 
 ## SPRINT HISTORY
 
+## Sprint 14: Audit and Contract Sweep After the JUCE Cutover ✅
+
+**Date:** 2026-12-23
+**Duration:** not recorded
+
+This sprint is the `/audit` of Sprint 13, then two `/contract` checks. The signed Release is installed.
+
+### Agents Participated
+- Primary: CONDUCTOR — filtered the audit claims by its own reads, validated each Engineer return, wrote the doxygen, ran the conformance suite, and wrote this log.
+- Auditor (opus) — the audit of the Sprint 13 files in narrow slices.
+- Engineer (haiku) — the audit fixes, the contract corrections, and the suite change.
+- Instrumentalist (`caroline --mcp`) — the unsigned Release builds.
+
+### Files Modified
+- `Source/Sheet.cpp:69-78`, `:231-242` — the cell index and the passthrough use `jam::OpenTypeDocument::isGlyphGroup`. The sheet writer and the font build now use one test.
+- `Source/HELP.md` — 18 corrections. The guide now says what the code does.
+- `test/{lanes,cases,run.test}.ts` — the help cases take the text of the guide from `Source/HELP.md`. The exit code, stderr, the banner and the erase bytes still compare with the pristine binary.
+- `project-info.md`, `cast/installer.cast`, `RELEASE.md`, `CMakeLists.txt`, `Source/generated/ProjectInfo.h` — `buildVersion` 0.0.1 and the corrected texts.
+- `README.md`, `CLAUDE.md` — match the code and the suite.
+- **`jam` repository** (commit `3e17f5217`, from the parallel session)
+  - `jam_opentype/document/jam_OpenTypeDocument.{h,cpp}` — public `isGlyphGroup`.
+  - `jam_gui_basics/windows/jam_ComponentPeer.{h,cpp}`, `jam_gui_basics/desktop/jam_Desktop.{h,cpp}` — one collection of the peer arguments, one CPU fallback factory, and no unused callback removal.
+  - `jam_vulkan/engine/jam_VulkanGraphicsEngine.{h,cpp}`, `jam_vulkan/jam_vulkan.{h,mm}` — the failure path of Vulkan, the removed re-checks, and the frameworks that the module uses.
+  - `jam_graphics/contexts/*`, `jam_graphics/native/*`, `jam_graphics/svg/jam_SvgFormat.cpp`, `jam_graphics/jam_graphics.h` — the vertical flip in the context constructor, and the namespace form of CODING.md.
+
+### Alignment Check
+- [x] BLESSED principles followed
+- [x] NAMES.md adhered
+- [x] MANIFESTO.md principles applied
+- [x] Audit: CONDUCTOR resolved each confirmed finding. The two `/contract` corrections came after the audit. No Auditor read them.
+
+### Problems Solved
+- **`--init` refused a sheet that the guide permits.** A top-level element with a codepoint id that is not a group stopped `--init` with "glyph group has no rect cell". It now passes through.
+- **A window could freeze when Vulkan failed for one window.** The Metal layer of the other windows hid the CPU fallback. The engine now releases the graphics of all windows and asks for a repaint (`jam_VulkanGraphicsEngine.cpp`, `createContextForHandle`).
+- **The guide did not match the code.** It now matches, and the suite keeps the printed text equal to its source.
+- **Suite:** 51 pass, 0 fail on the installed signed `~/.local/bin/ggwp`.
+
+### State for Continuation
+- Windows is open (Step 53 of `jam/TODO-jam-clean-room-juce.md`). No build of this sprint compiled the Windows blocks.
+- The window freeze fix has no runtime report. `end` and `eve` Debug compiled it on macOS.
+- The suite does not check the colours and the table layout of the guide.
+- `--init` with no value, or with a space in place of `=`, writes a file named `.md` and exits 0 (`Source/Init.cpp:73-76`). The case "init without value" expects this. A change waits for ARCHITECT's ruling.
+- `ggwp` reverses each contour and does not test its direction (`jam_OpenTypeDocument.cpp`, `setContourReversal`). A change waits for ARCHITECT's ruling.
+
+### Debts Paid
+- None
+
+### Debts Deferred
+- None
+
+---
 ## Sprint 13: ggwp Free from JUCE ✅
 
 **Date:** 2026-12-23
@@ -271,34 +322,6 @@ This sprint ran `PLAN-ggwp-juce-free.md` (Steps 53.0 to 53.7), except the signed
 ### State for Continuation
 - `Source/Init.cpp:6` (file-scope `svg` audit fix) and `Source/Manifest.h` (doxygen pass) were edited after the last `ggwp` build; rebuild `ggwp` if needed.
 - Doxygen regeneration did not run (`Builds/Release` has no `doxygen` target).
-
-### Debts Paid
-- None
-
-### Debts Deferred
-- None
-
-## Sprint 9: Build Against the jam Document Contract; JUCE 8.0.17 ✅
-
-**Date:** 2026-11-14
-**Duration:** part of one session. `jam/carol/SPRINT-LOG.md` Sprint 187 is the primary record.
-
-### Files Modified
-- `Source/Sheet.h`, `.cpp` — callers of the pointer-returning parse; `Sheet.cpp:238` (audit G10).
-- `Source/Manifest.h`, `.cpp`, `Source/Extract.cpp`, `Source/Init.cpp` — callers of the pointer-returning parse.
-- `Source/Help.cpp:19` — `setDocument (std::move (*jam::MarkdownDocument::parse (helpText, files::ggwpHelp)))`.
-- `project-info.md`, `CMakeLists.txt` — `juceVersion` 8.0.17, the `juce-plugin-window-size-hook.patch` row, the `jam_data_structures` description.
-
-### Alignment Check
-- [x] BLESSED principles followed
-- [x] NAMES.md adhered
-- [x] MANIFESTO.md principles applied
-
-### Problems Solved
-- ggwp did not compile against the pointer-returning document API.
-
-### State for Continuation
-- None — sprint fully closed, nothing open.
 
 ### Debts Paid
 - None

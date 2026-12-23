@@ -71,26 +71,10 @@ static jam::HashMap<jam::String, const Element*> getCellGroups (const Element& r
     jam::HashMap<jam::String, const Element*> cellGroups;
 
     for (auto* child : root)
-        if (child->contains (Id::id))
-        {
-            const auto codepoints (jam::OpenTypeDocument::getCodepoints (*child->get<jam::String> (Id::id)));
-
-            if (not codepoints.isEmpty())
-                cellGroups.try_emplace (jam::OpenTypeDocument::getGlyphId (codepoints), child);
-        }
+        if (jam::OpenTypeDocument::isGlyphGroup (*child))
+            cellGroups.try_emplace (jam::OpenTypeDocument::getGlyphId (jam::OpenTypeDocument::getCodepoints (*child->get<jam::String> (Id::id))), child);
 
     return cellGroups;
-}
-
-static const Element* getCellGroup (const jam::HashMap<jam::String, const Element*>& cellGroups, const jam::String& groupId)
-{
-    if (const auto found { cellGroups.find (groupId) }; found != cellGroups.end())
-    {
-        const auto& [groupKey, groupElement] { *found };
-        return groupElement;
-    }
-
-    return nullptr;
 }
 
 static std::array<int, tripleCodepointCount> getGlyphRowCounts (const jam::ConfigDocument& manifest)
@@ -246,13 +230,11 @@ static jam::String getDocumentSvg (const Element* backgroundRect, float canvasWi
 
 static jam::String getPassthroughSvg (const Element& root, const Element* backgroundRect)
 {
-    const auto glyphGroups { jam::OpenTypeDocument::getGlyphGroups (root) };
-
     jam::String passthroughSvg;
 
     for (auto* child : root)
         if (child != backgroundRect)
-            if (not glyphGroups.contains (child))
+            if (not jam::OpenTypeDocument::isGlyphGroup (*child))
                 if (not child->hasProperty (Id::id, Id::guides))
                     passthroughSvg += jam::Xml::getText (*child, 1);
 
@@ -282,7 +264,7 @@ static jam::Array<jam::Rectangle<float>> getCellLayout (const jam::ConfigDocumen
         const auto glyphText { getGlyphText (manifest, *row) };
         const auto codepointCount { glyphText.length() };
         const auto slot { codepointCount - singleCodepointCount };
-        const auto* oldGroup { getCellGroup (cellGroups, getGroupId (glyphText)) };
+        const auto* oldGroup { cellGroups.get (getGroupId (glyphText)) };
         const auto* oldRect { oldGroup != nullptr ? &getCellRect (*oldGroup) : nullptr };
         const auto cellBounds { getCellBounds (codepointCount, placedCellCounts.at (slot), rowOffsets.at (slot),
                                                previousRight.at (slot), getCellWidth (oldRect, codepointCount, cellWidth)) };
@@ -307,7 +289,7 @@ static jam::String getCellsSvg (const jam::ConfigDocument& manifest, const jam::
     {
         const auto groupId { getGroupId (getGlyphText (manifest, *row)) };
 
-        cellsSvg += getCellSvg (getCellGroup (cellGroups, groupId), groupId, layout.at (index), cellColour, glyphColour);
+        cellsSvg += getCellSvg (cellGroups.get (groupId), groupId, layout.at (index), cellColour, glyphColour);
         ++index;
     }
 
@@ -339,7 +321,7 @@ jam::String getSheetSvg (const jam::ConfigDocument& manifest, const jam::Documen
     const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto glyphRowCounts { getGlyphRowCounts (manifest) };
     const auto cellGroups (getCellGroups (sheetRoot));
-    const auto layout { getCellLayout (manifest, glyphRowCounts, cellGroups, cellWidth) };
+    const auto layout (getCellLayout (manifest, glyphRowCounts, cellGroups, cellWidth));
     auto canvasWidth { static_cast<float> (sheetMarginLeft) };
 
     for (const auto& cellBounds : layout)

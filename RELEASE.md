@@ -1,4 +1,4 @@
-# ggwp v1.0
+# ggwp v0.0.1
 
 GlyphSheet Generation Workflow Protocol
 
@@ -9,7 +9,7 @@ GlyphSheet Generation Workflow Protocol
 - A weight table may carry its own ascender, descender and lineGap rows, which replace the metrics for that weight.
 - The post fixed pitch flag derives from the whole-cell advances of the glyphs.
 - Cell widths are fractional, written to three decimal places.
-- The colour table holds every colour of the sheet, and the guides table places the cell guides.
+- The colour table holds every colour of the sheet, and the guides table places the reference lines.
 - The help is rendered with jam::TerminalPage.
 - The release conforms to cast and scout: a signed macOS pkg and Windows x64 and arm64 installers.
 
@@ -23,6 +23,6 @@ GlyphSheet Generation Workflow Protocol
 
 ## Installation
 
-macOS: open the .pkg. It installs `ggwp` on your PATH.
+macOS: open the .pkg. It installs `ggwp` in `/opt/ggwp` and makes a link at `~/.local/bin/ggwp`. Your PATH must include `~/.local/bin`.
 
 Windows: run the installer. It installs `ggwp.exe` and adds its folder to your user PATH.

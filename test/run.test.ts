@@ -5,6 +5,9 @@ import { cliCases, maskText, type CliCase } from "./cases.ts";
 import {
     applyToTempDirectory,
     getFileSnapshot,
+    getGuideLead,
+    getGuideSource,
+    getGuideText,
     ggwpBinary,
     referenceBinary,
     runCli,
@@ -95,7 +98,21 @@ describe("ggwp conformance", () =>
             if (cliCase.output !== undefined)
                 expect(reference.files.has(cliCase.output)).toBe(true);
 
-            expect(candidate.processes).toEqual(reference.processes);
+            if (cliCase.isGuide === true)
+            {
+                const [candidateProcess] = candidate.processes;
+                const [referenceProcess] = reference.processes;
+
+                expect(getGuideLead(candidateProcess.stdout)).toBe(getGuideLead(referenceProcess.stdout));
+                expect(getGuideText(candidateProcess.stdout)).toBe(getGuideSource());
+                expect(candidateProcess.stderr).toBe(referenceProcess.stderr);
+                expect(candidateProcess.code).toBe(referenceProcess.code);
+            }
+            else
+            {
+                expect(candidate.processes).toEqual(reference.processes);
+            }
+
             expect([...candidate.files.keys()]).toEqual([...reference.files.keys()]);
             expect(getDifferences(candidate.files, reference.files)).toEqual([]);
         }, testTimeoutMs);
