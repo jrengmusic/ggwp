@@ -6,28 +6,28 @@
 
 using Element = jam::Document::Element;
 
+static constexpr int singleCodepointCount { 1 };
+static constexpr int tripleCodepointCount { 3 };
 static constexpr int sheetColumns { 10 };
 static constexpr int sheetMarginTop { 70 };
 static constexpr int sheetMarginLeft { 40 };
-static constexpr int sheetMarginRight { 40 };
 static constexpr int sheetCellHeight { 243 };
 static constexpr int sheetGutter { 10 };
 static constexpr int rowStep { sheetCellHeight + sheetGutter };
-static constexpr int singleGlyphSlot { 0 };
-static constexpr int doubleGlyphSlot { 1 };
-static constexpr int tripleGlyphSlot { 2 };
-
-const jam::String svgNamespace { "http://www.w3.org/2000/svg" };
 
 static const jam::String groupIndent { jam::Xml::getIndent (1) };
-const jam::String childIndent { jam::Xml::getIndent (2) };
 
-static jam::String getGroupId (const jam::String& text)
+jam::String getGroupId (const jam::String& text)
 {
     jam::Document::Numbers codepoints;
+    std::string_view remaining { text };
 
-    for (juce::CharPointer_UTF8 pointer { text.c_str() }; not pointer.isEmpty();)
-        codepoints.add (static_cast<double> (pointer.getAndAdvance()));
+    while (not remaining.empty())
+    {
+        const auto [codepoint, numBytes] { jam::Codec::Utf8::getDecoded (remaining) };
+        codepoints.add (static_cast<double> (codepoint));
+        remaining.remove_prefix (numBytes);
+    }
 
     return jam::OpenTypeDocument::getGlyphId (codepoints);
 }
@@ -47,14 +47,16 @@ double getLigatureCellWidth (int codepointCount, double cellWidth)
     return cellWidth * codepointCount + sheetGutter * (codepointCount - 1);
 }
 
-void writeSheetFile (const juce::File& sheetFile, std::string_view sheetText)
+void writeSheetFile (const jam::File& sheetFile, std::string_view sheetText)
 {
     if (not sheetFile.getParentDirectory().createDirectory().wasOk())
-        juce::ConsoleApplication::fail ((text::Diagnostics::failSheetsDirectory + Id::diagnosticSeparator
-                                         + jam::String { sheetFile.getParentDirectory().getFullPathName() }).toJuceString());
+        jam::ConsoleApplication::fail (text::Diagnostics::failSheetsDirectory + Id::diagnosticSeparator.toString()
+                                       + sheetFile.getParentDirectory().getFullPathName());
 
-    if (not sheetFile.replaceWithText (jam::String { sheetText }.toJuceString()))
-        juce::ConsoleApplication::fail ((text::Diagnostics::failSheetWrite + Id::diagnosticSeparator + jam::String { sheetFile.getFullPathName() }).toJuceString());
+    if (not sheetFile.replaceWithText (sheetText, Chars::carriageReturnNewline).wasOk())
+        jam::ConsoleApplication::fail (text::Diagnostics::failSheetWrite + Id::diagnosticSeparator.toString() + sheetFile.getFullPathName());
+
+    printf ("%s%s\n", text::Commands::wroteFile, sheetFile.getFullPathName().c_str());
 }
 
 static int getCanvasHeight (int totalRows)
@@ -64,19 +66,29 @@ static int getCanvasHeight (int totalRows)
     return sheetMarginTop + totalRows * rowStep - sheetGutter + sheetMarginBottom;
 }
 
-static const Element* getCellGroup (const Element& root, std::string_view groupId)
+static jam::HashMap<jam::String, const Element*> getCellGroups (const Element& root)
 {
-    const auto targetCodepoints { jam::OpenTypeDocument::getCodepoints (groupId) };
+    jam::HashMap<jam::String, const Element*> cellGroups;
 
     for (auto* child : root)
         if (child->contains (Id::id))
         {
-            const auto childCodepoints { jam::OpenTypeDocument::getCodepoints (*child->get<jam::String> (Id::id)) };
+            const auto codepoints (jam::OpenTypeDocument::getCodepoints (*child->get<jam::String> (Id::id)));
 
-            if (std::equal (childCodepoints.begin(), childCodepoints.end(),
-                            targetCodepoints.begin(), targetCodepoints.end()))
-                return child;
+            if (not codepoints.isEmpty())
+                cellGroups.try_emplace (jam::OpenTypeDocument::getGlyphId (codepoints), child);
         }
+
+    return cellGroups;
+}
+
+static const Element* getCellGroup (const jam::HashMap<jam::String, const Element*>& cellGroups, const jam::String& groupId)
+{
+    if (const auto found { cellGroups.find (groupId) }; found != cellGroups.end())
+    {
+        const auto& [groupKey, groupElement] { *found };
+        return groupElement;
+    }
 
     return nullptr;
 }
@@ -93,19 +105,19 @@ static std::array<int, tripleCodepointCount> getGlyphRowCounts (const jam::Confi
 
         if (isSupportedCodepointCount)
         {
-            const auto singleCodepoint { juce::CharPointer_UTF8 { text.c_str() }.getAndAdvance() };
+            const auto [singleCodepoint, numBytes] { jam::Codec::Utf8::getDecoded (text) };
             const auto isReservedCodepoint { codepointCount == singleCodepointCount
                                              and (static_cast<int> (singleCodepoint) == jam::OpenTypeDocument::notdefCodepoint
                                                   or static_cast<int> (singleCodepoint) == jam::OpenTypeDocument::spaceCodepoint) };
 
             if (isReservedCodepoint)
-                juce::ConsoleApplication::fail ((text::Diagnostics::failGlyphRowReserved + Id::diagnosticSeparator + text).toJuceString());
+                jam::ConsoleApplication::fail (text::Diagnostics::failGlyphRowReserved + Id::diagnosticSeparator.toString() + text);
 
             ++rowsByFamily.at (codepointCount - singleCodepointCount);
         }
         else
         {
-            juce::ConsoleApplication::fail ((text::Diagnostics::failGlyphRowUnsupported + Id::diagnosticSeparator + text).toJuceString());
+            jam::ConsoleApplication::fail (text::Diagnostics::failGlyphRowUnsupported + Id::diagnosticSeparator.toString() + text);
         }
     }
 
@@ -114,6 +126,10 @@ static std::array<int, tripleCodepointCount> getGlyphRowCounts (const jam::Confi
 
 static std::array<int, tripleCodepointCount> getRowOffsets (const std::array<int, tripleCodepointCount>& glyphRowCounts)
 {
+    static constexpr int singleGlyphSlot { 0 };
+    static constexpr int doubleGlyphSlot { 1 };
+    static constexpr int doubleCodepointCount { 2 };
+
     const auto charRows { getRowCount (glyphRowCounts.at (singleGlyphSlot), sheetColumns) };
     const auto doubleRows { getRowCount (glyphRowCounts.at (doubleGlyphSlot), getLigatureColumns (doubleCodepointCount)) };
 
@@ -122,6 +138,8 @@ static std::array<int, tripleCodepointCount> getRowOffsets (const std::array<int
 
 static int getTotalRowCount (const std::array<int, tripleCodepointCount>& glyphRowCounts)
 {
+    static constexpr int tripleGlyphSlot { 2 };
+
     return getRowOffsets (glyphRowCounts).at (tripleGlyphSlot)
          + getRowCount (glyphRowCounts.at (tripleGlyphSlot), getLigatureColumns (tripleCodepointCount));
 }
@@ -131,8 +149,8 @@ static const Element& getCellRect (const Element& group)
     auto* cell { group.getChildByID (Id::rect) };
 
     if (cell == nullptr)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failGlyphGroupRect + Id::diagnosticSeparator
-                                         + group.get<jam::String> (Id::id, {})).toJuceString());
+        jam::ConsoleApplication::fail (text::Diagnostics::failGlyphGroupRect + Id::diagnosticSeparator.toString()
+                                       + group.get<jam::String> (Id::id, {}));
 
     return *cell;
 }
@@ -144,7 +162,7 @@ static float getCellWidth (const Element* oldRect, int codepointCount, double ce
     return static_cast<float> (getLigatureCellWidth (codepointCount, cellWidth));
 }
 
-static juce::Rectangle<float> getCellBounds (int codepointCount, int placedCellCount, int firstRow, float previousRight, float width)
+static jam::Rectangle<float> getCellBounds (int codepointCount, int placedCellCount, int firstRow, float previousRight, float width)
 {
     const auto columns { getLigatureColumns (codepointCount) };
     const auto row { firstRow + placedCellCount / columns };
@@ -154,25 +172,27 @@ static juce::Rectangle<float> getCellBounds (int codepointCount, int placedCellC
     return { x, static_cast<float> (sheetMarginTop + row * rowStep), width, static_cast<float> (sheetCellHeight) };
 }
 
-static jam::String getCellSvg (const Element* oldGroup, std::string_view groupId, juce::Rectangle<float> cellBounds,
+static jam::String getCellSvg (const Element* oldGroup, std::string_view groupId, jam::Rectangle<float> cellBounds,
                                std::string_view cellColour, std::string_view glyphColour)
 {
-    juce::XmlElement cell { Id::rect.toString().toJuceString() };
-    cell.setAttribute (Id::x.toJuceIdentifier(), getCoordinateText (cellBounds.getX()).toJuceString());
-    cell.setAttribute (Id::y.toJuceIdentifier(), getCoordinateText (cellBounds.getY()).toJuceString());
-    cell.setAttribute (Id::width.toJuceIdentifier(), getCoordinateText (cellBounds.getWidth()).toJuceString());
-    cell.setAttribute (Id::height.toJuceIdentifier(), getCoordinateText (cellBounds.getHeight()).toJuceString());
-    cell.setAttribute (Id::style.toJuceIdentifier(), (jam::String { "fill:none;stroke:" } + cellColour + ";stroke-width:" + getCoordinateText (hairlineStrokeWidth)).toJuceString());
+    static constexpr int cellDepth { 2 };
+
+    jam::XmlDocument cell;
+    auto* cellElement { cell.getRoot() };
+    cellElement->id = Id::rect;
+    cellElement->add<jam::String> (Id::x, getCoordinateText (cellBounds.getX()));
+    cellElement->add<jam::String> (Id::y, getCoordinateText (cellBounds.getY()));
+    cellElement->add<jam::String> (Id::width, getCoordinateText (cellBounds.getWidth()));
+    cellElement->add<jam::String> (Id::height, getCoordinateText (cellBounds.getHeight()));
+    cellElement->add<jam::String> (Id::style, jam::String { "fill:none;stroke:" } + cellColour + ";stroke-width:" + getCoordinateText (hairlineStrokeWidth));
 
     jam::String cellSvg;
     cellSvg += groupIndent;
-    cellSvg += "<g id=\"";
-    cellSvg += groupId;
-    cellSvg += "\" fill=\"";
-    cellSvg += glyphColour;
-    cellSvg += "\">\n";
-    cellSvg += childIndent;
-    cellSvg += jam::Xml::getText (*jam::Xml::toDocument (cell).getRoot());
+    cellSvg += "<g";
+    jam::Xml::appendAttribute (cellSvg, Id::id, groupId);
+    jam::Xml::appendAttribute (cellSvg, Id::fill, glyphColour);
+    cellSvg += ">\n";
+    cellSvg += jam::Xml::getText (*cellElement, cellDepth);
 
     if (oldGroup != nullptr)
     {
@@ -196,32 +216,24 @@ static jam::String getDocumentSvg (const Element* backgroundRect, float canvasWi
                                    std::string_view guidesSvg, std::string_view cellsSvg,
                                    std::string_view passthroughSvg, std::string_view backgroundColour)
 {
+    static constexpr std::string_view svgNamespace { "http://www.w3.org/2000/svg" };
+
     jam::String sheetSvg;
-    sheetSvg += "<svg ";
-    sheetSvg += jam::Strings::getView (Id::xmlns.toString());
-    sheetSvg += "=\"";
-    sheetSvg += svgNamespace;
-    sheetSvg += "\" width=\"";
-    sheetSvg += getCoordinateText (canvasWidth);
-    sheetSvg += "\" height=\"";
-    sheetSvg += getCoordinateText (canvasHeight);
-    sheetSvg += "\">\n";
+    sheetSvg += "<svg";
+    jam::Xml::appendAttribute (sheetSvg, Id::xmlns, svgNamespace);
+    jam::Xml::appendAttribute (sheetSvg, Id::width, getCoordinateText (canvasWidth));
+    jam::Xml::appendAttribute (sheetSvg, Id::height, getCoordinateText (canvasHeight));
+    sheetSvg += ">\n";
 
-    if (backgroundRect != nullptr)
-    {
-        sheetSvg += getBackgroundRectSvg (*backgroundRect, canvasWidth, canvasHeight, backgroundColour);
-    }
-    else
-    {
-        const juce::XmlElement background { Id::rect.toString().toJuceString() };
-
-        sheetSvg += getBackgroundRectSvg (*jam::Xml::toDocument (background).getRoot(), canvasWidth, canvasHeight, backgroundColour);
-    }
+    jam::XmlDocument background;
+    background.getRoot()->id = Id::rect;
+    sheetSvg += getBackgroundRectSvg (backgroundRect != nullptr ? *backgroundRect : *background.getRoot(),
+                                      canvasWidth, canvasHeight, backgroundColour);
 
     sheetSvg += groupIndent;
-    sheetSvg += "<g id=\"";
-    sheetSvg += jam::Strings::getView (Id::guides.toString());
-    sheetSvg += "\">\n";
+    sheetSvg += "<g";
+    jam::Xml::appendAttribute (sheetSvg, Id::id, Id::guides);
+    sheetSvg += ">\n";
     sheetSvg += guidesSvg;
     sheetSvg += groupIndent;
     sheetSvg += "</g>\n";
@@ -255,22 +267,22 @@ std::unique_ptr<jam::XmlDocument> getSheetDocument (std::string_view sheetText, 
     if (auto sheet { jam::Xml::parse (sheetText) }; sheet != nullptr)
         return sheet;
 
-    juce::ConsoleApplication::fail ((text::Diagnostics::failSheetXml + Id::diagnosticSeparator + origin + Id::diagnosticSeparator + jam::String { jam::XmlDocument::isValid (sheetText).getErrorMessage() }).toJuceString());
+    jam::ConsoleApplication::fail (text::Diagnostics::failSheetXml + Id::diagnosticSeparator.toString() + origin + Id::diagnosticSeparator + jam::XmlDocument::isValid (sheetText).getErrorMessage());
 }
 
-static jam::Array<juce::Rectangle<float>> getCellLayout (const jam::ConfigDocument& manifest, const Element& sheetRoot, double cellWidth)
+static jam::Array<jam::Rectangle<float>> getCellLayout (const jam::ConfigDocument& manifest, const std::array<int, tripleCodepointCount>& glyphRowCounts, const jam::HashMap<jam::String, const Element*>& cellGroups, double cellWidth)
 {
-    const auto rowOffsets { getRowOffsets (getGlyphRowCounts (manifest)) };
+    const auto rowOffsets { getRowOffsets (glyphRowCounts) };
     std::array<int, tripleCodepointCount> placedCellCounts {};
     std::array<float, tripleCodepointCount> previousRight {};
-    jam::Array<juce::Rectangle<float>> layout;
+    jam::Array<jam::Rectangle<float>> layout;
 
     for (auto* row : manifest.getTableRows (Id::glyphs))
     {
         const auto glyphText { getGlyphText (manifest, *row) };
         const auto codepointCount { glyphText.length() };
         const auto slot { codepointCount - singleCodepointCount };
-        const auto* oldGroup { getCellGroup (sheetRoot, getGroupId (glyphText)) };
+        const auto* oldGroup { getCellGroup (cellGroups, getGroupId (glyphText)) };
         const auto* oldRect { oldGroup != nullptr ? &getCellRect (*oldGroup) : nullptr };
         const auto cellBounds { getCellBounds (codepointCount, placedCellCounts.at (slot), rowOffsets.at (slot),
                                                previousRight.at (slot), getCellWidth (oldRect, codepointCount, cellWidth)) };
@@ -283,8 +295,8 @@ static jam::Array<juce::Rectangle<float>> getCellLayout (const jam::ConfigDocume
     return layout;
 }
 
-static jam::String getCellsSvg (const jam::ConfigDocument& manifest, const Element& sheetRoot,
-                                const jam::Array<juce::Rectangle<float>>& layout)
+static jam::String getCellsSvg (const jam::ConfigDocument& manifest, const jam::HashMap<jam::String, const Element*>& cellGroups,
+                                const jam::Array<jam::Rectangle<float>>& layout)
 {
     const auto cellColour { getColourText (manifest, Id::cell) };
     const auto glyphColour { getColourText (manifest, Id::glyph) };
@@ -295,15 +307,15 @@ static jam::String getCellsSvg (const jam::ConfigDocument& manifest, const Eleme
     {
         const auto groupId { getGroupId (getGlyphText (manifest, *row)) };
 
-        cellsSvg += getCellSvg (getCellGroup (sheetRoot, groupId), groupId, layout.at (index), cellColour, glyphColour);
+        cellsSvg += getCellSvg (getCellGroup (cellGroups, groupId), groupId, layout.at (index), cellColour, glyphColour);
         ++index;
     }
 
     return cellsSvg;
 }
 
-static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const jam::Model& metrics,
-                                 const jam::Array<juce::Rectangle<float>>& layout)
+static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const jam::Properties& metrics,
+                                 const jam::Array<jam::Rectangle<float>>& layout)
 {
     const auto labelColour { getColourText (manifest, Id::label) };
     const auto advanceColour { jam::Svg::parseColour (getColourText (manifest, Id::advance)) };
@@ -319,22 +331,25 @@ static jam::String getGuidesSvg (const jam::ConfigDocument& manifest, const jam:
     return guidesSvg;
 }
 
-jam::String getSheetSvg (const jam::ConfigDocument& manifest, std::string_view sheetText)
+jam::String getSheetSvg (const jam::ConfigDocument& manifest, const jam::Document::Element& sheetRoot)
 {
-    const auto sheet { getSheetDocument (sheetText, {}) };
-    const auto metrics { manifest.getValueTree (Id::font).getChildWithName (jam::Identifier::toType (Id::metrics)) };
+    static constexpr int sheetMarginRight { 40 };
+
+    const auto metrics { manifest.getProperties (Id::font).getChildWithName (jam::Identifier::toType (Id::metrics)) };
     const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
-    const auto layout { getCellLayout (manifest, *sheet->getRoot(), cellWidth) };
+    const auto glyphRowCounts { getGlyphRowCounts (manifest) };
+    const auto cellGroups (getCellGroups (sheetRoot));
+    const auto layout { getCellLayout (manifest, glyphRowCounts, cellGroups, cellWidth) };
     auto canvasWidth { static_cast<float> (sheetMarginLeft) };
 
     for (const auto& cellBounds : layout)
-        canvasWidth = jam::Math::max (canvasWidth, cellBounds.getRight());
+        canvasWidth = std::max (canvasWidth, cellBounds.getRight());
 
     canvasWidth += static_cast<float> (sheetMarginRight);
-    const auto canvasHeight { static_cast<float> (getCanvasHeight (getTotalRowCount (getGlyphRowCounts (manifest)))) };
-    const auto* backgroundRect { getBackgroundRect (*sheet->getRoot()) };
+    const auto canvasHeight { static_cast<float> (getCanvasHeight (getTotalRowCount (glyphRowCounts))) };
+    const auto* backgroundRect { getBackgroundRect (sheetRoot) };
 
     return getDocumentSvg (backgroundRect, canvasWidth, canvasHeight, getGuidesSvg (manifest, metrics, layout),
-                           getCellsSvg (manifest, *sheet->getRoot(), layout), getPassthroughSvg (*sheet->getRoot(), backgroundRect),
+                           getCellsSvg (manifest, cellGroups, layout), getPassthroughSvg (sheetRoot, backgroundRect),
                            getColourText (manifest, Id::background));
 }

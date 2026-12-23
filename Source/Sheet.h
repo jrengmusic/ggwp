@@ -1,83 +1,89 @@
-#pragma once
-#include <JuceHeader.h>
-
 /**
  * @file Sheet.h
- * @brief Builds a weight's glyph sheet text, reconciled against a font
- *        family manifest's glyphs table, and writes it to disk.
+ * @brief The glyph sheet: one Svg file that holds all drawings of a weight, one cell for each glyph.
+ *
+ * The manifest owns the list of glyphs and the metrics. The sheet owns only the
+ * artwork and the width of each cell. Everything else on a sheet comes from the
+ * manifest again in each run.
  */
 
-/**
- * @brief Returns the complete text of a glyph sheet, reconciled against a
- *        manifest's glyphs table.
- *
- * @p sheetText is the existing sheet's text, or empty when no sheet exists
- * yet. The manifest's \c \#\# glyphs table decides which cells exist in the
- * returned sheet: a cell present in both the table and the existing sheet
- * keeps its own width and its artwork, shifted to follow the cell; a cell
- * absent from the table is not emitted, and its artwork goes with it. A cell
- * new to the sheet takes the width of its codepoint count in plain cells. The
- * cells repack in table order, in rows grouped by codepoint count, and the
- * canvas resizes to fit them. Top-level elements that are neither a glyph
- * group nor the guides layer pass through, and the existing background rect
- * is resized to the canvas. The command fails on a table row that holds a
- * reserved codepoint or more than three codepoints. The parsed existing sheet
- * is read and never modified.
- *
- * @param manifest  The font family manifest, read for its glyphs, guides, colour and metrics tables.
- * @param sheetText The existing sheet's text, or empty when none exists.
- * @return The complete text of the reconciled glyph sheet.
- */
-jam::String getSheetSvg (const jam::ConfigDocument& manifest, std::string_view sheetText);
+#pragma once
+#include <jam.h>
 
 /**
- * @brief Parses a glyph sheet's Svg text, failing fast on invalid XML.
+ * @brief Returns the text of a sheet that agrees with the manifest and keeps the artwork.
  *
- * Empty @p sheetText returns a new empty jam::XmlDocument (no sheet exists yet)
- * and is not treated as invalid. A non-empty @p sheetText returns the document
- * that jam::Xml::parse gives. Invalid text fails the console application with
- * text::Diagnostics::failSheetXml, @p origin, and the jam::XmlDocument::isValid
- * message, joined by Id::diagnosticSeparator.
+ * The layout is made new in each run and is not edited in place. Thus the same
+ * manifest and the same artwork always give the same text.
  *
- * @param sheetText The glyph sheet's Svg source text, or empty when none exists.
- * @param origin    Identifies the sheet's source (e.g. file path) in the failure message.
- * @return The parsed Document.
+ * - The glyphs table selects the cells. A glyph that leaves the table loses its
+ *   cell and its artwork.
+ * - A cell keeps its width, because the width gives the advance of the glyph and
+ *   the artist can change it.
+ * - The rows are separate for one, two and three characters, because the cells of
+ *   one row must have the same number of characters to align.
+ * - An element at the top level that ggwp did not make stays on the sheet. It can
+ *   be a note of the artist.
+ *
+ * These conditions stop the command:
+ * - A row of the glyphs table holds the space or the notdef. The build makes both.
+ * - A row holds more than three characters. The sheet has no row for them.
+ *
+ * @param manifest   The manifest of the family.
+ * @param sheetRoot  The root element of the old sheet. It has no child when no sheet exists.
+ * @return The complete Svg text of the sheet.
+ */
+jam::String getSheetSvg (const jam::ConfigDocument& manifest, const jam::Document::Element& sheetRoot);
+
+/**
+ * @brief Parses a sheet and stops the command when the text is not valid XML.
+ *
+ * An empty text gives an empty document and is no failure, because the first run
+ * for a weight has no sheet. Any other text that does not parse must stop here. If
+ * it did not, the command would replace the drawings of the artist with an empty
+ * sheet.
+ *
+ * @param sheetText  The text of the sheet file.
+ * @param origin     The name of the text in the failure message.
+ * @return The parsed sheet.
  */
 std::unique_ptr<jam::XmlDocument> getSheetDocument (std::string_view sheetText, std::string_view origin);
 
-/** @brief The codepoint count of a single glyph's cell. */
-static constexpr int singleCodepointCount { 1 };
-
-/** @brief The codepoint count of a two-character ligature's cell. */
-static constexpr int doubleCodepointCount { 2 };
-
-/** @brief The codepoint count of a three-character ligature's cell, the largest the sheet lays out. */
-static constexpr int tripleCodepointCount { 3 };
+/**
+ * @brief Returns the group id that joins a cell of the sheet to a row of the glyphs table.
+ *
+ * The id holds the codepoints as hexadecimal digits. A quotation mark or a
+ * space is not valid in an XML id, and an Svg editor can change it.
+ *
+ * @param text  The characters of the glyph.
+ * @return The id of the glyph group.
+ */
+jam::String getGroupId (const jam::String& text);
 
 /**
- * @brief Returns the width of a ligature's cell, in glyph-sheet units.
+ * @brief Returns the width of a new ligature cell.
  *
- * The cell spans one plain cell for each codepoint, plus one gutter between
- * each pair of neighbouring plain cells.
+ * The cell covers the plain cells of its characters and the space between them.
+ * Thus the cells of a ligature row align with the cells of the plain rows above
+ * it.
  *
- * @param codepointCount The number of codepoints in the ligature.
- * @param cellWidth      The width of one plain cell, from the manifest metrics.
- * @return The ligature cell's width.
+ * @param codepointCount  The number of characters of the ligature.
+ * @param cellWidth       The width of one plain cell, from the manifest.
+ * @return The width of the cell, in sheet units.
  */
 double getLigatureCellWidth (int codepointCount, double cellWidth);
 
 /**
- * @brief Writes a glyph sheet's text to its file, creating missing parent directories.
+ * @brief Replaces a sheet file and tells the user its path.
  *
- * The command fails when the directory cannot be created or the file cannot be replaced.
+ * The file is replaced in one step, so a failure never leaves half of a sheet on
+ * disk. The line ending is always CRLF. Thus a sheet has the same bytes on each
+ * platform.
  *
- * @param sheetFile The file that receives the sheet text.
- * @param sheetText The complete sheet text.
+ * The command creates the folder, because the manifest can name a folder that the
+ * user did not make.
+ *
+ * @param sheetFile  The sheet file.
+ * @param sheetText  The complete Svg text.
  */
-void writeSheetFile (const juce::File& sheetFile, std::string_view sheetText);
-
-/** @brief The Svg namespace written onto every generated sheet root. */
-extern const jam::String svgNamespace;
-
-/** @brief The indent of an element nested two levels deep in a generated sheet, shared by cell and guide markup. */
-extern const jam::String childIndent;
+void writeSheetFile (const jam::File& sheetFile, std::string_view sheetText);

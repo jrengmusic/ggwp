@@ -1,39 +1,41 @@
-#pragma once
-#include <JuceHeader.h>
-
 /**
  * @file Artwork.h
- * @brief Writes a single glyph's artwork element back out as Svg markup,
- *        shifting its coordinates when the glyph moved during repack.
+ * @brief Moves the drawings of a glyph together with its cell.
+ *
+ * A change of the glyphs table moves the cells of a sheet. The artist drew each
+ * glyph at the old position, so the artwork must follow its cell without any
+ * other change.
  */
 
+#pragma once
+#include <jam.h>
+
 /**
- * @brief Serialises @p artwork as Svg markup, shifted by (deltaX, deltaY).
+ * @brief Returns the text of one artwork element at the new position of its cell.
  *
- * Zero in both @p deltaX and @p deltaY writes @p artwork unchanged via
- * jam::Xml::getText(). Otherwise, the element's tag selects an entry of the
- * shifted-attribute table: path translates its \c d data, rect shifts
- * \c x and \c y, ellipse and circle shift \c cx and \c cy, and line shifts both
- * end points. The element is written with those attributes overridden. A tag
- * absent from the table fails the console application, naming @p groupId and
- * the tag in the message.
+ * An element that does not move keeps its source text. Thus a second run on an
+ * unchanged manifest changes no artwork.
  *
- * @param artwork The artwork element to serialise.
- * @param deltaX  Horizontal shift in glyph-sheet units.
- * @param deltaY  Vertical shift in glyph-sheet units.
- * @param groupId The glyph group's id, named in the failure message when
- *                @p artwork's tag is absent from the table.
- * @return The artwork element's Svg markup, coordinates shifted by the delta.
+ * Each tag has its own coordinate attributes. A tag with no known rule stops the
+ * command, because artwork at the old position would land in the cell of another
+ * glyph.
+ *
+ * @param artwork  The element that the artist drew.
+ * @param deltaX   The horizontal move of the cell, in sheet units.
+ * @param deltaY   The vertical move of the cell, in sheet units.
+ * @param groupId  The id of the glyph group. The failure text names it, so the user can find the element.
+ * @return The Svg text of the element.
  */
 jam::String getArtworkSvg (const jam::Document::Element& artwork, float deltaX, float deltaY, std::string_view groupId);
 
 /**
- * @brief Formats a sheet coordinate as the shortest text that holds three decimal places.
+ * @brief Returns the one text form of a sheet coordinate.
  *
- * Trailing zeros and a trailing decimal point are trimmed, so a whole value
- * writes without a fraction.
+ * All coordinates of a sheet use this form, so equal positions give equal text
+ * and a new run gives no false difference in a version control system. Three
+ * decimal places are finer than one font unit.
  *
- * @param coordinate The coordinate, in glyph-sheet units.
+ * @param coordinate  The coordinate, in sheet units.
  * @return The coordinate text.
  */
 jam::String getCoordinateText (float coordinate);

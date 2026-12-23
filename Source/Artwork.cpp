@@ -12,44 +12,46 @@ jam::String getCoordinateText (float coordinate)
 
 static const auto& getShiftedAttributes()
 {
-    static const auto shiftedAttributes { [] {
-        jam::HashMap<jam::Identifier, std::vector<std::pair<jam::Identifier, jam::Identifier>>> coordinateKeys;
+    static const auto shiftedAttributes (
+        []
+        {
+            using CoordinatePairs = jam::Array<std::pair<jam::Identifier, jam::Identifier>>;
+            jam::HashMap<jam::Identifier, CoordinatePairs> coordinateKeys;
 
-        coordinateKeys.insert ({ Id::rect, { { Id::x, Id::y } } });
-        coordinateKeys.insert ({ Id::ellipse, { { Id::cx, Id::cy } } });
-        coordinateKeys.insert ({ Id::circle, { { Id::cx, Id::cy } } });
-        coordinateKeys.insert ({ Id::line, { { Id::x1, Id::y1 }, { Id::x2, Id::y2 } } });
+            coordinateKeys.try_emplace (Id::rect, CoordinatePairs { std::pair { Id::x, Id::y } });
+            coordinateKeys.try_emplace (Id::ellipse, CoordinatePairs { std::pair { Id::cx, Id::cy } });
+            coordinateKeys.try_emplace (Id::circle, CoordinatePairs { std::pair { Id::cx, Id::cy } });
+            coordinateKeys.try_emplace (Id::line, CoordinatePairs { std::pair { Id::x1, Id::y1 }, std::pair { Id::x2, Id::y2 } });
 
-        jam::Function::Map<jam::Identifier, sizeof (decltype (coordinateKeys)::mapped_type), jam::HashMap<jam::Identifier, jam::String> (const Element&, float, float)> shiftedAttributes;
+            jam::Function::Map<jam::Identifier, sizeof (CoordinatePairs), jam::HashMap<jam::Identifier, jam::String> (const Element&, float, float)> shiftedAttributes;
 
-        shiftedAttributes.add (Id::path,
-            [] (const jam::Identifier&, const Element& element, float moveX, float moveY)
-            {
-                auto path { jam::Svg::getElementPath (element) };
-                path.applyTransform (juce::AffineTransform::translation (moveX, moveY));
-
-                jam::HashMap<jam::Identifier, jam::String> shifted;
-                shifted.insert ({ Id::d, jam::Svg::Format::pathToString (path) });
-                return shifted;
-            });
-
-        for (const auto& [tag, keyPairs] : coordinateKeys)
-            shiftedAttributes.add (tag,
-                [coordinatePairs = keyPairs] (const jam::Identifier&, const Element& element, float moveX, float moveY)
+            shiftedAttributes.add (Id::path,
+                [] (const jam::Identifier&, const Element& element, float moveX, float moveY)
                 {
+                    auto path { jam::Svg::getElementPath (element).transformedBy (jam::AffineTransform::translation (moveX, moveY)) };
+
                     jam::HashMap<jam::Identifier, jam::String> shifted;
-
-                    for (const auto& [xKey, yKey] : coordinatePairs)
-                    {
-                        shifted.insert ({ xKey, getCoordinateText (element.get<jam::String> (xKey, {}).getFloatValue() + moveX) });
-                        shifted.insert ({ yKey, getCoordinateText (element.get<jam::String> (yKey, {}).getFloatValue() + moveY) });
-                    }
-
+                    shifted.insert ({ Id::d, jam::Svg::Format::pathToString (path) });
                     return shifted;
                 });
 
-        return shiftedAttributes;
-    } () };
+            for (auto& [tag, keyPairs] : coordinateKeys)
+                shiftedAttributes.add (tag,
+                    [coordinatePairs = std::move (keyPairs)] (const jam::Identifier&, const Element& element, float moveX, float moveY)
+                    {
+                        jam::HashMap<jam::Identifier, jam::String> shifted;
+
+                        for (const auto& [xKey, yKey] : coordinatePairs)
+                        {
+                            shifted.insert ({ xKey, getCoordinateText (element.get<jam::String> (xKey, {}).getFloatValue() + moveX) });
+                            shifted.insert ({ yKey, getCoordinateText (element.get<jam::String> (yKey, {}).getFloatValue() + moveY) });
+                        }
+
+                        return shifted;
+                    });
+
+            return shiftedAttributes;
+        }());
 
     return shiftedAttributes;
 }
@@ -68,6 +70,6 @@ jam::String getArtworkSvg (const Element& artwork, float deltaX, float deltaY, s
             shiftedAttributes.get (artwork.id, artwork, deltaX, deltaY),
             artworkDepth);
 
-    juce::ConsoleApplication::fail ((text::Diagnostics::failArtworkShift + Id::diagnosticSeparator + groupId
-                                     + Id::diagnosticSeparator + jam::Strings::getView (artwork.id.toString())).toJuceString());
+    jam::ConsoleApplication::fail (text::Diagnostics::failArtworkShift + Id::diagnosticSeparator.toString() + groupId
+                                   + Id::diagnosticSeparator + artwork.id);
 }

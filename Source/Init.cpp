@@ -3,35 +3,32 @@
 #include "Manifest.h"
 #include "Sheet.h"
 
-static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }) };
-
-const juce::String& getInitOption()
+const jam::String& getInitOption()
 {
-    static const juce::String initOption { juce::String (Chars::doubleDash) + Id::init.toString().toJuceString() };
+    static const jam::String initOption { jam::String { Chars::doubleDash } + Id::init.toString() };
     return initOption;
 }
 
-static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const juce::File& manifestFile)
+static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const jam::File& manifestFile)
 {
     if (manifest.getTables (Id::glyphs).isEmpty())
     {
-        const auto weightSheetFile { [&manifest, &manifestFile] () -> juce::File
+        const auto weightSheetFile { [&manifest, &manifestFile] () -> jam::File
         {
-            for (auto weight : manifest.getValueTree (Id::font))
-                if (jam::PropertyConvert::toString (weight.getProperty (svg)).isNotEmpty())
-                {
-                    const auto candidateSheetFile { getWeightSheetFile (manifestFile, weight) };
+            for (auto weight : manifest.getProperties (Id::font))
+            {
+                const auto candidateSheetFile { getWeightSheetFile (manifestFile, weight) };
 
-                    if (candidateSheetFile.existsAsFile())
-                        return candidateSheetFile;
-                }
+                if (candidateSheetFile.existsAsFile())
+                    return candidateSheetFile;
+            }
 
             return {};
         } () };
 
         if (weightSheetFile.existsAsFile())
         {
-            const auto sheet { getSheetDocument (jam::String { weightSheetFile.loadFileAsString() }, jam::String { weightSheetFile.getFullPathName() }) };
+            const auto sheet { getSheetDocument (weightSheetFile.loadFileAsString(), weightSheetFile.getFullPathName()) };
 
             addGlyphs (manifest, sheet->getRoot());
         }
@@ -40,9 +37,9 @@ static void addMissingGlyphsTable (jam::ConfigDocument& manifest, const juce::Fi
     }
 }
 
-static void addMissingTables (jam::ConfigDocument& manifest, const juce::File& manifestFile)
+static void addMissingTables (jam::ConfigDocument& manifest, const jam::File& manifestFile)
 {
-    static const std::vector<jam::Identifier> defaultTables { Id::guides, Id::colour };
+    static const std::array defaultTables { Id::guides, Id::colour };
     const auto tableCount { manifest.getTables().size() };
 
     addMissingGlyphsTable (manifest, manifestFile);
@@ -52,37 +49,34 @@ static void addMissingTables (jam::ConfigDocument& manifest, const juce::File& m
             addDefaultTable (manifest, tableId);
 
     if (manifest.getTables().size() != tableCount)
-    {
         writeManifestFile (manifestFile, manifest);
-        std::cout << text::Commands::wroteFile << manifestFile.getFullPathName() << std::endl;
-    }
 }
 
-static void writeWeightSheets (const jam::ConfigDocument& manifest, const juce::File& manifestFile)
+static void writeWeightSheets (const jam::ConfigDocument& manifest, const jam::File& manifestFile)
 {
-    for (auto weight : manifest.getValueTree (Id::font))
+    static const auto svg { jam::Identifier::toType (jam::Identifier { Extensions::svg }) };
+
+    for (auto weight : manifest.getProperties (Id::font))
     {
         if (jam::PropertyConvert::toString (weight.getProperty (svg)).isNotEmpty())
         {
             const auto weightSheetFile { getWeightSheetFile (manifestFile, weight) };
-            const jam::String sheetText { weightSheetFile.loadFileAsString() };
+            const auto sheet { getSheetDocument (weightSheetFile.loadFileAsString(), {}) };
 
-            writeSheetFile (weightSheetFile, getSheetSvg (manifest, sheetText));
-            std::cout << text::Commands::wroteFile << weightSheetFile.getFullPathName() << std::endl;
+            writeSheetFile (weightSheetFile, getSheetSvg (manifest, *sheet->getRoot()));
         }
     }
 }
 
-void runInitCommand (const juce::ArgumentList& args)
+void runInitCommand (const jam::ArgumentList& args)
 {
     args.failIfOptionIsMissing (getInitOption());
 
     const auto familyName { args.getValueForOption (getInitOption()) };
-    const auto manifestFile { juce::File::getCurrentWorkingDirectory().getChildFile (
-        getManifestFileName (jam::Strings::getView (familyName)).toJuceString()) };
+    const auto manifestFile { jam::File::getCurrentWorkingDirectory().getChildFile (getManifestFileName (familyName)) };
 
     auto manifest { manifestFile.existsAsFile() ? getValidatedManifest (manifestFile)
-                                                : getDefaultManifest (jam::Strings::getView (familyName), getPostScriptBase (jam::Strings::getView (familyName))) };
+                                                : getDefaultManifest (familyName, getPostScriptBase (familyName)) };
 
     addMissingTables (manifest, manifestFile);
 

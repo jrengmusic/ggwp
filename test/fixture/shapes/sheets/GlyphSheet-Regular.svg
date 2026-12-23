@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="333">
+  <rect width="720" height="333" fill="#141414" />
+  <g id="notes">
+    <text x="10" y="20" style="font-size:7px">Note &amp; &lt;mark&gt;</text>
+  </g>
+  <g id="_0041" fill="#E0E0E0">
+    <rect x="40" y="70" width="120" height="243" style="fill:none;stroke:#323232;stroke-width:0.5" />
+    <path d="M 60 246 L 100 101 L 140 246 Q 120 200 100 200 C 90 200 70 220 60 246 Z" />
+  </g>
+  <g id="_0042" fill="#E0E0E0">
+    <rect x="170" y="70" width="120.5" height="243" style="fill:none;stroke:#323232;stroke-width:0.5" />
+    <rect x="190.25" y="101" width="60" height="145" />
+  </g>
+  <g id="_0043" fill="#E0E0E0">
+    <rect x="300.5" y="70" width="110" height="243" style="fill:none;stroke:#323232;stroke-width:0.5" />
+    <ellipse cx="355.5" cy="173" rx="40" ry="72" />
+  </g>
+  <g id="_0044" fill="#E0E0E0">
+    <rect x="420.5" y="70" width="120" height="243" style="fill:none;stroke:#323232;stroke-width:0.5" />
+    <circle cx="480.5" cy="173" r="40.125" />
+  </g>
+  <g id="_0045" fill="#E0E0E0">
+    <rect x="550.5" y="70" width="120" height="243" style="fill:none;stroke:#323232;stroke-width:0.5" />
+    <line x1="570.5" y1="101" x2="650.5" y2="246" stroke="#E0E0E0" />
+  </g>
+</svg>

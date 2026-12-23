@@ -1,147 +1,158 @@
-#pragma once
-#include <JuceHeader.h>
-
 /**
  * @file Manifest.h
- * @brief Builds, reads, validates and writes a font family's manifest document --
- *        the markdown tables that declare metrics, font metadata, glyphs, guides,
- *        colours and each weight's own table.
+ * @brief The manifest: one markdown file that holds all the data of a font family except the drawings.
+ *
+ * The commands read the manifest through these functions only. Thus each failure
+ * of a manifest names the table or the file at the place where the user can
+ * correct it.
  */
 
-/**
- * @brief Resolves a weight's glyph sheet file from its manifest-relative path.
- *
- * @param manifestFile The manifest file; its parent directory is the one
- *                     path rule this function applies.
- * @param weight       The weight's ValueTree, holding its property keyed by
- *                     jam::Format::toType (juce::Identifier { Extensions::svg }).
- * @return The manifest's parent directory joined with the weight's svg path.
- */
-juce::File getWeightSheetFile (const juce::File& manifestFile, const jam::Model& weight);
+#pragma once
+#include <jam.h>
 
 /**
- * @brief Derives the manifest file name from a font family name.
+ * @brief Returns the sheet file of a weight.
  *
- * @param familyName The font family name.
- * @return The family name, lowercased with spaces replaced by hyphens, and a ".md" extension.
+ * The path in the manifest is relative to the manifest and not to the current
+ * folder. Thus a family can move to another folder as one unit.
+ *
+ * @param manifestFile  The manifest file.
+ * @param weight        The table of the weight.
+ * @return The sheet file. It can be absent.
+ */
+jam::File getWeightSheetFile (const jam::File& manifestFile, const jam::Properties& weight);
+
+/**
+ * @brief Returns the file name that the init command uses for a family.
+ *
+ * The name has no space and no upper-case letter, so it needs no quotes on a
+ * command line and is the same on file systems that ignore case.
+ *
+ * @param familyName  The name of the family.
+ * @return The file name of the manifest.
  */
 jam::String getManifestFileName (std::string_view familyName);
 
 /**
- * @brief Derives the PostScript name base from a font family name.
+ * @brief Returns the first part of the PostScript name of each weight.
  *
- * @param familyName The font family name.
- * @return The family name with all spaces removed.
+ * A PostScript name must not contain a space, and a family name can.
+ *
+ * @param familyName  The name of the family.
+ * @return The family name without its spaces.
  */
 jam::String getPostScriptBase (std::string_view familyName);
 
 /**
- * @brief Builds the manifest of a new font family from the embedded default manifest.
+ * @brief Returns the manifest of a new family.
  *
- * jam::Format::replacePlaceholder writes @p familyName and @p postScriptBase into
- * files::ggwpManifest. Validation runs jam::ConfigValidator rules without the
- * metrics rule. The command fails on a validation error. Failure reports the
- * validation message and the file name.
+ * The defaults are a markdown file in the binary and not values in the code. Thus
+ * the first manifest of a user is also the example of a complete manifest. It
+ * passes the same validation as a file of the user.
  *
- * @param familyName     The family name written into the default manifest.
- * @param postScriptBase The PostScript name base written into the default manifest.
- * @return The parsed, valid manifest document.
+ * @param familyName      The name of the family.
+ * @param postScriptBase  The first part of the PostScript names.
+ * @return The manifest.
  */
 jam::ConfigDocument getDefaultManifest (std::string_view familyName, std::string_view postScriptBase);
 
 /**
- * @brief Adds a table, with its heading, to the manifest from the default manifest.
+ * @brief Adds one table of the default manifest to a manifest that does not have it.
  *
- * Gives a manifest that predates a table the rows that the default manifest holds
- * for it.
+ * An older manifest can be without a table that ggwp needs now. The user then
+ * gets the default rows and can edit them. The other tables do not change.
  *
- * @param manifest The manifest document that gains the table.
- * @param tableId  The identifier of the table to copy from the default manifest.
+ * @param manifest  The manifest that gets the table.
+ * @param tableId   The id of the table.
  */
 void addDefaultTable (jam::ConfigDocument& manifest, const jam::Identifier& tableId);
 
 /**
- * @brief Adds the glyphs heading and table to the manifest document.
+ * @brief Adds the glyphs table from the source that loses no artwork.
  *
- * One row is added for each glyph group of @p sheetRoot, in sheet order, when
- * @p sheetRoot is given. The default printable ASCII range, U+0021 through U+007E,
- * is added when @p sheetRoot is nullptr.
+ * The groups of an existing sheet become the rows, in the order of their ids. Without a
+ * sheet, the table gets the printable ASCII characters, which each text font
+ * needs.
  *
- * @param document  The manifest document to add the section to.
- * @param sheetRoot The root element of an existing glyph sheet, or
- *                  nullptr to build the default glyphs table.
+ * @param document   The manifest that gets the table.
+ * @param sheetRoot  The root element of a sheet of the family, or nullptr when no sheet exists.
  */
 void addGlyphs (jam::ConfigDocument& document, const jam::Document::Element* sheetRoot);
 
 /**
- * @brief Reads a table cell's raw text.
+ * @brief Returns the text of a cell and stops the command when the row has no such cell.
  *
- * The raw text is the cell's source text, so one reading works for parsed cells
- * and for cells added in memory. The command fails when the row has no cell in
- * the column, naming the table and the column.
+ * It returns the source text, because the inline markup of markdown would change
+ * a glyph such as `*` or `_`. A row that the user typed and a row that a command
+ * added read in the same way.
  *
- * @param document The manifest document the row belongs to.
- * @param row      The table row holding the cell.
- * @param columnId The identifier of the column to read.
- * @return The cell's raw text.
+ * @param document  The manifest that owns the row.
+ * @param row       The row.
+ * @param columnId  The id of the column.
+ * @return The text of the cell.
  */
 jam::String getCellText (const jam::ConfigDocument& document, const jam::Document::Element& row, const jam::Identifier& columnId);
 
 /**
- * @brief Reads a glyphs-table row's codepoints, stripped of their backtick
- *        enclosure.
+ * @brief Returns the characters of a row of the glyphs table.
  *
- * A cell holding a single backtick is stored bare, since a backtick cannot
- * enclose itself.
+ * The backticks of the cell protect the characters from markdown and are not a
+ * part of the glyph. The backtick itself has no enclosure, because a backtick
+ * cannot enclose a backtick.
  *
- * @param document The manifest document the row belongs to.
- * @param row      The glyphs-table row to read.
- * @return The row's glyph text, without its enclosing backticks.
+ * @param document  The manifest that owns the row.
+ * @param row       The row of the glyphs table.
+ * @return The characters of the glyph.
  */
 jam::String getGlyphText (const jam::ConfigDocument& document, const jam::Document::Element& row);
 
 /**
- * @brief Reads one colour from the manifest's colour table.
+ * @brief Returns a colour of the sheet and stops the command when the colour table does not have it.
  *
- * The command fails when the colour table has no row for @p key.
+ * A default colour in the code would be a second source, and the user would not
+ * see why an edit of the table has no effect.
  *
- * @param manifest The manifest document holding the colour table.
- * @param key      The colour row's key.
- * @return The row's colour text.
+ * @param manifest  The manifest.
+ * @param key       The key of the colour.
+ * @return The colour as Svg text.
  */
 jam::String getColourText (const jam::ConfigDocument& manifest, const jam::Identifier& key);
 
 /**
- * @brief Parses a manifest file and validates it.
+ * @brief Reads a manifest file and stops the command when the file is not valid.
  *
- * Validation runs jam::ConfigValidator rules without the metrics rule.
- * The command fails on a validation error. Failure reports the validation
- * message and the file's full path.
+ * Each command validates the complete manifest before its first write. Thus a
+ * mistake in one table cannot leave a family half updated.
  *
- * @param manifestFile The manifest file to read.
- * @return The parsed, valid manifest document.
+ * The validation leaves out the metrics rule of ConfigValidator. That rule rejects
+ * an `int` metric, and the metrics of a font are whole units.
+ *
+ * @param manifestFile  The manifest file.
+ * @return The manifest.
  */
-jam::ConfigDocument getValidatedManifest (const juce::File& manifestFile);
+jam::ConfigDocument getValidatedManifest (const jam::File& manifestFile);
 
 /**
- * @brief Serialises a manifest document to its markdown file.
+ * @brief Replaces the manifest file and tells the user its path.
  *
- * The command fails when the file cannot be replaced.
+ * The user edits this file also. Thus the text keeps the table format of
+ * markdown, and the file is replaced in one step. The line ending is always CRLF,
+ * the same as in a sheet.
  *
- * @param manifestFile The file that receives the manifest text.
- * @param document     The manifest document to serialise.
+ * @param manifestFile  The manifest file.
+ * @param document      The manifest.
  */
-void writeManifestFile (const juce::File& manifestFile, const jam::ConfigDocument& document);
+void writeManifestFile (const jam::File& manifestFile, const jam::ConfigDocument& document);
 
 /**
- * @brief Reads the \--weight option and checks it against the manifest's weight tables.
+ * @brief Returns the weight that the user selects and stops the command when the manifest does not have it.
  *
- * The command fails when the option is missing, or when the manifest declares no
- * weight table of that name. The failure names the manifest file.
+ * There is no default weight. A command that selects one would write the file of
+ * a weight that the user did not name.
  *
- * @param args         The parsed command line arguments; must carry \--weight.
- * @param values       The manifest's font value tree, holding one child for each weight table.
- * @param manifestFile The manifest file; named in the failure message.
- * @return The identifier of the selected weight.
+ * @param args          The command line.
+ * @param values        The tables of the manifest.
+ * @param manifestFile  The manifest file. Only the failure text needs it.
+ * @return The id of the weight table.
  */
-jam::Identifier getValidatedWeight (const juce::ArgumentList& args, const jam::Model& values, const juce::File& manifestFile);
+jam::Identifier getValidatedWeight (const jam::ArgumentList& args, const jam::Properties& values, const jam::File& manifestFile);

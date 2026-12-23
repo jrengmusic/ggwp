@@ -2,13 +2,12 @@
 #include "generated/Generated.h"
 #include "Manifest.h"
 #include "Artwork.h"
-#include "Sheet.h"
 
 using Element = jam::Document::Element;
 
-static jam::String getLineSvg (float fromX, float fromY, float toX, float toY, const juce::Colour& colour)
+static jam::String getLineSvg (float fromX, float fromY, float toX, float toY, jam::Colour colour)
 {
-    juce::Path line;
+    jam::Path line;
     line.startNewSubPath (fromX, fromY);
     line.lineTo (toX, toY);
 
@@ -16,22 +15,25 @@ static jam::String getLineSvg (float fromX, float fromY, float toX, float toY, c
 }
 
 static jam::String getLabelSvg (std::string_view labelColour, const jam::String& glyphText,
-                                juce::Rectangle<float> cellBounds)
+                                jam::Rectangle<float> cellBounds)
 {
     static constexpr int labelXOffset { 2 };
     static constexpr int labelYOffset { 8 };
+    static constexpr int labelDepth { 2 };
     static constexpr std::string_view labelFontSize { "7px" };
 
-    juce::XmlElement label { Id::text.toString().toJuceString() };
-    label.setAttribute (Id::x.toJuceIdentifier(), getCoordinateText (cellBounds.getX() + labelXOffset).toJuceString());
-    label.setAttribute (Id::y.toJuceIdentifier(), getCoordinateText (cellBounds.getY() + labelYOffset).toJuceString());
-    label.setAttribute (Id::style.toJuceIdentifier(), (jam::String { "font-size:" } + labelFontSize + ";fill:" + labelColour).toJuceString());
-    label.addTextElement (glyphText.toJuceString());
+    jam::XmlDocument label;
+    auto* element { label.getRoot() };
+    element->id = Id::text;
+    element->add<jam::String> (Id::x, getCoordinateText (cellBounds.getX() + labelXOffset));
+    element->add<jam::String> (Id::y, getCoordinateText (cellBounds.getY() + labelYOffset));
+    element->add<jam::String> (Id::style, Id::fontSize.toString() + ":" + labelFontSize + ";" + Id::fill + ":" + labelColour);
+    element->add<jam::String> (Id::text, glyphText.trim());
 
-    return childIndent + jam::Xml::getText (*jam::Xml::toDocument (label).getRoot());
+    return jam::Xml::getText (*element, labelDepth);
 }
 
-static jam::String getGuideLinesSvg (const jam::ConfigDocument& manifest, juce::Rectangle<float> cellBounds)
+static jam::String getGuideLinesSvg (const jam::ConfigDocument& manifest, jam::Rectangle<float> cellBounds)
 {
     jam::String guideLinesSvg;
 
@@ -46,8 +48,8 @@ static jam::String getGuideLinesSvg (const jam::ConfigDocument& manifest, juce::
     return guideLinesSvg;
 }
 
-static jam::String getAdvanceLinesSvg (const jam::Model& metrics, const jam::String& glyphText,
-                                       juce::Rectangle<float> cellBounds, const juce::Colour& colour)
+static jam::String getAdvanceLinesSvg (const jam::Properties& metrics, const jam::String& glyphText,
+                                       jam::Rectangle<float> cellBounds, jam::Colour colour)
 {
     const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto plainAdvance { jam::OpenTypeDocument::getPlainAdvance (metrics) };
@@ -71,8 +73,8 @@ static jam::String getAdvanceLinesSvg (const jam::Model& metrics, const jam::Str
     return advanceLinesSvg;
 }
 
-jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const jam::Model& metrics, const jam::String& glyphText,
-                              juce::Rectangle<float> cellBounds, std::string_view labelColour, const juce::Colour& advanceColour)
+jam::String getCellGuidesSvg (const jam::ConfigDocument& manifest, const jam::Properties& metrics, const jam::String& glyphText,
+                              jam::Rectangle<float> cellBounds, std::string_view labelColour, jam::Colour advanceColour)
 {
     return getLabelSvg (labelColour, glyphText, cellBounds)
          + getGuideLinesSvg (manifest, cellBounds)
@@ -91,10 +93,12 @@ const Element* getBackgroundRect (const Element& root)
 jam::String getBackgroundRectSvg (const Element& backgroundRect, float canvasWidth, float canvasHeight,
                                   std::string_view backgroundColour)
 {
-    jam::HashMap<jam::Identifier, jam::String> canvasSize;
-    canvasSize.insert ({ Id::width, getCoordinateText (canvasWidth) });
-    canvasSize.insert ({ Id::height, getCoordinateText (canvasHeight) });
-    canvasSize.insert ({ Id::fill, jam::String { backgroundColour } });
+    static constexpr int backgroundRectDepth { 1 };
 
-    return jam::Xml::getText (backgroundRect, canvasSize, 1);
+    jam::HashMap<jam::Identifier, jam::String> attributes;
+    attributes.insert ({ Id::width, getCoordinateText (canvasWidth) });
+    attributes.insert ({ Id::height, getCoordinateText (canvasHeight) });
+    attributes.insert ({ Id::fill, jam::String { backgroundColour } });
+
+    return jam::Xml::getText (backgroundRect, attributes, backgroundRectDepth);
 }

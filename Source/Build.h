@@ -1,24 +1,29 @@
-#pragma once
-#include <JuceHeader.h>
-
 /**
  * @file Build.h
- * @brief Entry point for the \--build command line option -- writes a weight's
- *        font from a manifest and a glyph sheet, then validates the written font.
+ * @brief The build command: it makes a font from a manifest and a glyph sheet.
  */
 
-/** @brief Returns the command line option that selects the build command. */
-const juce::String& getBuildOption();
+#pragma once
+#include <jam.h>
+
+/** @brief Returns the option of the build command. The command table and the argument reader share it, so the text has one source. */
+const jam::String& getBuildOption();
 
 /**
- * @brief Handles the \--build command line option.
+ * @brief Writes the font of one weight, then proves that the font is correct.
  *
- * Reads the manifest named by \--build, the weight table named by \--weight and
- * that weight's glyph sheet, and writes the font file named by \--out, relative
- * to the current directory. The written bytes are then loaded back through
- * FreeType and checked against the document that produced them, so a font that
- * does not round-trip fails the command instead of reaching the caller.
+ * The proof loads the written bytes with FreeType, which shares no code with the
+ * writer. It compares each glyph with the document that made the font. Thus a
+ * defect of the writer stops the command and does not reach an application that
+ * installs the font.
  *
- * @param args  The parsed command line arguments; must carry \--build, \--weight and \--out.
+ * The font file is already on disk when the proof runs. After a failure the file
+ * stays there, so the user can examine it. The exit code tells a script not to
+ * use it.
+ *
+ * The output path is relative to the current folder and not to the manifest,
+ * because the user types it on the command line.
+ *
+ * @param args  The command line. It must hold the build, weight and out options.
  */
-void runBuildCommand (const juce::ArgumentList& args);
+void runBuildCommand (const jam::ArgumentList& args);

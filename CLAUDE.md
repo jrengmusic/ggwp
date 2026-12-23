@@ -3,16 +3,16 @@
 ## Identity
 
 - **Name:** ggwp — GlyphSheet Generation Workflow Protocol
-- **Type:** C++17 console app (`juce_add_console_app`), product name `ggwp`
-- **Version:** 0.0.1 (`CMakeLists.txt:48-52`)
-- **Stack:** C++17, JUCE 8.0.17 (exact match required, `CMakeLists.txt:118`), CMake ≥ 3.25
-- **Modules:** the `## user module` rows of `project-info.md` (13), and `jam_opentype`
+- **Type:** Headless command-line tool, with no JUCE. Product name `ggwp`
+- **Version:** 0.0.1 (`project-info.md`, `versionString`)
+- **Stack:** C++17, JAM, CMake ≥ 3.25, Ninja
+- **Modules:** the `## modules` rows of `project-info.md` (9). The help program also links the `## help modules` rows (5)
 - **Root:** `/Users/jreng/Documents/Poems/dev/ggwp`
-- **Sibling paths:** JUCE at `../../JUCE`; JAM at `../jam`
+- **Sibling path:** JAM at `../jam`
 
 ## Current State
 
-- **Last sprint:** Sprint 10 — Manifest Validation and Upper-Snake ValueTree Keys. Source: `carol/SPRINT-LOG.md`.
+- **Last sprint:** Sprint 13 — ggwp Free from JUCE. Source: `carol/SPRINT-LOG.md`.
 - **Active plan:** none.
 - **Active ODE:** none.
 - **Active debt:** none. `DEBT.md` does not exist in this project.
@@ -23,21 +23,21 @@ Include graph, verified from `Source/*.cpp` includes. Lower layers do not includ
 
 | Layer | Files | Role |
 |---|---|---|
-| 0 (leaves) | `Manifest.{h,cpp}`, `Artwork.{h,cpp}`, `Help.h` | Manifest document unit; artwork; help text |
-| 1 | `Guides.{h,cpp}` | Guide lines; uses Manifest |
-| 2 | `Sheet.{h,cpp}` | One-pass reconcile and SVG emitter; uses Manifest, Artwork, Guides |
-| 3 | `Init.{h,cpp}` | `--init` four-state dispatch; uses Manifest, Sheet |
-| 4 (entry) | `Main.cpp` | Option parsing; uses Help, Init, Manifest |
+| 0 (leaves) | `Manifest.{h,cpp}`, `Artwork.{h,cpp}` | Manifest document unit; artwork |
+| 1 | `Sheet.{h,cpp}`, `Guides.{h,cpp}` | One-pass reconcile and SVG output; guide lines. Sheet uses Guides. Both use Manifest and Artwork |
+| 2 | `Init.{h,cpp}`, `Extract.{h,cpp}` | `--init` four-state dispatch; `--extract` font to sheet. Both use Manifest and Sheet. Extract also uses Artwork |
+| 3 | `Build.{h,cpp}` | `--build` sheet to font, and the check of the written font; uses Manifest, Extract |
+| 4 (entry) | `Main.cpp` | Option parsing; uses Build, Extract, Init |
 
-- `Source/generated/ProjectInfo.h` — generated. Do not edit.
-- `Source/HELP.md` — help source text. Bundled through `juce_add_binary_data` (`CMakeLists.txt:162-172`).
+- `Source/generated/` — generated. Do not edit.
+- `Source/HELP.md` — help source text. The help program `help/HelpFrames.cpp` renders it at build time. `ggwp` embeds the frames.
+- `test/` — the Bun suite: `lanes.ts`, `cases.ts`, `run.test.ts`, `fixture/`. It compares the files, the streams and the exit code of two binaries. `GGWP_BINARY` is the candidate. `GGWP_REFERENCE_BINARY` is the reference.
 
 ## Key Docs
 
 | File | Purpose |
 |---|---|
 | `README.md` | User guide: the build chain |
-| `GLYPHSHEET.md` | Glyph sheet format |
 | `project-info.md` | Project manifest. Source for the generated `CMakeLists.txt` |
 | `cast/cmake.cast`, `cast/spell.md`, `cast/signing.md`, `cast/installer.cast` | CAST template and spell specs |
 | `RELEASE.md` | Generated release notes |
@@ -52,17 +52,16 @@ Project and active libraries only.
 |---|---|
 | ggwp | `docs/xml/index.xml` |
 | JAM | `../jam/docs/xml/index.xml` |
-| JUCE | `../../JUCE/docs/xml/index.xml` |
 
 - Excluded: other frameworks and projects under `~/Documents/Poems/` (KANJUT, CIUM, cast, whatdbg, and others).
 - No `Doxyfile` exists in this project. `docs/xml/Doxyfile.xml` is a dump from an earlier run. Regeneration commands are not recorded here.
 
 ## Build
 
-- `CMakeLists.txt` is generated. Its header reads "DO NOT EDIT". Edit `cast/*.cast` and `project-info.md`, then regenerate with the `cast` tool. The regeneration command is not recorded in this repo.
-- Configure: `cmake -S . -B <build-dir>` from the project root. CMake fails if JUCE is not 8.0.17.
+- `CMakeLists.txt` is generated. Its header reads "DO NOT EDIT". Edit `project-info.md` and `cast/`, then run the spell.
+- `cast cast/spell.md --debug` builds `Builds/Debug/ggwp`. `cast cast/spell.md --no-sign` builds `Builds/Release/ggwp` and does not install it.
 - Apple builds use universal binaries (`x86_64;arm64`) and deployment target 11.0.
-- Release on Apple runs the sign, pkg, notarize, and staple chain (`CAST_SIGN`, default ON). It needs the Developer ID certificates and the `notary` keychain profile. Output goes to `~/Documents/Poems/dev/___builds___/`.
-- Every build copies the binary to `~/.local/bin/ggwp` (`CMakeLists.txt:260-265`).
+- Release on Apple runs the sign, pkg, notarize, and staple chain (`CAST_SIGN`, default ON). It needs the Developer ID certificates and the `notary` keychain profile.
+- Only a signed Release build copies the binary to `~/.local/bin/ggwp`.
 - Agents do not build. Build only when ARCHITECT asks.
 - `compile_commands.json` exists at the root for tooling.

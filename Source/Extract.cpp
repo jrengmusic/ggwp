@@ -4,75 +4,31 @@
 #include "Manifest.h"
 #include "Sheet.h"
 
-const juce::String& getExtractOption()
+const jam::String& getExtractOption()
 {
-    static const juce::String extractOption { juce::String (Chars::doubleDash) + Id::extract.toString().toJuceString() };
+    static const jam::String extractOption { jam::String { Chars::doubleDash } + Id::extract.toString() };
     return extractOption;
 }
 
-static juce::Point<float> getOutlinePoint (const FT_Vector* vector)
+static jam::Path getGlyphPath (const jam::Typeface::Entry& entry, FT_UInt glyphIndex, const jam::AffineTransform& unitsToSheet)
 {
-    return { static_cast<float> (vector->x), static_cast<float> (vector->y) };
+    if (FT_Load_Glyph (entry.face.get(), glyphIndex, FT_LOAD_NO_SCALE) != 0)
+        jam::ConsoleApplication::fail (text::Diagnostics::failLoadGlyph + Id::diagnosticSeparator.toString() + jam::String { static_cast<int> (glyphIndex) });
+
+    return entry.getOutlineForGlyph (static_cast<uint16_t> (glyphIndex), unitsToSheet);
 }
 
-static const FT_Outline_Funcs& getOutlineFunctions()
+static void addGlyphGroup (jam::XmlDocument& sheet, const jam::String& groupId, float cellWidth, const jam::Path& path)
 {
-    static constexpr int outlineShift { 0 };
-    static constexpr int outlineDelta { 0 };
+    auto* group { sheet.addChild (*sheet.getRoot(), Id::g) };
+    group->add<jam::String> (Id::id, groupId);
 
-    static const FT_Outline_Funcs outlineFunctions
-    {
-        [] (const FT_Vector* to, void* user)
-        {
-            auto& path { *static_cast<juce::Path*> (user) };
+    auto* cell { sheet.addChild (*group, Id::rect) };
+    cell->add<jam::String> (Id::x, getCoordinateText (0.0f));
+    cell->add<jam::String> (Id::y, getCoordinateText (0.0f));
+    cell->add<jam::String> (Id::width, getCoordinateText (cellWidth));
 
-            path.closeSubPath();
-            path.startNewSubPath (getOutlinePoint (to));
-            return 0;
-        },
-        [] (const FT_Vector* to, void* user) { static_cast<juce::Path*> (user)->lineTo (getOutlinePoint (to)); return 0; },
-        [] (const FT_Vector* control, const FT_Vector* to, void* user)
-        { static_cast<juce::Path*> (user)->quadraticTo (getOutlinePoint (control), getOutlinePoint (to)); return 0; },
-        [] (const FT_Vector* firstControl, const FT_Vector* secondControl, const FT_Vector* to, void* user)
-        {
-            static_cast<juce::Path*> (user)->cubicTo (getOutlinePoint (firstControl), getOutlinePoint (secondControl), getOutlinePoint (to));
-            return 0;
-        },
-        outlineShift,
-        outlineDelta
-    };
-
-    return outlineFunctions;
-}
-
-static juce::Path getGlyphPath (FT_Face face, FT_UInt glyphIndex, const juce::AffineTransform& unitsToSheet)
-{
-    if (FT_Load_Glyph (face, glyphIndex, FT_LOAD_NO_SCALE) != 0)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failLoadGlyph + Id::diagnosticSeparator + jam::String { static_cast<int> (glyphIndex) }).toJuceString());
-
-    juce::Path path;
-
-    if (FT_Outline_Decompose (&face->glyph->outline, &getOutlineFunctions(), &path) != 0)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failLoadGlyph + Id::diagnosticSeparator + jam::String { static_cast<int> (glyphIndex) }).toJuceString());
-    path.closeSubPath();
-    path.applyTransform (unitsToSheet);
-
-    return path;
-}
-
-static jam::String getGlyphGroupText (const jam::Document::Numbers& codepoints, float cellWidth, const juce::Path& path)
-{
-    juce::XmlElement group { Id::g.toString().toJuceString() };
-    group.setAttribute (Id::id.toJuceIdentifier(), jam::OpenTypeDocument::getGlyphId (codepoints).toJuceString());
-
-    auto* cell { group.createNewChildElement (Id::rect.toString().toJuceString()) };
-    cell->setAttribute (Id::x.toJuceIdentifier(), 0);
-    cell->setAttribute (Id::y.toJuceIdentifier(), 0);
-    cell->setAttribute (Id::width.toJuceIdentifier(), getCoordinateText (cellWidth).toJuceString());
-
-    group.createNewChildElement (Id::path.toString().toJuceString())->setAttribute (Id::d.toJuceIdentifier(), jam::Svg::Format::pathToString (path).toJuceString());
-
-    return jam::Xml::getText (*jam::Xml::toDocument (group).getRoot());
+    sheet.addChild (*group, Id::path)->add<jam::String> (Id::d, jam::Svg::Format::pathToString (path));
 }
 
 static jam::HashMap<hb_codepoint_t, jam::String> getLigatureCodepoints (const jam::Typeface::Entry& entry,
@@ -96,103 +52,72 @@ static jam::HashMap<hb_codepoint_t, jam::String> getLigatureCodepoints (const ja
     {
         for (auto second : inputCodepoints)
         {
-            const auto pairText { jam::String::charToString (static_cast<juce::juce_wchar> (first)) + jam::String::charToString (static_cast<juce::juce_wchar> (second)) };
+            const auto pairText { jam::String::charToString (static_cast<char32_t> (first)) + jam::String::charToString (static_cast<char32_t> (second)) };
             addLigature (pairText);
 
             for (auto third : inputCodepoints)
-                addLigature (pairText + jam::String::charToString (static_cast<juce::juce_wchar> (third)));
+                addLigature (pairText + jam::String::charToString (static_cast<char32_t> (third)));
         }
     }
 
     return ligatures;
 }
 
-static hb_codepoint_t getUnmappedSubstitution (const jam::Typeface::Entry& entry,
+static hb_codepoint_t getUnmappedSubstitution (std::unique_ptr<hb_set_t, decltype (&hb_set_destroy)> outputGlyphs,
                                                const jam::HashMap<hb_codepoint_t, jam::String>& ligatures)
 {
-    auto* hbFace { hb_font_get_face (entry.hbFont.get()) };
-    const std::unique_ptr<hb_set_t, decltype (&hb_set_destroy)> outputGlyphs { hb_set_create(), hb_set_destroy };
-    const auto lookupCount { hb_ot_layout_table_get_lookup_count (hbFace, HB_OT_TAG_GSUB) };
-    FT_UInt glyphIndex { 0 };
-
-    for (unsigned int lookupIndex { 0 }; lookupIndex < lookupCount; ++lookupIndex)
-        hb_ot_layout_lookup_collect_glyphs (hbFace, HB_OT_TAG_GSUB, lookupIndex, nullptr, nullptr, nullptr, outputGlyphs.get());
-
-    for (auto codepoint { FT_Get_First_Char (entry.face.get(), &glyphIndex) }; glyphIndex != 0;
-         codepoint = FT_Get_Next_Char (entry.face.get(), codepoint, &glyphIndex))
-        hb_set_del (outputGlyphs.get(), glyphIndex);
-
     for (const auto& [ligatureGlyph, codepointText] : ligatures)
         hb_set_del (outputGlyphs.get(), ligatureGlyph);
 
     return hb_set_get_min (outputGlyphs.get());
 }
 
-static jam::String getLigatureGroupText (const jam::Typeface::Entry& entry, hb_codepoint_t ligatureGlyph,
-                                         const jam::String& codepointText, const juce::AffineTransform& unitsToSheet,
-                                         double cellWidth)
-{
-    jam::Document::Numbers codepoints;
-
-    for (juce::CharPointer_UTF8 pointer { codepointText.c_str() }; not pointer.isEmpty();)
-        codepoints.add (static_cast<double> (pointer.getAndAdvance()));
-
-    return getGlyphGroupText (codepoints, static_cast<float> (getLigatureCellWidth (codepointText.length(), cellWidth)),
-                              getGlyphPath (entry.face.get(), ligatureGlyph, unitsToSheet));
-}
-
-static jam::String getLigatures (const jam::Typeface::Entry& entry, const juce::AffineTransform& unitsToSheet, double cellWidth)
+static void addLigatureGroups (jam::XmlDocument& sheet, const jam::Typeface::Entry& entry, const jam::AffineTransform& unitsToSheet,
+                               double cellWidth)
 {
     auto* hbFace { hb_font_get_face (entry.hbFont.get()) };
     const std::unique_ptr<hb_set_t, decltype (&hb_set_destroy)> inputGlyphs { hb_set_create(), hb_set_destroy };
+    std::unique_ptr<hb_set_t, decltype (&hb_set_destroy)> outputGlyphs { hb_set_create(), hb_set_destroy };
     const auto lookupCount { hb_ot_layout_table_get_lookup_count (hbFace, HB_OT_TAG_GSUB) };
     jam::Array<hb_codepoint_t> inputCodepoints;
     FT_UInt glyphIndex { 0 };
 
     for (unsigned int lookupIndex { 0 }; lookupIndex < lookupCount; ++lookupIndex)
-        hb_ot_layout_lookup_collect_glyphs (hbFace, HB_OT_TAG_GSUB, lookupIndex, nullptr, inputGlyphs.get(), nullptr, nullptr);
+        hb_ot_layout_lookup_collect_glyphs (hbFace, HB_OT_TAG_GSUB, lookupIndex, nullptr, inputGlyphs.get(), nullptr, outputGlyphs.get());
 
     for (auto codepoint { FT_Get_First_Char (entry.face.get(), &glyphIndex) }; glyphIndex != 0;
          codepoint = FT_Get_Next_Char (entry.face.get(), codepoint, &glyphIndex))
+    {
         if (hb_set_has (inputGlyphs.get(), glyphIndex))
             inputCodepoints.add (static_cast<hb_codepoint_t> (codepoint));
 
+        hb_set_del (outputGlyphs.get(), glyphIndex);
+    }
+
     const auto ligatures (getLigatureCodepoints (entry, inputCodepoints));
-    const auto unmappedGlyph { getUnmappedSubstitution (entry, ligatures) };
-    jam::String ligaturesText;
+    const auto unmappedGlyph { getUnmappedSubstitution (std::move (outputGlyphs), ligatures) };
 
     if (unmappedGlyph != HB_SET_VALUE_INVALID)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failUnmappedSubstitution + Id::diagnosticSeparator + jam::String { static_cast<int> (unmappedGlyph) }).toJuceString());
+        jam::ConsoleApplication::fail (text::Diagnostics::failUnmappedSubstitution + Id::diagnosticSeparator.toString() + jam::String { static_cast<int> (unmappedGlyph) });
 
     for (const auto& [ligatureGlyph, codepointText] : ligatures)
-        ligaturesText += getLigatureGroupText (entry, ligatureGlyph, codepointText, unitsToSheet, cellWidth);
-
-    return ligaturesText;
+        addGlyphGroup (sheet, getGroupId (codepointText),
+                       static_cast<float> (getLigatureCellWidth (codepointText.length(), cellWidth)),
+                       getGlyphPath (entry, ligatureGlyph, unitsToSheet));
 }
 
-static double getNormalisation (const jam::Typeface::Entry& entry)
-{
-    return jam::OpenTypeDocument::unitsPerEm / static_cast<double> (entry.upem);
-}
-
-static juce::AffineTransform getUnitsToSheet (double normalisation, const jam::Model& metrics)
+static jam::AffineTransform getUnitsToSheet (double normalisation, const jam::Properties& metrics)
 {
     const double baseline { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::baseline))) };
     const auto glyphToSheet { jam::OpenTypeDocument::getGlyphTransform (jam::OpenTypeDocument::getSheetScale (metrics), baseline, 0.0, 0.0).inverted() };
 
-    return juce::AffineTransform::scale (static_cast<float> (normalisation)).followedBy (glyphToSheet);
+    return jam::AffineTransform::scale (static_cast<float> (normalisation)).followedBy (glyphToSheet);
 }
 
-static float getGlyphCellWidth (FT_Pos horizontalAdvance, double normalisation, int plainAdvance, double cellWidth)
-{
-    return static_cast<float> (horizontalAdvance * normalisation / plainAdvance * cellWidth);
-}
-
-static jam::String getCharacterGroupsText (const jam::Typeface::Entry& entry, const juce::AffineTransform& unitsToSheet,
-                                           double normalisation, int plainAdvance, double cellWidth)
+static void addCharacterGroups (jam::XmlDocument& sheet, const jam::Typeface::Entry& entry, const jam::AffineTransform& unitsToSheet,
+                                double normalisation, int plainAdvance, double cellWidth)
 {
     const auto face { entry.face.get() };
-    jam::String groupsText;
     FT_UInt glyphIndex { 0 };
 
     for (auto codepoint { FT_Get_First_Char (face, &glyphIndex) }; glyphIndex != 0; codepoint = FT_Get_Next_Char (face, codepoint, &glyphIndex))
@@ -201,80 +126,65 @@ static jam::String getCharacterGroupsText (const jam::Typeface::Entry& entry, co
 
         if (not isReservedCodepoint)
         {
-            const auto path { getGlyphPath (face, glyphIndex, unitsToSheet) };
+            const auto path { getGlyphPath (entry, glyphIndex, unitsToSheet) };
             const auto horizontalAdvance { face->glyph->metrics.horiAdvance };
             const auto isBlankGlyph { path.isEmpty() and horizontalAdvance != 0 };
-            jam::Document::Numbers codepoints;
 
             if (isBlankGlyph)
             {
                 jam::String codepointHex;
                 jam::Codec::Hex::appendEncoded (codepointHex, static_cast<std::uint64_t> (codepoint));
-                juce::ConsoleApplication::fail ((text::Diagnostics::failBlankGlyph + Id::diagnosticSeparator + codepointHex).toJuceString());
+                jam::ConsoleApplication::fail (text::Diagnostics::failBlankGlyph + Id::diagnosticSeparator.toString() + codepointHex);
             }
 
-            codepoints.add (static_cast<double> (codepoint));
-            groupsText += getGlyphGroupText (codepoints, getGlyphCellWidth (horizontalAdvance, normalisation, plainAdvance, cellWidth), path);
+            const auto glyphCellWidth { static_cast<float> (horizontalAdvance * normalisation / plainAdvance * cellWidth) };
+            addGlyphGroup (sheet, getGroupId (jam::String::charToString (static_cast<char32_t> (codepoint))), glyphCellWidth, path);
         }
     }
-
-    return groupsText;
 }
 
-static jam::String getRawSheetText (const jam::Typeface::Entry& entry, const jam::Model& metrics)
+static jam::XmlDocument getSheetDocument (const jam::Typeface::Entry& entry, const jam::Properties& metrics)
 {
     const double cellWidth { jam::PropertyConvert::toDouble (metrics.getProperty (jam::Identifier::toType (Id::cellWidth))) };
     const auto plainAdvance { jam::OpenTypeDocument::getPlainAdvance (metrics) };
-    const auto normalisation { getNormalisation (entry) };
+    const auto normalisation { jam::OpenTypeDocument::unitsPerEm / static_cast<double> (entry.upem) };
     const auto unitsToSheet { getUnitsToSheet (normalisation, metrics) };
 
-    jam::String rawSheetText { "<svg " };
-    rawSheetText += jam::Strings::getView (Id::xmlns.toString());
-    rawSheetText += "=\"";
-    rawSheetText += svgNamespace;
-    rawSheetText += "\">";
-    rawSheetText += getCharacterGroupsText (entry, unitsToSheet, normalisation, plainAdvance, cellWidth);
-    rawSheetText += getLigatures (entry, unitsToSheet, cellWidth);
-    rawSheetText += "</svg>";
+    jam::XmlDocument sheet;
+    addCharacterGroups (sheet, entry, unitsToSheet, normalisation, plainAdvance, cellWidth);
+    addLigatureGroups (sheet, entry, unitsToSheet, cellWidth);
 
-    return rawSheetText;
+    return sheet;
 }
 
-int getFontEntry (jam::Typeface& typeface, const juce::MemoryBlock& fontBytes, const juce::File& fontFile)
+int registerTypeface (jam::Typeface& typeface, const jam::MemoryBlock& fontBytes, const jam::File& fontFile)
 {
-    const auto juceTypeface { juce::Typeface::createSystemTypefaceFor (fontBytes.getData(), fontBytes.getSize()) };
-
-    if (juceTypeface == nullptr)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failFontFace + Id::diagnosticSeparator + jam::String { fontFile.getFullPathName() }).toJuceString());
-
-    const auto entryIndex { typeface.registerTypeface (juceTypeface, fontBytes.getData(), fontBytes.getSize()) };
+    const auto entryIndex { typeface.registerTypeface (fontBytes.getData(), fontBytes.getSize()) };
 
     if (typeface.get (entryIndex).face == nullptr)
-        juce::ConsoleApplication::fail ((text::Diagnostics::failFontFace + Id::diagnosticSeparator + jam::String { fontFile.getFullPathName() }).toJuceString());
+        jam::ConsoleApplication::fail (text::Diagnostics::failFontFace + Id::diagnosticSeparator.toString() + fontFile.getFullPathName());
 
     return entryIndex;
 }
 
-void runExtractCommand (const juce::ArgumentList& args)
+void runExtractCommand (const jam::ArgumentList& args)
 {
-    static const juce::String manifestOption { juce::String (Chars::doubleDash) + Id::manifest.toString().toJuceString() };
-    juce::ScopedJuceInitialiser_GUI juceInitialiser;
+    static const jam::String manifestOption { jam::String { Chars::doubleDash } + Id::manifest.toString() };
 
     const auto fontFile { args.getExistingFileForOption (getExtractOption()) };
     const auto manifestFile { args.getExistingFileForOption (manifestOption) };
 
-    auto manifest { getValidatedManifest (manifestFile) };
-    const auto values { manifest.getValueTree (Id::font) };
+    const auto manifest { getValidatedManifest (manifestFile) };
+    const auto values { manifest.getProperties (Id::font) };
     const auto weightId { getValidatedWeight (args, values, manifestFile) };
-    juce::MemoryBlock fontBytes;
+    const auto fontBytes { fontFile.loadFileAsData() };
 
-    if (not fontFile.loadFileAsData (fontBytes))
-        juce::ConsoleApplication::fail ((text::Diagnostics::failFontFace + Id::diagnosticSeparator + jam::String { fontFile.getFullPathName() }).toJuceString());
+    if (fontBytes.isEmpty())
+        jam::ConsoleApplication::fail (text::Diagnostics::failFontFace + Id::diagnosticSeparator.toString() + fontFile.getFullPathName());
 
     jam::Typeface typeface;
-    const auto rawSheetText { getRawSheetText (typeface.get (getFontEntry (typeface, fontBytes, fontFile)), values.getChildWithName (jam::Identifier::toType (Id::metrics))) };
+    const auto sheet { getSheetDocument (typeface.get (registerTypeface (typeface, fontBytes, fontFile)), values.getChildWithName (jam::Identifier::toType (Id::metrics))) };
     const auto sheetFile { getWeightSheetFile (manifestFile, values.getChildWithName (jam::Identifier::toType (weightId))) };
 
-    writeSheetFile (sheetFile, getSheetSvg (manifest, rawSheetText));
-    std::cout << text::Commands::wroteFile << sheetFile.getFullPathName() << std::endl;
+    writeSheetFile (sheetFile, getSheetSvg (manifest, *sheet.getRoot()));
 }
